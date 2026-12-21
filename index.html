@@ -93,6 +93,22 @@ footer ul{margin:0;padding-left:18px}
 .v3tour button{font:inherit;width:44px;height:44px;border:1.5px solid #111;background:#fff;color:#111;cursor:pointer}
 #v3bar .go{background:var(--y);color:#111;border-color:#111}
 #v3msg{position:absolute;inset:auto 12px 12px 12px;margin:0;padding:10px 12px;background:var(--bg);border:1.5px solid var(--ink)}
+.v3stage{container-type:size}
+#v3film{position:absolute;inset:0;pointer-events:none;color:#fff;font-family:inherit}
+#fxfade{position:absolute;inset:0;background:#000;opacity:1}
+.fxtop{position:absolute;left:3.5cqw;top:3cqh;font-size:clamp(11px,1.5cqw,20px);font-weight:700;letter-spacing:.04em;text-shadow:0 1px 6px rgba(0,0,0,.6)}
+#fxcap{position:absolute;left:0;right:0;bottom:0;padding:9cqh 4cqw 6cqh;background:linear-gradient(transparent,rgba(0,0,0,.62));display:grid;gap:.6cqh}
+#fxcap b{font-size:clamp(20px,4.2cqw,58px);line-height:1.05}
+#fxcap span{font-size:clamp(12px,1.9cqw,26px);opacity:.92}
+#fxmid{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:2cqh;padding:0 10cqw}
+#fxmid b{font-size:clamp(24px,5.5cqw,76px);color:#ffe600}
+#fxmid span{font-size:clamp(12px,1.9cqw,26px);line-height:1.4}
+.fxb{position:absolute;left:0;right:0;bottom:0;height:4px;background:rgba(255,255,255,.2)}
+#fxbar{display:block;height:100%;width:0;background:#ffe600}
+#fxstop{position:absolute;right:10px;top:10px;pointer-events:auto;width:44px;height:44px;font-size:18px;border:1.5px solid #fff;background:rgba(0,0,0,.45);color:#fff;cursor:pointer}
+html.rec body{margin:0;overflow:hidden}
+html.rec .v3stage{position:fixed;inset:0;width:100vw;height:100vh;z-index:50;background:#000}
+html.rec #fxstop,html.rec .fxb{display:none}
 .v3help{font-size:14px;color:var(--mut);margin:10px 0 0}
 .dl{stroke:var(--ink);stroke-width:.05}
 .dt{font-size:.55px;font-weight:700;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--room);stroke-width:.2px;stroke-linejoin:round}
@@ -138,6 +154,29 @@ figure .mepkey svg.ln{width:28px;height:10px}
 .dim text,.ann text{fill:var(--ink);font-size:.7px;text-anchor:middle;font-weight:500}
 .ann .road{fill:var(--bg)}
 .na{fill:var(--ink)}
+
+.pgtabs{margin:28px 0 0}
+.pgtabs button{font-size:17px;font-weight:700}
+.pg[hidden]{display:none!important}
+#pg-video .wrap,#pg-cost .wrap{max-width:1240px;margin:0 auto}
+.vidbox{max-width:1000px}
+.vidbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}
+.vidbox p{color:var(--mut);font-size:15px}
+.warn{border:2px solid var(--ink);background:var(--y);color:#111;padding:14px 18px;margin:0 0 24px;max-width:860px}
+.warn b{display:block;font-size:18px;margin-bottom:4px}
+.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:0 0 28px}
+.ccard{border:1.5px solid var(--ink);padding:14px 16px;display:grid;gap:6px;text-align:left;font:inherit;color:var(--ink);background:transparent;cursor:pointer}
+.ccard[aria-pressed=true]{outline:3px solid var(--y);outline-offset:-1px;background:light-dark(#fffbd6,#2b2a1c)}
+.ccard h3{margin:0;font-size:16px}
+.ccard .q{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}
+.ccard .q b{font-size:18px}
+.ccard small{color:var(--mut)}
+#costtbl td:not(:first-child),#costtbl th:not(:first-child){text-align:right;white-space:nowrap}
+#costtbl tr.tot td{font-weight:700;border-top:2px solid var(--ink);font-size:17px}
+#costtbl tr.sub td{color:var(--mut);font-size:13px;padding-top:0}
+.cnote{max-width:860px}
+.cnote li{margin:6px 0}
+.rates td,.rates th{font-size:14px}
 @media(max-width:600px){table{font-size:13px}.vastu li{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
 </head>
@@ -147,10 +186,15 @@ figure .mepkey svg.ln{width:28px;height:10px}
   <h1>2BHK naksha: 16'5" × 45'1" plot, South facing</h1>
   <p class="lede">Neeche stilt parking (3 car), upar 4 floor, 6'×6' lift, aage 4 ft ki balcony. Upar ke floor aage-peeche 3-3 ft bahar nikle hain. Do option: sab floor same 2BHK, ya 1st floor par bada living. Furniture (L-sofa, TV, wardrobe, walk-in closet, pooja room) vastu ke hisaab se rakha hai. Drawing mein kisi bhi kamre ko dabayein to uska naap, area aur vastu note dikhega.</p>
   <div class="figs" id="figs"></div>
+  <div class="tabs pgtabs" id="pgtabs" role="group" aria-label="Page">
+   <button data-pg="plan" aria-pressed="true">Naksha + 3D</button>
+   <button data-pg="video" aria-pressed="false">🎬 Video</button>
+   <button data-pg="cost" aria-pressed="false">₹ Kharcha (andaza)</button>
+  </div>
  </div>
 </header>
 
-<main class="wrap band">
+<main class="wrap band pg" id="pg-plan">
  <figure>
   <div class="tabs vsw" role="group" aria-label="2D ya 3D"><button id="v2d" aria-pressed="true">2D naksha</button><button id="v3d" aria-pressed="false">3D model</button></div>
   <div id="v3" hidden>
@@ -159,6 +203,7 @@ figure .mepkey svg.ln{width:28px;height:10px}
     <button data-cam="top" aria-pressed="false">Seedha upar</button>
     <button data-cam="in" aria-pressed="false">Andar se</button>
     <button id="v3go" class="go" aria-pressed="false">▶ Ghar ka tour</button>
+    <button id="v3film-go" class="go">🎬 Video (ready-to-move)</button>
    </div>
    <select id="v3room" aria-label="Kamra chunein" hidden></select>
    <div class="v3stage" id="v3stage" tabindex="0" aria-label="3D model: kheench kar ghumayein">
@@ -166,6 +211,7 @@ figure .mepkey svg.ln{width:28px;height:10px}
     <div class="v3tour" id="v3tour" hidden><button id="v3tp" aria-label="Pichla kamra">◀</button><span id="v3tt"></span><button id="v3tn" aria-label="Agla kamra">▶</button></div>
     <div class="v3pad" id="v3pad-o"><button data-o="l" aria-label="Baayein ghumao">⟲</button><button data-o="r" aria-label="Daayein ghumao">⟳</button><button data-o="in" aria-label="Paas (zoom in)">＋</button><button data-o="out" aria-label="Door (zoom out)">−</button><button data-o="home" aria-label="Poora ghar">⌂</button></div>
     <div class="v3pad" id="v3pad-i" hidden><button data-i="l" aria-label="Baayein ghoomo">◀</button><button data-i="f" aria-label="Aage chalo">▲</button><button data-i="b" aria-label="Peeche chalo">▼</button><button data-i="r" aria-label="Daayein ghoomo">▶</button></div>
+    <div id="v3film" hidden><div id="fxfade"></div><div class="fxtop">16'5" × 45'1" · South facing · Stilt + 4</div><div id="fxcap"><b></b><span></span></div><div id="fxmid"><b></b><span></span></div><div class="fxb"><i id="fxbar"></i></div><button id="fxstop" aria-label="Video band karein">■</button></div>
     <p id="v3msg" hidden></p>
    </div>
    <p class="v3help" id="v3help"></p>
@@ -206,6 +252,48 @@ figure .mepkey svg.ln{width:28px;height:10px}
   <div class="vastu" id="vastu"></div>
  </section>
 </main>
+
+<section class="band pg" id="pg-video" hidden>
+ <div class="wrap vidbox">
+  <h2>Ready-to-move video (lagbhag 1 minute 20 second)</h2>
+  <video id="tourvid" controls playsinline preload="metadata" poster="tour.jpg"><source src="tour.mp4" type="video/mp4"></video>
+  <p>Gaadi se utar kar stilt parking, lift se 2nd floor, phir har kamra furniture ke saath: living, dining, modular kitchen, dono bedroom, pooja room, walk-in closet aur balcony. Yahi video "Naksha + 3D" tab mein 3D model ke "🎬 Video" button se live bhi chalta hai.</p>
+  <p>Video 3D model se bana hai: rang, furniture aur sajawat sirf idea ke liye hain, asli design nahi. Yeh sirf design idea hai: construction se pehle architect aur structural engineer ko dikhayein. Vastu ke niyam parampara ke hisaab se badalte hain, vastu kisi cheez ki guarantee nahi deta.</p>
+ </div>
+</section>
+
+<section class="band pg" id="pg-cost" hidden>
+ <div class="wrap">
+  <h2>Kharcha ka andaza: Delhi (Yamuna Vihar), 16'5" × 45'1" plot</h2>
+  <div class="warn"><b>Yeh sirf andaza hai, quotation nahi.</b>Rate Dec 2026 ke aas-paas ke market rate se liye hain (cement lagbhag ₹410–450/bag, TMT sariya lagbhag ₹70–84/kg). Asli kharcha contractor, brand, design, mitti (soil), MCD fees aur us waqt ke rate par badlega. Kam se kam 3 contractor se itemised quotation lein.</div>
+  <span class="lbl">Kaunsa plan?</span>
+  <div class="cgrid" id="cgrid"></div>
+  <span class="lbl">Quality</span>
+  <div class="tabs" id="cq" role="group" aria-label="Quality"><button data-q="n" aria-pressed="true">Normal quality</button><button data-q="g" aria-pressed="false">Achhi quality</button></div>
+  <h3 id="ctitle"></h3>
+  <div style="overflow-x:auto"><table id="costtbl"></table></div>
+  <div class="cnote">
+   <h3>Kya maana hai (assumptions)</h3>
+   <ul id="cass"></ul>
+   <h3>Rate (₹ per sq ft, built-up area par)</h3>
+   <div style="overflow-x:auto"><table class="rates" id="crates"></table></div>
+   <h3>Normal aur achhi quality mein kya fark</h3>
+   <ul>
+    <li><b>Normal:</b> M20 concrete, Fe500D sariya, lal eent ya fly-ash brick, 2×2 ft vitrified tiles, putty + emulsion paint, flush door + UPVC/aluminium khidki, ISI brand ki basic fitting (switch, wire, nal), simple granite slab wala kitchen.</li>
+    <li><b>Achhi:</b> M25 concrete, Fe550D sariya (bada brand), AAC block, 4×2 ft / bade vitrified ya Italian-look tiles, POP false ceiling + cove light, premium paint, veneer/laminate door, UPVC double-glass khidki, achhe brand ke sanitary aur CP fitting, modular kitchen + wardrobes, glass partition wale bathroom.</li>
+    <li><b>Rental floor ("dacha", basic):</b> wahi structure (structure par samjhauta nahi), andar sasta kaam: chhoti tiles, distemper paint, basic door, basic sanitary, kitchen mein sirf slab + sink, koi false ceiling ya wardrobe nahi. Baad mein kabhi bhi upgrade kar sakte hain.</li>
+   </ul>
+   <h3>Isme shaamil NAHI hai</h3>
+   <ul>
+    <li>Furniture, AC, TV, geyser, chimney/oven jaise appliances, parde, sajawat (video wala furniture is kharche mein nahi hai).</li>
+    <li>Turnkey builder (material + labour dono builder ka) ho to works contract par 18% GST aur builder ka profit alag se: aise mein kharcha 15–25% tak zyada ho sakta hai. Upar ke material rate mein GST pehle se shaamil hai (khud material khareedne par).</li>
+    <li>MCD ke extra charges (jaise additional FAR / conversion charges, agar lagein), bank loan ka byaaj, kiraye ka ghar jab tak construction chale.</li>
+    <li>Delhi mein sardiyon mein pollution (GRAP) ki wajah se construction par rok lag sakti hai: news reports ke mutabik 1 Nov 2026 se 31 Jan 2027 tak dhool wale bahar ke construction kaam par rok ki baat thi. Isse time aur kharcha dono badh sakte hain; current order khud check karein.</li>
+   </ul>
+   <p class="v3help">Yeh sirf andaza hai. Structure (neev, column, slab ki motai, sariya) structural engineer ki drawing se hi final hoga. Vastu ke niyam parampara ke hisaab se badalte hain, guarantee nahi.</p>
+  </div>
+ </div>
+</section>
 
 <footer class="band">
  <div class="wrap">
@@ -762,6 +850,8 @@ addEventListener('claude:export', e => {
  e.detail.setRows('#sch', rows);
 });
 /* ---------- 3D model ---------- */
+const REC = location.hash === '#film';
+if (REC) document.documentElement.classList.add('rec');
 const V3 = { on: false, key: '', cam: 'orbit', busy: false };
 const O3 = { tx: 8.2, ty: 0, tz: -22.5, dist: 72, th: -.55, ph: .95 };
 const I3 = { x: 8, y: 20, yaw: 0, pitch: -.08, fov: 70 };
@@ -813,6 +903,7 @@ const B = {};
 const bx = (k, x0, x1, y0, y1, h0, h1) => pushBox(B[k] || (B[k] = []), Math.min(x0, x1), Math.max(x0, x1), Math.min(y0, y1), Math.max(y0, y1), h0, h1);
 const COL3 = {
  wood: 0x9a7650, ward: 0xc9ab80, fab: 0x5f7486, mat: 0xf6f2ea, cab: 0xece5d6, gran: 0x2e2e2e, steel: 0xb8bec5, fridge: 0xdadde1, tv: 0x121212,
+ duvet: 0x6f8aa3, duvet2: 0x58708a, pillow: 0xfaf7f0, art: 0x3d6f8f, art2: 0xc98b4f, rug: 0xb89f7e, rug2: 0xd8ccb6, cush1: 0xd9a441, cush2: 0xc0573e, wood2: 0x5b4030, panel: 0x7a5a40, curt: 0xe8dcc6, mirror: 0xc5dbe6, nst: 0x8a6a4c, fab2: 0x7a8f6a,
  gold: 0xc9a227, upper: 0xdccfb5, seam: 0x6b6257, rowin: 0x3a8fd6, white: 0xfbfbfb, car: 0x6c7a89, carTop: 0x9fb0c0, step: 0xd8d2c6, lift: 0x8e969e, rail: 0x3c3c3c, col: 0xd0664f, mandir: 0x7a3b1d, shower: 0xbfcbd2
 };
 
@@ -894,7 +985,7 @@ const build3 = () => {
  for (const r of T.rooms) {
   const g = new Uint8Array(GW * GH); fillPoly(g, r.p, 1);
   const fa = []; for (const [x0, x1, y0, y1] of mergeRects(g)) pushBox(fa, x0, x1, y0, y1, -.02, 0);
-  const base = r.k === 'room' ? 0xd6bf98 : r.k === 'wet' ? 0xd3dbe0 : 0xcdc8be;
+  const base = ['hall', 'living', 'dining', 'lobby', 'okit'].includes(r.id) ? 0xe6dfd2 : r.k === 'open' ? 0xb9ad9b : r.k === 'room' ? 0xd6bf98 : r.k === 'wet' ? 0xd3dbe0 : 0xcdc8be;
   const m = meshOf(fa, new THREE.MeshLambertMaterial({ color: base })); m.userData = { base, id: r.id }; G3.add(m); FLR[r.id] = m;
  }
  /* pillars */
@@ -912,9 +1003,9 @@ const build3 = () => {
     if (hz) { bx('wallx', L0, c - half, d.y0, d.y1, h0, h1); bx('wallx', c + half, L1, d.y0, d.y1, h0, h1); }
     else { bx('wallx', d.x0, d.x1, L0, c - half, h0, h1); bx('wallx', d.x0, d.x1, c + half, L1, h0, h1); }
    }
-  } else if (d.cl) {
+  } else if (d.cl && !FILM.on) {
    if (hz) bx('door', d.x0, d.x1, (d.y0 + d.y1) / 2 - .08, (d.y0 + d.y1) / 2 + .08, 0, 7); else bx('door', (d.x0 + d.x1) / 2 - .08, (d.x0 + d.x1) / 2 + .08, d.y0, d.y1, 0, 7);
-  } else if (d.s) {
+  } else if (d.s && !d.cl) {
    if (hz) { const w = d.x1 - d.x0, f = d.s === '+y' ? d.y1 : d.y0, dir = d.s === '+y' ? 1 : -1, hx = d.h === 'a' ? d.x0 + .06 : d.x1 - .06; bx('door', hx - .06, hx + .06, f, f + dir * w, 0, 7); }
    else { const w = d.y1 - d.y0, f = d.s === '+x' ? d.x1 : d.x0, dir = d.s === '+x' ? 1 : -1, hy = d.h === 'a' ? d.y0 + .06 : d.y1 - .06; bx('door', f, f + dir * w, hy - .06, hy + .06, 0, 7); }
   }
@@ -938,7 +1029,8 @@ const build3 = () => {
  }
  /* furniture / cars */
  if (stilt) for (const cy of [7.6, 22.1, 36.6]) { bx('car', 8.84, 14.44, cy - 5.75, cy + 5.75, .5, 2.6); bx('carTop', 9.2, 14.1, cy - 3, cy + 2.6, 2.6, 4.3); }
- else if (show) for (const f of T.furn) furn3(f, T);
+ else if (show) { for (const f of T.furn) furn3(f, T); decor3(T, M, WH); }
+ if (stilt || !show) DL = null;
  const CM = { door: 0x8b6a4a, wallx: 0xf3f1eb, glass: null };
  for (const k in B) {
   const m = k === 'glass' ? mat('glass', 0x8fc8f0, { transparent: true, opacity: .32, depthWrite: false, side: THREE.DoubleSide }) : mat(k, COL3[k] ?? CM[k] ?? 0xcccccc);
@@ -983,8 +1075,9 @@ const camSet = () => {
 };
 const ray3 = new (function () { this.r = null; })();
 const frame3 = () => {
- raf3 = 0; if (!V3.on) return;
- camSet(); CEIL.visible = V3.cam === 'in';
+ raf3 = 0; if (FILM.on) { if (FILM.lt != null) filmAt(FILM.lt); return; }
+ if (!V3.on) return;
+ camSet(); CEIL.visible = V3.cam === 'in'; if (DL) DL.visible = CEIL.visible;
  R3.render(S3, C3);
  const w = stage.clientWidth, h = stage.clientHeight, v = new THREE.Vector3();
  if (!ray3.r) ray3.r = new THREE.Raycaster();
@@ -1123,6 +1216,7 @@ const pan = (dx, dy) => {
  O3.tz = Math.min(10, Math.max(-60, O3.tz + (s * dx - c * dy) * k));
 };
 const onDown = e => {
+ if (FILM.on) return;
  stage.focus({ preventScroll: true }); tourStop(); tw3 = null;
  try { e.target.setPointerCapture(e.pointerId); } catch (_) {}
  P3.set(e.pointerId, [e.clientX, e.clientY, e.button === 2 || e.shiftKey]);
@@ -1172,9 +1266,314 @@ const hold = (b, fn) => {
  b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tourStop(); fn(); } });
 };
 
+/* ---------- ready-to-move decor (3D) ---------- */
+let DL = null;
+const addM = (g, geo, k, c, x, y, h, o) => { const m = new THREE.Mesh(geo, mat(k, c, o)); m.position.set(x, h, -y); g.add(m); return m; };
+const plant3 = (g, x, y, h, s) => {
+ s = s || 1;
+ addM(g, new THREE.CylinderGeometry(.42 * s, .3 * s, 1.1 * s, 14), 'pot', 0xa0663f, x, y, h + .55 * s);
+ addM(g, new THREE.SphereGeometry(.78 * s, 14, 10), 'leaf', 0x4d7d36, x, y, h + 1.8 * s);
+ addM(g, new THREE.SphereGeometry(.55 * s, 12, 9), 'leaf2', 0x66994a, x + .3 * s, y - .25 * s, h + 2.5 * s);
+};
+const WARM = { emissive: 0xffe2a8, emissiveIntensity: .9 };
+const decor3 = (T, M, WH) => {
+ const wallAt = (x, y) => { const i = gi(x), j = gj(y); return i >= 0 && i < GW && j >= 0 && j < GH && M[j * GW + i]; };
+ const scan = (x, y, dx, dy) => { for (let k = 0; k < 40; k++) { const px = x + dx * k * .025, py = y + dy * k * .025; if (wallAt(px, py)) return [px, py]; } return [x, y]; };
+ const roomAt = (x, y) => T.rooms.find(r => inPoly(x, y, r.p));
+ const g = new THREE.Group(); G3.add(g);
+ for (const f of T.furn) {
+  const [a, b, c, d] = f.r, L = f.l || '', my = (b + d) / 2, mx = (a + c) / 2;
+  if (f.t === 'bed' && f.h === 'e') {
+   bx('duvet', a + .04, a + (c - a) * .64, b + .04, d - .04, 1.85, 1.99);
+   bx('duvet2', a + (c - a) * .55, a + (c - a) * .64, b + .03, d - .03, 1.99, 2.02);
+   bx('pillow', c - 1.35, c - .4, b + .35, my - .12, 1.85, 2.28); bx('pillow', c - 1.35, c - .4, my + .12, d - .35, 1.85, 2.28);
+   bx('rug', a - 1.5, c - 1.2, b - .9, d + .9, 0, .03);
+   const [wx] = scan(c - .05, my, 1, 0);
+   bx('wood2', wx - .06, wx, b + .5, d - .5, 4.3, 6.3); bx('art', wx - .08, wx - .06, b + .7, d - .7, 4.5, 6.1);
+   for (const [y0, y1] of [[b - 1.45, b - .1], [d + .1, d + 1.45]]) {
+    if (wallAt(c - .7, (y0 + y1) / 2) || wallAt(c - .7, y0) || wallAt(c - .7, y1)) continue;
+    bx('nst', c - 1.4, c - .05, y0, y1, 0, 1.9);
+    addM(g, new THREE.CylinderGeometry(.08, .12, .8, 10), 'lampb', 0xd8c9a8, c - .7, (y0 + y1) / 2, 2.3);
+    addM(g, new THREE.CylinderGeometry(.3, .42, .55, 16), 'shade', 0xfff1d0, c - .7, (y0 + y1) / 2, 2.95, WARM);
+   }
+  }
+  if (f.t === 'sofa') {
+   const cs = [['cush1', 0xd9a441], ['cush2', 0xc0573e]];
+   if (f.b === 'e') { const n = Math.max(1, Math.floor((d - b) / 1.7)); for (let k = 0; k < n; k++) { const yc = b + (k + .5) * (d - b) / n; bx(cs[k % 2][0], c - 1.15, c - .7, yc - .55, yc + .55, 1.45, 2.45); } }
+   if (f.b === 's') { bx('cush2', a + .3, a + 1.3, b + .7, b + 1.12, 1.45, 2.45); }
+   if (f.b === 'w') { const n = Math.max(1, Math.floor((d - b) / 1.7)); for (let k = 0; k < n; k++) { const yc = b + (k + .5) * (d - b) / n; bx(cs[k % 2][0], a + .7, a + 1.15, yc - .55, yc + .55, 1.45, 2.45); } }
+   if (f.b === 'e' && d - b > 3.5) { const [wx] = scan(c + .02, my, 1, 0); bx('wood2', wx - .06, wx, my - 1.9, my + 1.9, 4.1, 6.4); bx('art2', wx - .08, wx - .06, my - 1.7, my + 1.7, 4.3, 6.2); }
+  }
+  if (f.t === 'table' && L !== 'Dining' && (c - a) * (d - b) < 6) { bx('rug2', a - 1.3, c + 1.2, b - 1.4, d + 1.1, 0, .03); bx('rug', a - .9, c + .8, b - 1, d + .7, .03, .045); }
+  if (f.t === 'table' && L === 'Dining') {
+   addM(g, new THREE.CylinderGeometry(.025, .025, WH - 6.9, 6), 'cord', 0x222222, mx, my, (WH + 6.9) / 2);
+   addM(g, new THREE.CylinderGeometry(.35, .75, .6, 18), 'pend', 0xffe9bd, mx, my, 6.6, WARM);
+   addM(g, new THREE.CylinderGeometry(.22, .16, .5, 12), 'vase', 0x2f5d62, mx, my, 2.75);
+   addM(g, new THREE.SphereGeometry(.32, 10, 8), 'leaf2', 0x66994a, mx, my, 3.2);
+  }
+  if (f.t === 'tv') {
+   const thinX = c - a < d - b;
+   if (thinX) {
+    const west = wallAt(a - .2, my) || !wallAt(c + .2, my);
+    const [wx] = west ? scan(a, my, -1, 0) : scan(c, my, 1, 0), s = west ? 1 : -1;
+    bx('panel', wx, wx + s * .08, b - .7, d + .7, 0, Math.min(WH, 8.4));
+    bx('wood2', wx + s * .08, wx + s * 1.35, b + .2, d - .2, .3, 1.45);
+   } else {
+    const south = wallAt(mx, b - .2) || !wallAt(mx, d + .2);
+    const [, wy] = south ? scan(mx, b, 0, -1) : scan(mx, d, 0, 1), s = south ? 1 : -1;
+    bx('panel', a - .7, c + .7, wy, wy + s * .08, 0, Math.min(WH, 8.4));
+    bx('wood2', a + .2, c - .2, wy + s * .08, wy + s * 1.35, .3, 1.45);
+   }
+  }
+  if (f.t === 'basin') {
+   const o = f.o;
+   if (o === 's') bx('mirror', a, c, b + .01, b + .05, 4, 6.2);
+   if (o === 'n') bx('mirror', a, c, d - .05, d - .01, 4, 6.2);
+   if (o === 'e') bx('mirror', c - .05, c - .01, b, d, 4, 6.2);
+   if (o === 'w') bx('mirror', a + .01, a + .05, b, d, 4, 6.2);
+  }
+  if (f.t === 'mandir') addM(g, new THREE.SphereGeometry(.13, 10, 8), 'diya', 0xffb347, a + .05, my, 2.8, { emissive: 0xff9a1f, emissiveIntensity: 1 });
+ }
+ /* curtains on windows / glass doors of living rooms */
+ const glz = [...T.wins, ...T.doors.filter(d => d.sl)];
+ for (const w of glz) {
+  const hz = w.x1 - w.x0 > w.y1 - w.y0;
+  if (hz) {
+   const mx = (w.x0 + w.x1) / 2, rIn = roomAt(mx, w.y1 + .4), rOut = roomAt(mx, w.y0 - .4);
+   const r = rIn && rIn.k === 'room' ? rIn : rOut && rOut.k === 'room' ? rOut : null; if (!r) continue;
+   const y = r === rIn ? w.y1 + .1 : w.y0 - .22;
+   bx('curt', w.x0 - .35, w.x0 + .55, y, y + .12, .25, 8.5); bx('curt', w.x1 - .55, w.x1 + .35, y, y + .12, .25, 8.5);
+   bx('steel', w.x0 - .5, w.x1 + .5, y + .03, y + .09, 8.55, 8.65);
+  }
+ }
+ /* plants, balcony set */
+ const has = id => T.rooms.some(r => r.id === id);
+ if (has('balcony')) { plant3(g, .7, -2.3, 0); plant3(g, 1.7, -2.45, 0, .8); plant3(g, 10.2, -2.35, 0, .9); plant3(g, 15.6, -2.3, 0, 1.1);
+  addM(g, new THREE.CylinderGeometry(.8, .8, .08, 20), 'wood2', 0x5b4030, 6.4, -1.4, 2.2); addM(g, new THREE.CylinderGeometry(.1, .1, 2.2, 8), 'rail', 0x3c3c3c, 6.4, -1.4, 1.1);
+  bx('fab2', 4.4, 5.6, -2.1, -.9, 0, 1.5); bx('fab2', 4.4, 4.6, -2.1, -.9, 1.5, 2.8); bx('fab2', 7.2, 8.4, -2.1, -.9, 0, 1.5); bx('fab2', 8.2, 8.4, -2.1, -.9, 1.5, 2.8); }
+ if (has('hall')) { plant3(g, 8.3, 30.0, 0, 1.15); plant3(g, 15.05, 22.7, 0, 1); }
+ if (has('living')) plant3(g, 8.3, 11.4, 0, 1.15);
+ if (has('bed2')) plant3(g, 15.0, 46.7, 0, 1);
+ /* ceiling downlights (inside view) */
+ DL = new THREE.Group(); G3.add(DL);
+ for (const r of T.rooms) {
+  if (r.k !== 'room' && r.k !== 'wet') continue;
+  const xs = r.p.map(q => q[0]), ys = r.p.map(q => q[1]);
+  const x0 = Math.min(...xs), x1 = Math.max(...xs), y0 = Math.min(...ys), y1 = Math.max(...ys);
+  const nx = Math.max(1, Math.round((x1 - x0) / 4.5)), ny = Math.max(1, Math.round((y1 - y0) / 4.5));
+  for (let i = 0; i < nx; i++) for (let j = 0; j < ny; j++) {
+   const x = x0 + (i + .5) * (x1 - x0) / nx, y = y0 + (j + .5) * (y1 - y0) / ny;
+   if (inPoly(x, y, r.p)) addM(DL, new THREE.CylinderGeometry(.22, .22, .04, 14), 'dl', 0xfff4dc, x, y, WH - .03, { emissive: 0xfff4dc, emissiveIntensity: 1 });
+  }
+ }
+};
+
+/* ---------- street + building exterior (video) ---------- */
+let GX = null, GXS = null, GXO = null, CAR = null, CDOOR = null;
+const XC = { ground: 0xa39d90, road: 0x3b3d40, mark: 0xf0f0f0, foot: 0xbab3a6, park: 0x7da35a, hedge: 0x557f3b, nb1: 0xd9cfbf, nb2: 0xc4bdb2, nb3: 0xe6d8c2, nb4: 0xb9c2c6, nbd: 0x47443f, nwin: 0x34495a, white: 0xf5f2eb, wall2: 0xece7de, frame: 0x3d4045, wood: 0x8a5a3c, conc: 0xbfbab0, tile: 0x8f8b84, rail: 0x2e2e2e, dark: 0x22303b, lite: 0xfff3d6, city: 0xb7b3ab, city2: 0xa9aeb2 };
+const carG = (col, L, W) => {
+ const g = new THREE.Group(), k = 'car' + col.toString(16);
+ const bm = (kk, c, x0, x1, y0, y1, h0, h1, o) => { const m = new THREE.Mesh(new THREE.BoxGeometry(x1 - x0, h1 - h0, y1 - y0), mat(kk, c, o)); m.position.set((x0 + x1) / 2, (h0 + h1) / 2, -(y0 + y1) / 2); g.add(m); return m; };
+ bm(k, col, -L / 2, L / 2, -W / 2, W / 2, .75, 2.5);
+ bm(k, col, -L / 2 + .3, L / 2 - .3, -W / 2 + .05, W / 2 - .05, .55, .75);
+ bm('cglass', 0x1d2a35, -L / 2 + 2.6, L / 2 - 3.5, -W / 2 + .35, W / 2 - .35, 2.5, 3.95, { transparent: true, opacity: .5, side: THREE.DoubleSide, depthWrite: false });
+ bm(k, col, -L / 2 + 2.8, L / 2 - 3.7, -W / 2 + .45, W / 2 - .45, 3.95, 4.15);
+ bm('dash', 0x1f1f1f, L / 2 - 3.6, L / 2 - 3.0, -W / 2 + .4, W / 2 - .4, 2.5, 2.95);
+ for (const sx of [-1, 1]) for (const sy of [-1, 1]) { const w = new THREE.Mesh(new THREE.CylinderGeometry(.95, .95, .7, 18), mat('tyre', 0x1b1b1b)); w.rotation.x = Math.PI / 2; w.position.set(sx * (L / 2 - 2.4), .95, -sy * (W / 2 - .3)); g.add(w); }
+ for (const sy of [-1, 1]) { bm('hl', 0xfff7e0, L / 2, L / 2 + .05, sy * 1.9 - .5, sy * 1.9 + .5, 1.8, 2.2, { emissive: 0xfff7e0, emissiveIntensity: .6 }); bm('tl', 0xb3241b, -L / 2 - .05, -L / 2, sy * 1.9 - .5, sy * 1.9 + .5, 1.8, 2.2, { emissive: 0x7a0f0a, emissiveIntensity: .6 }); }
+ return g;
+};
+const buildExt = () => {
+ const XS = {}, XO = {};
+ const mk = D => (k, x0, x1, y0, y1, h0, h1) => pushBox(D[k] || (D[k] = []), Math.min(x0, x1), Math.max(x0, x1), Math.min(y0, y1), Math.max(y0, y1), h0, h1);
+ const S = mk(XS), O = mk(XO);
+ GX = new THREE.Group(); GXS = new THREE.Group(); GXO = new THREE.Group(); GX.add(GXS, GXO); S3.add(GX); GX.visible = false;
+ /* street */
+ S('ground', -320, 340, -300, 220, -1.2, -.62);
+ S('road', -320, 340, -26, -4, -.62, -.5);
+ for (let x = -320; x < 340; x += 14) S('mark', x, x + 7, -15.2, -14.8, -.5, -.48);
+ S('foot', -320, 340, -4, 0, -.62, 0); S('foot', -320, 340, -30, -26, -.62, 0);
+ S('park', -320, 340, -230, -30, -.62, -.25); S('foot', -320, 340, -62, -57, -.25, -.18);
+ S('hedge', -320, 340, -31.6, -30.2, -.25, 2.3);
+ for (let i = 0; i < 9; i++) { const x0 = -300 + i * 72, h = 45 + (i * 37) % 40; S(i % 2 ? 'city' : 'city2', x0, x0 + 55 + (i % 3) * 8, -275, -238, -.6, h); }
+ /* neighbours */
+ const NB = []; for (let k = 0; k < 8; k++) { NB.push([-16.4 * (k + 1), -16.4 * k]); NB.push([16.4 * (k + 1), 16.4 * (k + 2)]); }
+ NB.forEach(([x0, x1], i) => {
+  const n = [4, 3, 4, 4, 3, 4, 4, 3, 4, 3, 4, 4, 3, 4, 4, 3][i], top = 10 + n * 10.5 - 1, col = ['nb1', 'nb2', 'nb3', 'nb4'][i % 4], a = x0 + .3, b = x1 - .3, p = i % 3 === 1 ? -2 : -3;
+  S('nbd', a, b, .6, 45, -.6, 9); S('conc', a, a + 1, 0, 1.2, -.6, 9); S('conc', b - 1, b, 0, 1.2, -.6, 9); S('tile', a, b, 0, 45, -.6, -.02);
+  S(col, a, b, 1.5, 45, 9, top);
+  for (let m = 1; m <= n; m++) { const fb = 10 + (m - 1) * 10.5; S('white', a, b, p, 1.5, fb - 1, fb); S(i % 2 ? 'rail' : col, a, b, p, p + .15, fb, fb + 3.3); S('nwin', a + 1, b - 1, 1.4, 1.5, fb + 1, fb + 7.6); }
+  S(col, a, b, p, 1.5, top, top + 3.2);
+ });
+ /* trees + lamps */
+ for (let i = 0; i < 22; i++) {
+  const x = -190 + i * 19 + (i % 3) * 5, y = i % 2 ? -42 : -51 - (i % 4) * 9, r = 5 + (i % 3);
+  addM(GXS, new THREE.CylinderGeometry(.45, .65, 10, 8), 'trunk', 0x6b4a2f, x, y, 4.6);
+  addM(GXS, new THREE.SphereGeometry(r, 14, 10), i % 2 ? 'crown' : 'crown2', i % 2 ? 0x4f7f37 : 0x5f8f3f, x, y, 10 + r * .8);
+ }
+ for (let x = -130; x <= 160; x += 48) { S('frame', x - .18, x + .18, -3.6, -3.24, 0, 17); S('frame', x - .1, x + .1, -6.4, -3.4, 16.8, 17.1); S('lite', x - .35, x + .35, -6.4, -5.6, 16.6, 16.8); }
+ /* our building */
+ O('tile', 0, 16.4, 0, 45.1, -.6, 0);
+ for (const [x0, x1, y0, y1] of COLS) O('conc', x0, x1, y0, y1, 0, 9);
+ O('wall2', 0, .75, 0, 45.1, 0, 9); O('wall2', 15.65, 16.4, 0, 45.1, 0, 9); O('wall2', 0, 16.4, 44.35, 45.1, 0, 9);
+ O('wall2', 7.25, 7.625, 11.75, 21, 0, 9); O('wall2', 7.25, 7.625, 24, 30.875, 0, 9); O('wall2', .75, 7.625, 11.75, 12.125, 0, 9); O('wall2', .75, 7.625, 30.5, 30.875, 0, 9);
+ O('dark', 2.25, 5.25, 24.2, 24.45, 0, 7);
+ for (const y of [6, 20, 34]) O('lite', 10.4, 12.8, y - .35, y + .35, 8.92, 9);
+ for (let n = 1; n <= 5; n++) {
+  const b = 10 + (n - 1) * 10.5;
+  O('white', 0, 16.4, -3, 48.1, b - 1, b);
+  if (n === 5) break;
+  O('wall2', 0, 16.4, 1.75, 48.1, b, b + 9.5);
+  O('white', 0, 1, 1, 1.75, b, b + 9.5); O('white', 1, 4, 1, 1.75, b + 7, b + 9.5); O('dark', 1, 4, 1.55, 1.7, b, b + 7);
+  O('white', 4, 10.7, 1, 1.75, b, b + 9.5);
+  O('white', 10.7, 13.3, 1, 1.75, b, b + 3); O('white', 10.7, 13.3, 1, 1.75, b + 7, b + 9.5); O('dark', 10.7, 13.3, 1.55, 1.7, b + 3, b + 7);
+  O('white', 13.3, 16.4, 1, 1.75, b, b + 9.5); O('wood', 13.3, 16.4, .9, 1, b, b + 9.5);
+  O('xglass', 1, 4, 1.25, 1.32, b, b + 7); O('xglass', 10.7, 13.3, 1.25, 1.32, b + 3, b + 7);
+  O('xglass', .1, 16.3, -3, -2.9, b + .3, b + 3.4); O('rail', 0, 16.4, -3.02, -2.86, b + 3.4, b + 3.55);
+  O('xglass', 0, .1, -3, 1, b + .3, b + 3.4); O('xglass', 16.3, 16.4, -3, 1, b + .3, b + 3.4);
+  plant3(GXO, 1.1, -2.2, b, .9); plant3(GXO, 15.3, -2.2, b, 1);
+ }
+ O('white', 0, 16.4, -3, -2.6, 52, 55); O('white', 0, .4, -3, 48.1, 52, 55); O('white', 16, 16.4, -3, 48.1, 52, 55); O('white', 0, 16.4, 47.7, 48.1, 52, 55);
+ O('wall2', .75, 7.625, 11.75, 30.875, 52, 61); O('conc', 9, 13, 38, 44, 52, 56.5);
+ O('frame', -.3, 0, -3.25, 1.75, 9, 55.3); O('frame', 16.4, 16.7, -3.25, 1.75, 9, 55.3); O('frame', -.3, 16.7, -3.25, -2.6, 55, 55.3);
+ const gl = mat('xglass', 0x9cc9e8, { transparent: true, opacity: .3, depthWrite: false, side: THREE.DoubleSide });
+ for (const [D, G] of [[XS, GXS], [XO, GXO]]) for (const k in D) G.add(meshOf(D[k], k === 'xglass' ? gl : mat('x' + k, XC[k], k === 'lite' ? { emissive: XC[k], emissiveIntensity: .8 } : undefined)));
+ /* parked cars in stilt + arriving car */
+ [[7.6, 0xe9e9e9, 13.4], [22.1, 0xb83a2e, 13.2], [37.2, 0x5b6b7a, 12.4]].forEach(([y, c, L]) => { const g = carG(c, L, 5.6); g.rotation.y = -Math.PI / 2; g.position.set(11.64, 0, -y); GXO.add(g); });
+ CAR = carG(0x24466e, 14, 6);
+ CAR.rotation.y = Math.PI;
+ const piv = new THREE.Group(); piv.position.set(14 / 2 - 3.2, 0, 6 / 2 + .02); CAR.add(piv);
+ const dp = new THREE.Mesh(new THREE.BoxGeometry(3.4, 1.8, .14), mat('car24466e', 0x24466e)); dp.position.set(-1.7, 1.62, 0); piv.add(dp);
+ const dg = new THREE.Mesh(new THREE.BoxGeometry(3.0, 1.4, .06), mat('cglass', 0x1d2a35)); dg.position.set(-1.6, 3.2, 0); piv.add(dg);
+ CDOOR = piv; GXS.add(CAR);
+};
+
+/* ---------- cinematic video ---------- */
+const CX = 8.6, CY = -22.5;
+const SH = [
+ { d: 7, sc: 'ext', cap: 'Aapka naya ghar', sub: `16'5" × 45'1" plot · South facing · Stilt + 4 floor`, cout: 0,
+   car: u => [150 - 141.4 * (1 - Math.pow(1 - Math.min(1, u / .85), 3)), 0],
+   k: [[0, -60, -165, 92, 6, -10, 16], [.5, -38, -105, 46, 8, -14, 12], [1, -14, -52, 11, CX, CY, 3]] },
+ { d: 6.5, sc: 'ext', cap: 'Gaadi se utariye', sub: 'Saamne 6 m ki road, uske paar park', cout: 1,
+   car: u => [CX, Math.max(0, Math.min(1, (u - .1) / .3))],
+   k: [[0, CX - 2.4, CY + 1.35, 2.95, CX - 3.2, 6, 4.5], [.3, CX - 2.4, CY + 1.4, 3.0, CX - 3, 6, 6], [.6, CX - 2.6, CY + 4.0, 4.6, 8, 2, 16], [1, CX - 2.6, CY + 4.8, 5.2, 8.2, 1, 36]] },
+ { d: 8, sc: 'ext', cin: 1, cap: 'Stilt parking', sub: '3 car (tandem) · 2-wheeler · seedhi + 6×6 lift', car: () => [CX, 1],
+   k: [[0, CX - 2.6, CY + 4.8, 5.2, 8.2, 1, 36], [.3, 7.2, -9, 5.3, 8.3, 6, 9], [.62, 8.0, 3, 5.3, 8.3, 16, 5], [1, 8.15, 17.2, 5.3, 6.4, 22.5, 4.6]] },
+ { d: 2.4, sc: 'blk', cap: 'Lift se 2nd floor', sub: 'Har floor par yahi 2BHK' },
+ { d: 4.5, sc: 'in', cap: 'Main door', sub: 'Landing se seedha living + dining', k: [[0, 5.6, 22.6, 5.3, 12, 22.8, 4.6], [1, 8.9, 23.2, 5.3, 14, 27, 4.0]] },
+ { d: 5.5, sc: 'in', cap: 'Living room', sub: `L-sofa · lift wali deewar par 55-65" TV`, k: [[0, 8.6, 30.0, 5.4, 15, 22.5, 3.0], [1, 9.4, 28.6, 5.4, 14.5, 19.5, 3.2]] },
+ { d: 5, sc: 'in', cap: 'Sofa se TV', sub: 'TV ki deewar par wooden panel, neeche TV unit', k: [[0, 14.7, 22.0, 4.9, 8, 27.4, 4.4], [1, 13.6, 21.3, 4.9, 8, 28.3, 4.5]] },
+ { d: 5, sc: 'in', cap: 'Dining', sub: '4-seater · upar pendant light', k: [[0, 14.6, 24.4, 5.6, 11.5, 17.5, 2.4], [1, 9.4, 23.4, 5.4, 13, 18.2, 2.6]] },
+ { d: 6, sc: 'in', cap: 'Modular kitchen', sub: 'Chulha + oven South-East mein · RO North-East mein · double-door fridge', k: [[0, 8.6, 13.4, 5.4, 14, 13, 4.2], [.45, 11.4, 13.0, 5.4, 14.5, 6, 3.8], [1, 12.0, 10.5, 5.3, 13, 2.5, 3.6]] },
+ { d: 5.5, sc: 'in', cap: 'Bedroom 1 (South-West)', sub: 'Sirhana East · bed ke saamne TV · balcony ka glass sliding door', k: [[0, 9.4, 11.2, 5.4, 2, 4, 3.2], [1, 8.6, 10.9, 5.4, 2.2, 1.5, 3.8]] },
+ { d: 4.5, sc: 'in', cap: 'Pooja room (North-East)', sub: 'Mandir East deewar par · pooja karte waqt mooh East', k: [[0, 11.5, 33.95, 5.2, 15.3, 32.6, 3.5], [1, 12.5, 33.8, 5.0, 15.4, 32.6, 3.9]] },
+ { d: 5.5, sc: 'in', cap: 'Master bedroom', sub: 'Sirhana East · TV saamne · closet ke andar se bathroom', k: [[0, 14.9, 35.4, 5.4, 9, 44, 3.4], [1, 13.0, 35.5, 5.4, 6, 41.5, 4.2]] },
+ { d: 4.5, sc: 'in', cap: 'Walk-in closet', sub: 'Bedroom → closet → bathroom (glass sliding door)', k: [[0, 10.2, 38.2, 5.3, 2, 39.4, 4.4], [1, 7.4, 38.6, 5.3, 2.4, 40.6, 4.2]] },
+ { d: 6, sc: 'in', cap: 'Balcony', sub: '4 ft gehri · saamne road aur park', k: [[0, 2.6, 4.6, 5.4, 2.8, -5, 4.8], [.45, 2.7, -.8, 5.4, 6, -20, 1], [1, 6.5, -1.6, 5.4, 14, -60, -12]] },
+ { d: 4.5, sc: 'blk', cap: 'Ready to move', sub: 'Yeh sirf design idea hai: construction se pehle architect aur structural engineer ko dikhayein. Vastu ke niyam parampara ke hisaab se badalte hain, guarantee nahi.' }
+];
+const FDUR = SH.reduce((s, q) => s + q.d, 0);
+const FILM = { on: false, rec: false, t0: 0, raf: 0, save: null, last: -1 };
+const easeIO = u => u < .5 ? 2 * u * u : 1 - ((-2 * u + 2) ** 2) / 2;
+const crKey = (k, u) => {
+ let i = 0; while (i < k.length - 2 && u > k[i + 1][0]) i++;
+ const a = k[Math.max(0, i - 1)], b = k[i], c = k[i + 1], d = k[Math.min(k.length - 1, i + 2)];
+ const s = Math.max(0, Math.min(1, (u - b[0]) / ((c[0] - b[0]) || 1))), s2 = s * s, s3 = s2 * s;
+ return b.slice(1).map((_, j) => { const p0 = a[j + 1], p1 = b[j + 1], p2 = c[j + 1], p3 = d[j + 1]; return .5 * (2 * p1 + (-p0 + p2) * s + (2 * p0 - 5 * p1 + 4 * p2 - p3) * s2 + (-p0 + 3 * p1 - 3 * p2 + p3) * s3); });
+};
+const clamp01 = v => Math.max(0, Math.min(1, v));
+const fEl = id => document.getElementById(id);
+const filmAt = t => {
+ t = Math.max(0, Math.min(FDUR - 1e-3, t)); FILM.lt = t;
+ let s = 0, i = 0; while (i < SH.length - 1 && t >= s + SH[i].d) { s += SH[i].d; i++; }
+ const q = SH[i], lt = t - s, u = lt / q.d, sc = q.sc;
+ G3.visible = sc === 'in'; GX.visible = sc !== 'blk'; GXO.visible = sc === 'ext'; GXS.position.y = sc === 'in' ? -20.5 : 0;
+ CEIL.visible = sc === 'in'; if (DL) DL.visible = sc === 'in';
+ if (q.car) { const c = q.car(u); CAR.position.set(c[0], -.5, -CY); CDOOR.rotation.y = easeIO(c[1]) * 1.15; }
+ const asp = C3.aspect || 16 / 9;
+ C3.fov = Math.min(100, 2 * Math.atan(Math.tan(37 * Math.PI / 180) / asp) * 180 / Math.PI);
+ if (q.k) { const v = crKey(q.k, easeIO(u)); C3.position.set(v[0], v[2], -v[1]); C3.lookAt(v[3], v[5], -v[4]); }
+ C3.updateProjectionMatrix();
+ R3.render(S3, C3);
+ const fin = q.cin ? 1 : clamp01(lt / .55), fout = q.cout ? 1 : clamp01((q.d - lt) / .55);
+ fEl('fxfade').style.opacity = sc === 'blk' ? 1 : (1 - Math.min(fin, fout)).toFixed(3);
+ const capO = clamp01((lt - .45) / .45) * clamp01((q.d - lt - .25) / .45);
+ if (FILM.last !== i) {
+  FILM.last = i;
+  fEl('fxcap').querySelector('b').textContent = sc === 'blk' ? '' : q.cap; fEl('fxcap').querySelector('span').textContent = sc === 'blk' ? '' : q.sub;
+  fEl('fxmid').querySelector('b').textContent = sc === 'blk' ? q.cap : ''; fEl('fxmid').querySelector('span').textContent = sc === 'blk' ? q.sub : '';
+ }
+ fEl('fxcap').style.opacity = sc === 'blk' ? 0 : capO.toFixed(3);
+ fEl('fxmid').style.opacity = sc === 'blk' ? capO.toFixed(3) : 0;
+ fEl('fxbar').style.width = (t / FDUR * 100).toFixed(2) + '%';
+};
+/* draw one finished frame (3D + captions) to a 2D canvas, for the video file */
+let FXC = null;
+const wrapTxt = (g, txt, maxW) => { const out = []; let line = ''; for (const w of txt.split(' ')) { const tl = line ? line + ' ' + w : w; if (g.measureText(tl).width > maxW && line) { out.push(line); line = w; } else line = tl; } if (line) out.push(line); return out; };
+const filmFrame = (t, q) => {
+ filmAt(t);
+ const cv = R3.domElement, W = cv.width, H = cv.height;
+ if (!FXC) FXC = document.createElement('canvas');
+ FXC.width = W; FXC.height = H;
+ const g = FXC.getContext('2d'), ff = getComputedStyle(document.body).fontFamily, u = W / 100;
+ g.drawImage(cv, 0, 0);
+ const op = id => +(fEl(id).style.opacity || 0);
+ g.globalAlpha = 1; g.fillStyle = '#fff'; g.font = `700 ${1.5 * u}px ${ff}`; g.textBaseline = 'top'; g.shadowColor = 'rgba(0,0,0,.6)'; g.shadowBlur = 6;
+ g.fillText(document.querySelector('.fxtop').textContent, 3.5 * u, 3 * H / 100);
+ g.shadowBlur = 0;
+ const cO = op('fxcap');
+ if (cO > 0) {
+  const gr = g.createLinearGradient(0, H * .62, 0, H); gr.addColorStop(0, 'rgba(0,0,0,0)'); gr.addColorStop(1, 'rgba(0,0,0,.62)');
+  g.globalAlpha = cO; g.fillStyle = gr; g.fillRect(0, H * .62, W, H * .38);
+  g.fillStyle = '#fff'; g.textBaseline = 'alphabetic';
+  g.font = `700 ${4.2 * u}px ${ff}`; g.fillText(fEl('fxcap').querySelector('b').textContent, 4 * u, H * .855);
+  g.font = `400 ${1.9 * u}px ${ff}`; g.globalAlpha = cO * .92; g.fillText(fEl('fxcap').querySelector('span').textContent, 4 * u, H * .915);
+ }
+ const fO = op('fxfade');
+ if (fO > 0) { g.globalAlpha = fO; g.fillStyle = '#000'; g.fillRect(0, 0, W, H); }
+ const mO = op('fxmid');
+ if (mO > 0) {
+  g.globalAlpha = mO; g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.fillStyle = '#ffe600'; g.font = `700 ${5.5 * u}px ${ff}`; g.fillText(fEl('fxmid').querySelector('b').textContent, W / 2, H * .47);
+  g.fillStyle = '#fff'; g.font = `400 ${1.9 * u}px ${ff}`;
+  wrapTxt(g, fEl('fxmid').querySelector('span').textContent, W * .7).forEach((l, k) => g.fillText(l, W / 2, H * .56 + k * 2.9 * u));
+  g.textAlign = 'left';
+ }
+ g.globalAlpha = 1;
+ return FXC.toDataURL('image/jpeg', q || .9);
+};
+const filmStart = rec => {
+ if (FILM.on || !R3) return;
+ tourStop(); tw3 = null;
+ FILM.save = { tab, show, sel, cam: V3.cam };
+ FILM.on = true; FILM.rec = rec; FILM.last = -1; FILM.lt = null;
+ tab = 'up'; show = true; sel = null;
+ build3(); V3.key = '';
+ for (const id in FLR) FLR[id].material.color.setHex(FLR[id].userData.base);
+ if (MAT.col) MAT.col.color.setHex(0xebe6dc);
+ if (!GX) buildExt();
+ S3.background = new THREE.Color(0xcfe0ee); S3.fog = new THREE.Fog(0xcfe0ee, 170, 560);
+ fEl('v3film').hidden = false; fEl('v3lab').hidden = true;
+ for (const id of ['v3pad-o', 'v3pad-i', 'v3tour']) fEl(id).hidden = true;
+ fEl('v3film-go').textContent = '■ Video band karein';
+ if (rec) return;
+ FILM.t0 = performance.now();
+ const loop = () => { if (!FILM.on) return; const t = (performance.now() - FILM.t0) / 1000; if (t >= FDUR) { filmStop(); return; } filmAt(t); FILM.raf = requestAnimationFrame(loop); };
+ loop();
+};
+function filmStop() {
+ if (!FILM.on) return;
+ FILM.on = false; cancelAnimationFrame(FILM.raf);
+ const s = FILM.save; tab = s.tab; show = s.show; sel = s.sel;
+ GX.visible = false; G3.visible = true; S3.fog = null; if (MAT.col) MAT.col.color.setHex(COL3.col);
+ fEl('v3film').hidden = true; fEl('v3lab').hidden = false;
+ fEl('v3film-go').textContent = '🎬 Video (ready-to-move)';
+ V3.key = ''; sync3(); setCam(s.cam === 'in' ? 'in' : 'orbit');
+}
+
 const init3 = () => {
  const cv = document.getElementById('v3c');
- R3 = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+ R3 = new THREE.WebGLRenderer({ canvas: cv, antialias: true, preserveDrawingBuffer: REC });
  R3.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
  S3 = new THREE.Scene();
  C3 = new THREE.PerspectiveCamera(40, 1, .2, 600);
@@ -1195,6 +1594,8 @@ const init3 = () => {
  });
  for (const b of document.querySelectorAll('#v3bar [data-cam]')) b.addEventListener('click', () => setCam(b.dataset.cam));
  document.getElementById('v3go').addEventListener('click', () => (TOUR.on ? tourStop() : tourStart()));
+ document.getElementById('v3film-go').addEventListener('click', () => (FILM.on ? filmStop() : filmStart(false)));
+ document.getElementById('fxstop').addEventListener('click', filmStop);
  document.getElementById('v3tp').addEventListener('click', tourPrev);
  document.getElementById('v3tn').addEventListener('click', tourNext);
  document.getElementById('v3room').addEventListener('change', e => { tourStop(); goRoom(e.target.value, true); pickRoom(e.target.value); });
@@ -1208,7 +1609,7 @@ const init3 = () => {
 };
 const bg3 = () => { if (S3) S3.background = new THREE.Color(getComputedStyle(document.querySelector('figure')).backgroundColor); };
 const sync3 = () => {
- if (!R3) return;
+ if (!R3 || FILM.on) return;
  const key = tab + opt + show;
  if (key !== V3.key) { tourStop(); V3.key = key; build3(); if (V3.cam === 'in') goRoom(sel); }
  bg3(); recolor3(); size3(); req3();
@@ -1227,10 +1628,93 @@ const setView = on => {
  V3.busy = true; msg3.textContent = '3D model load ho raha hai…'; msg3.hidden = false;
  load3().then(() => {
   init3(); msg3.hidden = true; V3.busy = false; size3(); sync3(); Object.assign(O3, orbitHome()); setCam('orbit');
+  if (REC) { filmStart(true); window.__film = { dur: FDUR, at: filmAt, ready: true, frame: filmFrame }; }
  }, () => { V3.busy = false; msg3.textContent = '3D model load nahi hua. Internet check karke dobara "3D model" dabayein.'; });
 };
 document.getElementById('v2d').addEventListener('click', () => setView(false));
 document.getElementById('v3d').addEventListener('click', () => setView(true));
+if (REC) setView(true);
+
+/* ---------- page tabs ---------- */
+const PG = ['plan', 'video', 'cost'];
+const setPg = (pg, push) => {
+ if (!PG.includes(pg)) pg = 'plan';
+ for (const id of PG) document.getElementById('pg-' + id).hidden = id !== pg;
+ for (const b of document.querySelectorAll('#pgtabs [data-pg]')) b.setAttribute('aria-pressed', b.dataset.pg === pg);
+ if (pg !== 'video') { const v = document.getElementById('tourvid'); if (v) v.pause(); }
+ if (pg !== 'plan' && typeof FILM !== 'undefined' && FILM.on) filmStop();
+ if (push) history.replaceState(null, '', pg === 'plan' ? location.pathname + location.search : '#' + (pg === 'cost' ? 'kharcha' : 'video'));
+};
+for (const b of document.querySelectorAll('#pgtabs [data-pg]')) b.addEventListener('click', () => setPg(b.dataset.pg, true));
+if (location.hash === '#kharcha') setPg('cost'); else if (location.hash === '#video') setPg('video');
+
+/* ---------- cost estimate (andaza) ---------- */
+const AREA = { flat: 838, stilt: 740, mumty: 130 };
+const RATE = {
+ n: { grey: [1250, 420], fin: [650, 230], stilt: [180, 80], mumty: [200, 90] },
+ g: { grey: [1400, 460], fin: [1350, 400], stilt: [300, 110], mumty: [280, 110] },
+ rent: [400, 170]
+};
+const SCEN = [
+ { id: 's4', n: 'Stilt + 4 floor', d: '4 floor, sab apne liye (poora finish)', fl: 4, own: 4 },
+ { id: 's2', n: 'Stilt + 2 floor', d: '2 floor, dono poore finish', fl: 2, own: 2 },
+ { id: 's4r', n: 'Stilt + 4 (2 kiraye ke)', d: '2 floor apne (poora finish), 2 floor kiraye ke liye basic', fl: 4, own: 2 }
+];
+const est = (sc, q) => {
+ const R = RATE[q], rows = [];
+ const add = (n, area, [m, l], note) => rows.push({ n, note, m: area * m, l: area * l, f: 0 });
+ const fx = (n, m, l, f, note) => rows.push({ n, note, m: m * 1e5, l: l * 1e5, f: f * 1e5 });
+ const tot = AREA.stilt + sc.fl * AREA.flat + AREA.mumty;
+ add('Structure (grey): neev, column, slab, deewar, plaster, pipe-wire ke conduit', tot, R.grey, `${tot.toLocaleString('en-IN')} sq ft (stilt ${AREA.stilt} + ${sc.fl} × ${AREA.flat} + mumty ${AREA.mumty})`);
+ add(`Finishing: apne ${sc.own} floor (${q === 'g' ? 'achhi' : 'normal'} quality)`, sc.own * AREA.flat, R.fin, `${sc.own} × ${AREA.flat} sq ft`);
+ if (sc.fl > sc.own) add(`Finishing: kiraye ke ${sc.fl - sc.own} floor (basic, "dacha")`, (sc.fl - sc.own) * AREA.flat, RATE.rent, `${sc.fl - sc.own} × ${AREA.flat} sq ft`);
+ add('Stilt aur chhat ka mumty: farsh, paint, gate, light', AREA.stilt, R.stilt);
+ rows[rows.length - 1].m += AREA.mumty * R.mumty[0]; rows[rows.length - 1].l += AREA.mumty * R.mumty[1];
+ const lift = sc.fl === 4 ? (q === 'g' ? [15.5, 2.5] : [11, 2]) : (q === 'g' ? [12.5, 2] : [9, 1.5]);
+ fx(`Lift (6×6, ${sc.fl + 1} stop) machine + lagana`, lift[0], lift[1], 0, sc.fl === 2 ? 'Stilt + 2 mein lift zaroori nahi bhi ho sakti; shaft chhod kar baad mein laga sakte hain' : '');
+ const kw = q === 'g' ? [5.6, 1.4] : [2.4, .6];
+ fx(`Modular kitchen + wardrobe (apne ${sc.own} floor)`, kw[0] * sc.own, kw[1] * sc.own, 0);
+ if (sc.fl > sc.own) fx(`Kiraye wale floor: kitchen slab + sink`, .45 * (sc.fl - sc.own), .15 * (sc.fl - sc.own), 0);
+ fx('Purana ghar todna + malba hatana', 0, 3, 0, 'Purane sariya / eent bechne se kuch paisa wapas aa sakta hai');
+ fx('Naksha pass (MCD), architect, structural engineer, soil test', 0, 0, sc.fl === 4 ? (q === 'g' ? 8 : 6) : (q === 'g' ? 6 : 4.5));
+ fx('Bijli meter, paani, sewer connection', 0, 0, 1 + .25 * sc.fl);
+ const sum = k => rows.reduce((a, r) => a + r[k], 0);
+ const M = sum('m'), L = sum('l'), F = sum('f'), base = M + L + F, cont = base * .08;
+ return { rows, M, L, F, cont, total: base + cont, area: tot };
+};
+const lakh = v => (v / 1e5).toLocaleString('en-IN', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
+const rs = v => v >= 1e7 ? `₹${(v / 1e7).toLocaleString('en-IN', { maximumFractionDigits: 2 })} crore` : `₹${lakh(v)} lakh`;
+const CS = { sc: 's4', q: 'n' };
+const costRender = () => {
+ const g = document.getElementById('cgrid');
+ g.innerHTML = SCEN.map(sc => { const a = est(sc, 'n'), b = est(sc, 'g'); return `<button class="ccard" data-sc="${sc.id}" aria-pressed="${sc.id === CS.sc}"><h3>${sc.n}</h3><small>${sc.d}</small><span class="q"><span>Normal</span><b>${rs(a.total)}</b><span>Achhi</span><b>${rs(b.total)}</b></span><small>±10% tak upar-neeche ho sakta hai</small></button>`; }).join('');
+ for (const b of g.querySelectorAll('[data-sc]')) b.addEventListener('click', () => { CS.sc = b.dataset.sc; costRender(); });
+ for (const b of document.querySelectorAll('#cq [data-q]')) b.setAttribute('aria-pressed', b.dataset.q === CS.q);
+ const sc = SCEN.find(x => x.id === CS.sc), e = est(sc, CS.q);
+ document.getElementById('ctitle').textContent = `${sc.n} · ${CS.q === 'g' ? 'Achhi' : 'Normal'} quality: lagbhag ${rs(e.total)} (${rs(e.total * .9)} se ${rs(e.total * 1.1)})`;
+ const c = v => v ? lakh(v) : '–';
+ document.getElementById('costtbl').innerHTML = `<thead><tr><th>Kaam</th><th>Material (₹ lakh)</th><th>Mazdoori (₹ lakh)</th><th>Fees / anya (₹ lakh)</th><th>Kul (₹ lakh)</th></tr></thead><tbody>` +
+  e.rows.map(r => `<tr><td>${r.n}</td><td>${c(r.m)}</td><td>${c(r.l)}</td><td>${c(r.f)}</td><td>${lakh(r.m + r.l + r.f)}</td></tr>` + (r.note ? `<tr class="sub"><td colspan="5">${r.note}</td></tr>` : '')).join('') +
+  `<tr><td>Upar-neeche ke liye 8% (contingency)</td><td></td><td></td><td></td><td>${lakh(e.cont)}</td></tr>` +
+  `<tr class="tot"><td>Kul andaza</td><td>${lakh(e.M)}</td><td>${lakh(e.L)}</td><td>${lakh(e.F)}</td><td>${lakh(e.total)}</td></tr>` +
+  `<tr class="sub"><td colspan="5">Material ${Math.round(e.M / (e.M + e.L) * 100)}% : mazdoori ${Math.round(e.L / (e.M + e.L) * 100)}% · built-up area ${e.area.toLocaleString('en-IN')} sq ft · lagbhag ₹${Math.round(e.total / e.area).toLocaleString('en-IN')} per sq ft (sab milakar)</td></tr></tbody>`;
+ document.getElementById('cass').innerHTML = [
+  `Har upar ka floor ${AREA.flat} sq ft built-up (16'5" × 45'1" plot + aage-peeche 3-3 ft projection), stilt ${AREA.stilt} sq ft, chhat par seedhi-lift ka mumty ${AREA.mumty} sq ft.`,
+  'Material aap khud khareedein aur mazdoori ka theka (labour contract) alag dein: Delhi mein aam tareeka. Material ke rate mein GST shaamil.',
+  'Plot par abhi purana ghar hai, isliye todne aur malba hatane ka kharcha joda hai.',
+  'Kiraye wale 2 floor (jaise 3rd aur 4th) par structure poora, lekin andar basic kaam: baad mein kabhi bhi upgrade.',
+  'Rate Dec 2026 ke aas-paas ke: 2026 mein construction kharcha 8–12% badhne ki baat kahi gayi hai, isliye der se shuru karne par aur badh sakta hai.'
+ ].map(t => `<li>${t}</li>`).join('');
+ const r = (a) => `₹${a[0].toLocaleString('en-IN')} + ₹${a[1].toLocaleString('en-IN')} = ₹${(a[0] + a[1]).toLocaleString('en-IN')}`;
+ document.getElementById('crates').innerHTML = `<thead><tr><th>Kaam</th><th>Normal (material + mazdoori)</th><th>Achhi (material + mazdoori)</th></tr></thead><tbody>
+  <tr><td>Structure (grey)</td><td>${r(RATE.n.grey)}</td><td>${r(RATE.g.grey)}</td></tr>
+  <tr><td>Finishing (apna floor)</td><td>${r(RATE.n.fin)}</td><td>${r(RATE.g.fin)}</td></tr>
+  <tr><td>Finishing (kiraye ka, basic)</td><td>${r(RATE.rent)}</td><td>${r(RATE.rent)}</td></tr>
+  <tr><td>Stilt finishing</td><td>${r(RATE.n.stilt)}</td><td>${r(RATE.g.stilt)}</td></tr></tbody>`;
+};
+for (const b of document.querySelectorAll('#cq [data-q]')) b.addEventListener('click', () => { CS.q = b.dataset.q; costRender(); });
+costRender();
+
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { bg3(); req3(); });
 
 render();
