@@ -1,0 +1,1240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>16x45 south facing naksha</title>
+<meta name="claude:search" content="Interactive floor plan of a narrow south-facing house plot with stilt parking and four upper floors, with two layout options, furniture, dimensions, plumbing and electrical maps. A 3D model view can be rotated, zoomed, seen from the top or walked through room by room. Similar to an architect's 2D naksha with a dollhouse 3D viewer and vastu notes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#1a1a19);--ink:light-dark(#111,#f1f0ec);--mut:light-dark(#55554f,#aeaca4);--con:light-dark(#d8d8d4,#2c2c2a);--wall:light-dark(#151515,#e9e7e1);--room:light-dark(#fff,#232321);--wet:light-dark(#e9ecee,#2b2f31);--open:light-dark(#f3f3f1,#272725);--line:light-dark(#c8c8c3,#3d3d3a);--win:light-dark(#2f86cc,#86bdea);--y:#ffe600}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Hanken Grotesk",system-ui,-apple-system,"Segoe UI",sans-serif;overflow-x:clip}
+.band{padding-block:clamp(24px,4vw,56px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{border-bottom:1px solid var(--line)}
+h1{font-size:clamp(30px,4.4vw,48px);line-height:1.05;font-weight:500;margin:0 0 10px;letter-spacing:-.01em}
+.lede{margin:0;color:var(--mut);max-width:62ch}
+.figs{display:flex;flex-wrap:wrap;gap:12px 40px;margin-top:24px}
+.figs div{display:grid}
+.figs b{font-size:clamp(24px,3vw,32px);font-weight:700;line-height:1.1}
+.figs span{color:var(--mut);font-size:14px}
+main.wrap{display:grid;grid-template-columns:minmax(0,480px) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:start}
+@media(max-width:860px){main.wrap{grid-template-columns:minmax(0,1fr)}}
+figure{margin:0;background:var(--con);padding:clamp(10px,2vw,20px)}
+figure svg{display:block;width:100%;height:auto;max-width:460px;margin:0 auto}
+figcaption{font-size:14px;color:var(--mut);margin-top:10px;text-align:center}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}
+.tabs button{font:inherit;font-weight:500;min-height:44px;padding:8px 18px;border:1.5px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:var(--bg)}
+button:focus-visible,[tabindex]:focus-visible{outline:3px solid var(--win);outline-offset:2px}
+.pick{background:var(--y);color:#111;padding:20px 22px;margin-bottom:28px}
+.pick h2{margin:0;font-size:28px;line-height:1.1;font-weight:700}
+.pick .big{font-size:22px;font-weight:500;margin:6px 0 2px}
+.pick .meta{font-size:15px;margin:0 0 12px}
+.pick p{margin:8px 0 0;max-width:62ch}
+.pill{display:inline-block;font-size:13px;font-weight:700;padding:2px 10px;border:1.5px solid currentColor;white-space:nowrap}
+.pill.g{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.pill.o{background:var(--con);color:var(--ink);border-color:var(--con)}
+.pick .pill.g{background:#111;color:#ffe600;border-color:#111}
+.pick .pill.o{background:#fff8a8;color:#111;border-color:#111}
+h3{font-size:20px;margin:0 0 10px;font-weight:700}
+.scroll{overflow-x:auto}
+table{width:100%;border-collapse:collapse;font-size:15px}
+th{text-align:left;font-weight:500;color:var(--mut);font-size:14px;border-bottom:1.5px solid var(--ink);padding:6px 8px 6px 0}
+td{border-bottom:1px solid var(--line);padding:4px 8px 4px 0;vertical-align:middle}
+td.num{font-variant-numeric:tabular-nums}
+tr.on td{background:var(--y);color:#111}
+tr.on .pill.g{background:#111;color:#ffe600;border-color:#111}
+tr.on .pill.o{background:#fff8a8;color:#111}
+td button{font:inherit;font-weight:700;background:none;border:0;color:inherit;padding:10px 0;min-height:44px;text-align:left;cursor:pointer}
+tfoot td{font-weight:700;border-bottom:0;padding-top:10px}
+.note{font-size:14px;color:var(--mut);margin:10px 0 0}
+.vastu{margin-top:32px}
+.vastu ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.vastu li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:12px;align-items:start}
+.alt{margin-top:28px;border-top:1.5px solid var(--ink);padding-top:16px}
+.alt p{margin:0;max-width:66ch}
+footer{background:var(--ink);color:var(--bg);margin-top:clamp(32px,5vw,64px)}
+footer .wrap{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:24px 48px}
+footer h3{color:var(--bg)}
+footer p,footer li{max-width:62ch;margin:0 0 8px}
+footer ul{margin:0;padding-left:18px}
+/* plan */
+.wl{fill:var(--wall)}
+.rm{fill:var(--room);cursor:pointer;outline:none}
+.rm.wet{fill:var(--wet)}
+.rm.stair,.rm.open,.rm.lift{fill:var(--open)}
+.rail{fill:none;stroke:var(--ink);stroke-width:.2}
+.rm.shaft{fill:url(#hatch)}
+.rm.bay{fill:var(--open)}
+.col{fill:light-dark(#c8371e,#ff7a5c)}
+.gpart{fill:var(--win)}
+[hidden]{display:none!important}
+.vsw{margin:0 0 12px}
+#v3bar{margin:0 0 10px}
+#v3room{font:inherit;font-size:16px;min-height:44px;width:100%;margin:0 0 10px;padding:6px 10px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink)}
+.v3stage{position:relative;height:clamp(420px,72vh,760px);overflow:hidden;touch-action:none;outline:none}
+.v3stage:focus-visible{outline:3px solid var(--win)}
+#v3c{display:block;width:100%;height:100%;cursor:grab}
+#v3lab{position:absolute;inset:0;pointer-events:none}
+.l3{position:absolute;left:0;top:0;pointer-events:auto;font:inherit;font-size:12px;line-height:1.15;padding:3px 7px;border:1px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;white-space:nowrap;display:grid;text-align:center}
+.l3 span{display:none;font-size:11px}
+.l3.on{background:var(--y);color:#111;border-color:#111}
+.l3.on span{display:block}
+.v3pad{position:absolute;left:50%;bottom:10px;transform:translateX(-50%);display:flex;gap:6px}
+.v3pad button{font:inherit;font-size:20px;font-weight:700;width:48px;height:48px;border:1.5px solid var(--ink);background:var(--bg);color:var(--ink);cursor:pointer;touch-action:none}
+.v3tour{position:absolute;left:10px;right:10px;top:10px;display:flex;align-items:center;gap:8px;background:var(--y);color:#111;padding:6px;font-weight:700;font-size:14px}
+.v3tour span{flex:1;text-align:center}
+.v3tour button{font:inherit;width:44px;height:44px;border:1.5px solid #111;background:#fff;color:#111;cursor:pointer}
+#v3bar .go{background:var(--y);color:#111;border-color:#111}
+#v3msg{position:absolute;inset:auto 12px 12px 12px;margin:0;padding:10px 12px;background:var(--bg);border:1.5px solid var(--ink)}
+.v3help{font-size:14px;color:var(--mut);margin:10px 0 0}
+.dl{stroke:var(--ink);stroke-width:.05}
+.dt{font-size:.55px;font-weight:700;fill:var(--ink);text-anchor:middle;paint-order:stroke;stroke:var(--room);stroke-width:.2px;stroke-linejoin:round}
+.dt.ex{stroke:var(--con)}
+.fu.sh{fill:none;stroke:var(--mut);stroke-dasharray:.2 .14}
+.gl.sl{stroke-width:.14}
+.pp{fill:none;stroke-width:.13;stroke-linejoin:round}
+.pp.s{stroke:#1f6fd1}.pp.h{stroke:#d9611c}.pp.d{stroke:#7a5230;stroke-dasharray:.32 .16}
+.sy{font-size:.36px;font-weight:700;fill:#fff;text-anchor:middle}
+.mepkey{margin-top:14px;font-size:14px;text-align:left}
+.mepkey h3{font-size:17px;margin:0 0 8px}
+figure .mepkey svg{width:22px;height:22px;max-width:none;margin:0;flex:none}
+figure .mepkey svg.ln{width:28px;height:10px}
+.mepkey ul.k{list-style:none;padding:0;margin:0 0 10px;display:flex;flex-wrap:wrap;gap:6px 16px}
+.mepkey ul.k li{display:flex;align-items:center;gap:6px}
+.mepkey ul.nt{margin:0;padding-left:18px;color:var(--ink)}
+.mepkey ul.nt li{margin-bottom:4px}
+.fu{fill:var(--room);stroke:var(--mut);stroke-width:.06}
+.fu.k{fill:var(--ink);stroke:none}
+.fu.p{fill:var(--con);stroke:var(--mut)}
+.ft{font-size:.55px;fill:var(--mut);text-anchor:middle;font-weight:500}
+.ctl{display:grid;gap:10px;margin-bottom:20px}
+.ctl .lbl{font-size:14px;color:var(--mut)}
+#optnote{margin:0;font-size:15px}
+.rm.sel{fill:var(--y)}
+.rm:focus-visible{stroke:var(--win);stroke-width:.3}
+.gap{fill:var(--room)}
+.gap.flr{fill:var(--open)}
+.leaf{stroke:var(--ink);stroke-width:.12}
+.arc{fill:none;stroke:var(--ink);stroke-width:.05;stroke-dasharray:.25 .18}
+.wf{fill:none;stroke:var(--wall);stroke-width:.06}
+.gl{stroke:var(--win);stroke-width:.1}
+.dash{fill:none;stroke:var(--mut);stroke-width:.06;stroke-dasharray:.3 .2}
+.tread{stroke:var(--mut);stroke-width:.05}
+.path{fill:none;stroke:var(--ink);stroke-width:.07}
+.car{fill:none;stroke:var(--mut);stroke-width:.09}
+.lb{pointer-events:none}
+.lb text{fill:var(--ink);text-anchor:middle}
+.lb.on text{fill:#111}
+.lb .n{font-size:.8px;font-weight:700}
+.lb .s{font-size:.64px;font-weight:500}
+.dim line{stroke:var(--ink);stroke-width:.06}
+.dim text,.ann text{fill:var(--ink);font-size:.7px;text-anchor:middle;font-weight:500}
+.ann .road{fill:var(--bg)}
+.na{fill:var(--ink)}
+@media(max-width:600px){table{font-size:13px}.vastu li{grid-template-columns:minmax(0,1fr);gap:4px}}
+</style>
+</head>
+<body>
+<header class="band">
+ <div class="wrap">
+  <h1>2BHK naksha: 16'5" × 45'1" plot, South facing</h1>
+  <p class="lede">Neeche stilt parking (3 car), upar 4 floor, 6'×6' lift, aage 4 ft ki balcony. Upar ke floor aage-peeche 3-3 ft bahar nikle hain. Do option: sab floor same 2BHK, ya 1st floor par bada living. Furniture (L-sofa, TV, wardrobe, walk-in closet, pooja room) vastu ke hisaab se rakha hai. Drawing mein kisi bhi kamre ko dabayein to uska naap, area aur vastu note dikhega.</p>
+  <div class="figs" id="figs"></div>
+ </div>
+</header>
+
+<main class="wrap band">
+ <figure>
+  <div class="tabs vsw" role="group" aria-label="2D ya 3D"><button id="v2d" aria-pressed="true">2D naksha</button><button id="v3d" aria-pressed="false">3D model</button></div>
+  <div id="v3" hidden>
+   <div class="tabs" id="v3bar" role="group" aria-label="3D view">
+    <button data-cam="orbit" aria-pressed="true">Upar se (ghumao)</button>
+    <button data-cam="top" aria-pressed="false">Seedha upar</button>
+    <button data-cam="in" aria-pressed="false">Andar se</button>
+    <button id="v3go" class="go" aria-pressed="false">▶ Ghar ka tour</button>
+   </div>
+   <select id="v3room" aria-label="Kamra chunein" hidden></select>
+   <div class="v3stage" id="v3stage" tabindex="0" aria-label="3D model: kheench kar ghumayein">
+    <canvas id="v3c"></canvas><div id="v3lab"></div>
+    <div class="v3tour" id="v3tour" hidden><button id="v3tp" aria-label="Pichla kamra">◀</button><span id="v3tt"></span><button id="v3tn" aria-label="Agla kamra">▶</button></div>
+    <div class="v3pad" id="v3pad-o"><button data-o="l" aria-label="Baayein ghumao">⟲</button><button data-o="r" aria-label="Daayein ghumao">⟳</button><button data-o="in" aria-label="Paas (zoom in)">＋</button><button data-o="out" aria-label="Door (zoom out)">−</button><button data-o="home" aria-label="Poora ghar">⌂</button></div>
+    <div class="v3pad" id="v3pad-i" hidden><button data-i="l" aria-label="Baayein ghoomo">◀</button><button data-i="f" aria-label="Aage chalo">▲</button><button data-i="b" aria-label="Peeche chalo">▼</button><button data-i="r" aria-label="Daayein ghoomo">▶</button></div>
+    <p id="v3msg" hidden></p>
+   </div>
+   <p class="v3help" id="v3help"></p>
+  </div>
+  <svg id="plan" viewBox="-3.4 -8 24 62.4" role="img" aria-label="Floor plan drawing"></svg>
+  <figcaption>Upar North. Saare naap andar ke saaf naap (clear), feet-inch mein. Laal chaukor = pillar (lagbhag 12" × 15", deewar se 3" bahar).</figcaption>
+  <div class="mepkey" id="mepkey"></div>
+ </figure>
+ <section>
+  <div class="ctl">
+   <span class="lbl">Option chunein</span>
+   <div class="tabs" id="opts" role="group" aria-label="Option" style="margin:0">
+    <button id="o1" data-opt="1" aria-pressed="true">Option 1: sab floor same</button>
+    <button id="o2" data-opt="2" aria-pressed="false">Option 2: 1st floor bada living</button>
+   </div>
+   <p id="optnote"></p>
+   <span class="lbl">Floor</span>
+   <div class="tabs" id="tabs" role="group" aria-label="Floor" style="margin:0">
+    <button id="t-stilt" data-tab="stilt" aria-pressed="false">Stilt</button>
+    <button id="t-f1" data-tab="f1" aria-pressed="true">1st floor</button>
+    <button id="t-up" data-tab="up" aria-pressed="false">2nd–4th floor</button>
+    <button id="furn" aria-pressed="true">Furniture dikhayein</button>
+    <button id="dims" aria-pressed="true">Naap dikhayein</button>
+   </div>
+   <span class="lbl" id="modes-l">Map</span>
+   <div class="tabs" id="modes" role="group" aria-label="Map" style="margin:0">
+    <button data-mode="plan" aria-pressed="true">Naksha</button>
+    <button data-mode="pl" aria-pressed="false">Plumbing</button>
+    <button data-mode="el" aria-pressed="false">Bijli (electrical)</button>
+   </div>
+  </div>
+  <div class="pick" id="pick" aria-live="polite"></div>
+  <h3 id="sch-h">Kamron ki list</h3>
+  <div class="scroll">
+   <table id="sch"><thead><tr><th>Kamra</th><th>Naap (ft)</th><th>Area (sq ft)</th><th>Vastu</th></tr></thead><tbody></tbody><tfoot></tfoot></table>
+  </div>
+  <p class="note">Bahar ki deewar 9", andar ki 4½" maan kar naap nikale hain. Area andar ka (carpet) hai, lagbhag.</p>
+  <div class="vastu" id="vastu"></div>
+ </section>
+</main>
+
+<footer class="band">
+ <div class="wrap">
+  <div>
+   <h3>Zaroori baat</h3>
+   <p>Yeh sirf ek design idea hai. Construction se pehle kisi architect aur structural engineer ko zaroor dikhayein.</p>
+   <p>Vastu ke niyam alag-alag parampara mein alag hote hain aur badle ja sakte hain. Vastu kisi cheez ki guarantee nahi deta.</p>
+  </div>
+  <div>
+   <h3>Architect se yeh check karwayein</h3>
+   <ul>
+    <li>Stilt + 4 ke liye MCD bylaws (100 m² se chhota plot): height limit, FAR, ground coverage, stilt height, parking norms.</li>
+    <li>Aage-peeche 3 ft projection: peeche wale hisse ko kamre mein cover kar sakte hain ya nahi.</li>
+    <li>Lift: pit, overhead height aur machine ki jagah lift company se; fire safety norms.</li>
+    <li>Seedhi ka riser/tread floor height ke hisaab se. 3' ki flights minimum hain, check karwayein.</li>
+    <li>Pillar aur beam ka asli size structural engineer dega. Yahan 12" × 15" maan kar sab pillar plot ke andar rakhe hain; 9" deewar se yeh kamron aur stilt ki car lane mein lagbhag 3" bahar aate hain. Bada pillar aaya to kamre thode aur chhote honge.</li>
+    <li>Common bath ka exhaust duct (chhota shaft) chhat tak.</li>
+   </ul>
+  </div>
+ </div>
+</footer>
+
+<script>
+{
+const H = 45.1;
+const n = v => +v.toFixed(3);
+const P = ([x, y]) => `${n(x)},${n(H - y)}`;
+const R = (a, b, c, d) => [[a, b], [c, b], [c, d], [a, d]];
+const pts = p => p.map(P).join(' ');
+const area = p => Math.abs(p.reduce((s, [x, y], i) => { const [u, v] = p[(i + 1) % p.length]; return s + x * v - u * y; }, 0)) / 2;
+const box = p => { const xs = p.map(q => q[0]), ys = p.map(q => q[1]); return [(Math.min(...xs) + Math.max(...xs)) / 2, (Math.min(...ys) + Math.max(...ys)) / 2]; };
+const ST = { good: ['Achha', 'g'], ok: ['Chalega', 'o'], comp: ['Samjhauta', 'c'] };
+const pill = v => `<span class="pill ${ST[v][1]}">${ST[v][0]}</span>`;
+
+/* ---------- shared rooms ---------- */
+const STAIR = { id: 'stair', n: `Seedhi (stair)`, sn: `Seedhi`, k: 'stair', p: R(.75, 12.125, 7.25, 24.125), sz: `6'6" × 12'0"`, z: `West`, v: 'good', lab: [4, 22.9], common: 1,
+  note: `Seedhi West mein theek maani jaati hai. Lift ke saath ek hi landing hai, isliye stilt se har floor tak dono saath chalte hain.`,
+  use: `Dog-leg seedhi, 3'0" ki do flights. Landing se flat ka main door (East deewar mein) aur lift ka darwaza.` };
+const LIFT = { id: 'lift', n: `Lift`, k: 'lift', p: R(.75, 24.5, 6.75, 30.5), sz: `6'0" × 6'0"`, z: `West`, v: 'ok', common: 1,
+  note: `Lift West mein, seedhi ke saath. Vastu mein lift ka alag se pakka niyam kam milta hai, lekin West / South mein bhaari cheez theek maani jaati hai.`,
+  use: `6' × 6' lift shaft. Darwaza seedhi ki landing par khulta hai. Lift company se pit (neeche ka gaddha) aur upar ki height (overhead) confirm karein.` };
+const BALC = use => ({ id: 'balcony', n: `Balcony`, k: 'open', p: R(0, -3, 16.4, 1), sz: `16'5" × 4'0"`, z: `South (aage)`, v: 'ok', lab: [8.2, -1.1], common: 1,
+  note: `South mein balcony vastu mein chalega maani jaati hai. Khuli jagah North / East mein zyada achhi maani jaati hai. Bhaari gamle South-West wale hisse mein rakhein.`, use });
+const POOJA = { id: 'pooja', n: `Pooja room`, sn: `Pooja`, k: 'room', p: R(11, 30.875, 15.65, 34.375), sz: `4'8" × 3'6"`, z: `North-East`, v: 'good', small: 1, lab: [13.4, 33.4],
+  note: `North-East (ishan kon) pooja ke liye sabse achha maana jaata hai. Pooja room ke upar, neeche ya bagal mein koi toilet nahi hai.`,
+  use: `Living / dining se 2' ka darwaza (chahein to jaali ya ghanti wala). Bathroom ke darwaze ke saamne nahi. Mandir East deewar par: murti ka mooh West ki taraf, pooja karte waqt aapka mooh East ki taraf. Murti zameen se lagbhag 3 ft upar.` };
+const LOBBY = { id: 'lobby', n: `Lobby`, k: 'room', p: R(5.625, 30.875, 10.625, 34.375), sz: `5'0" × 3'6"`, z: `North-West`, v: 'ok', small: 1,
+  note: `Living se bedroom, pooja room aur common bathroom tak jaane ki chhoti jagah.`, use: `Yahan se common bathroom (West) aur master bedroom (North) ke darwaze. East mein pooja room ki band deewar, isliye bathroom ka darwaza pooja ke saamne nahi.` };
+const CBATH = { id: 'cbath', n: `Common bathroom`, sn: `Bath`, k: 'wet', p: R(.75, 30.875, 5.25, 36.375), sz: `4'6" × 5'6"`, z: `North-West`, v: 'good', lab: [3, 34.85],
+  note: `North-West (vayavya) mein toilet theek maana jaata hai.`,
+  use: `Sukha hissa: darwaze ke paas basin, West deewar par WC. Geela hissa: peeche 4'6" × 2'5" ka shower, beech mein glass partition (2'9" fixed glass + khula raasta), taaki poora bathroom geela na ho. Shower wala farsh 1" neecha. Bahar ki deewar nahi hai, isliye exhaust fan aur chhat tak chhota duct (lagbhag 1'6" × 2'0") jisme soil pipe bhi.` };
+const WARD = { id: 'ward', n: `Walk-in closet`, sn: `Walk-in`, k: 'room', p: R(.75, 36.75, 5.25, 41.475), sz: `4'6" × 4'8"`, z: `West / North-West`, v: 'good', small: 1, lab: [3.75, 39.6],
+  note: `Bhaari almirah aur kapdon ki jagah West / South-West mein theek maani jaati hai. Yeh closet master bedroom ki West deewar mein hai.`,
+  use: `Bedroom se 2'9" ka khula raasta. West aur South deewar par 1'6" gehre shelf aur hanging rack. Isi closet ke andar se attached bathroom ka darwaza: bedroom → closet → bathroom.` };
+const ABATH = { id: 'abath', n: `Attached bathroom`, sn: `Bath`, k: 'wet', p: R(.75, 41.85, 5.25, 47.35), sz: `4'6" × 5'6"`, z: `North-West`, v: 'good', lab: [3, 45.65],
+  note: `North-West mein toilet theek maana jaata hai. Common bath ke saath ek hi plumbing deewar hai, isliye kharcha bhi kam.`,
+  use: `Darwaza sirf walk-in closet ke andar se, sliding (khulne ki jagah nahi khaata). Sukha hissa: WC (South-West kone mein) aur basin (East deewar). Geela hissa: peeche 4'6" × 2'7" ka shower, glass partition ke saath, taaki poora bathroom geela na ho. Service lane (North) ki taraf ventilator aur exhaust.` };
+const BED2 = (n, sn) => ({ id: 'bed2', n, sn, k: 'room', eye: [14.8, 35.5, -.7], p: R(5.625, 34.75, 15.65, 47.35), sz: `10'0" × 12'7"`, z: `North / North-East`, v: 'ok', lab: [12.5, 36.4],
+  note: `North ka kamra bachchon ya naye jode ke liye theek maana jaata hai. Bed ka sirhana East deewar par hai, yaani sote waqt sir East ki taraf. North ki taraf sir na rakhein.`,
+  use: `5' × 6'6" ka bed East deewar se laga hai (sirhana East). TV (55") bed ke theek saamne West deewar par, lagbhag 9 ft door, closet ke raaste ke bagal mein. Bathroom closet ke andar se. Peeche ke 3 ft projection se kamra bada hua. North mein 6' khidki.` });
+const BACK_DOORS = [
+ { x0: 7.25, x1: 7.625, y0: 21, y1: 24, s: '+x', h: 'b', cl: 1 },
+ { x0: 2.25, x1: 5.25, y0: 24.125, y1: 24.5 },
+ { x0: 7.85, x1: 10.35, y0: 30.5, y1: 30.875 },
+ { x0: 5.25, x1: 5.625, y0: 31.2, y1: 33.45, s: '-x', h: 'a' },
+ { x0: 11.2, x1: 13.2, y0: 30.5, y1: 30.875, s: '+y', h: 'b' },
+ { x0: 7, x1: 9.75, y0: 34.375, y1: 34.75, s: '+y', h: 'a' },
+ { x0: 5.25, x1: 5.625, y0: 37.4, y1: 40.15 },
+ { x0: 2.6, x1: 4.85, y0: 41.475, y1: 41.85, sl: 1 }
+];
+const COLS = [[0, 1, 1, 2.25], [15.4, 16.4, 1, 2.25], [0, 1, 11.5, 12.75], [6.375, 7.625, 11.125, 12.125], [15.4, 16.4, 11.5, 12.75],
+ [0, 1, 22.875, 24.125], [6.75, 7.75, 24.125, 25.375], [15.4, 16.4, 23.875, 25.125], [0, 1, 30.875, 32.125], [6.75, 7.75, 29.625, 30.875], [15.4, 16.4, 29.625, 30.875],
+ [0, 1, 36.375, 37.625], [15.4, 16.4, 36.375, 37.625], [0, 1, 43.85, 45.1], [5.125, 6.125, 43.85, 45.1], [15.4, 16.4, 43.85, 45.1]];
+const PILLAR = `<li><span class="pill" style="background:light-dark(#c8371e,#ff7a5c);color:#fff;border-color:transparent">Pillar</span><span>16 pillar, lagbhag 12" × 15" maan kar. Bahar ki deewar 9" ki hai, isliye har pillar plot line ke andar rehkar kamre ki taraf lagbhag 3" bahar nikalta hai (drawing mein laal). Dono side ki deewar mein har 5 se 12 ft par, seedhi-lift ke kone par 3, peeche bath ki deewar mein 1. Lift ke 6' × 6' shaft mein koi pillar nahi. Aage beech mein pillar nahi (stilt par car ke raaste mein aata), wahan lagbhag 16 ft ka beam. Furniture pillar se bacha kar rakha hai.</span></li>`;
+const BACK_WINS = [{ x0: 8, x1: 14, y0: 47.35, y1: 48.1 }, { x0: 1.5, x1: 4, y0: 47.35, y1: 48.1 }];
+const BACK_FURN = [
+ { t: 'mandir', r: [15.05, 31.4, 15.65, 33.9] },
+ { t: 'bed', r: [8.9, 39.3, 15.4, 44.3], h: 'e', l: 'Bed' },
+ { t: 'tv', r: [5.625, 40.3, 6.1, 43.8], l: 'TV 55"', lp: [7.4, 42] },
+ { t: 'plat', r: [.75, 36.75, 2.25, 41.475] }, { t: 'plat', r: [2.25, 36.75, 5.25, 38.25] },
+ { t: 'basin', r: [1.1, 30.875, 2.5, 31.85], o: 's' }, { t: 'wc', r: [.75, 32.2, 2.95, 33.6], o: 'w' }, { t: 'shower', r: [.75, 33.9, 5.25, 36.375], l: 'Shower', lp: [3, 35.95] }, { t: 'glass', r: [1, 33.8, 3.7, 33.9] },
+ { t: 'wc', r: [.75, 41.85, 2.15, 43.75], o: 's' }, { t: 'basin', r: [4.25, 42.4, 5.25, 43.75], o: 'e' }, { t: 'shower', r: [.75, 44.75, 5.25, 47.35], l: 'Shower', lp: [3, 46.85] }, { t: 'glass', r: [1, 44.65, 3.7, 44.75] }
+];
+
+const BACK_P = [
+ { t: 'cw', x: 1.8, y: 31.25 }, { t: 'cw', x: 2.9, y: 32.4 }, { t: 'dr', x: 3.9, y: 32.2 },
+ { t: 'cw', x: 1.15, y: 34.6 }, { t: 'hw', x: 1.15, y: 35.4 }, { t: 'gy', x: 2.1, y: 36.05 }, { t: 'dr', x: 4, y: 35.95 }, { t: 'stk', x: 4.85, y: 36 },
+ { t: 'cw', x: 2.4, y: 42.2 }, { t: 'cw', x: 4.95, y: 43.4 }, { t: 'dr', x: 3.3, y: 43.9 },
+ { t: 'cw', x: 1.3, y: 45.6 }, { t: 'hw', x: 1.3, y: 46.4 }, { t: 'gy', x: 2.2, y: 47.05 }, { t: 'dr', x: 3.9, y: 46.95 }, { t: 'stk', x: 4.6, y: 48.45 }
+];
+const BACK_PIPES = [
+ { c: 'd', q: [[2.1, 32.9], [4.85, 32.9], [4.85, 36]] }, { c: 'd', q: [[3.9, 32.2], [3.9, 32.9]] }, { c: 'd', q: [[4, 35.95], [4.85, 35.95]] }, { c: 'd', q: [[1.8, 31.35], [1.8, 32.05], [4.85, 32.05], [4.85, 32.9]] },
+ { c: 's', q: [[4.5, 36.15], [1.15, 36.15], [1.15, 34.6]] }, { c: 's', q: [[1.15, 34.6], [1.15, 33.7], [2.9, 33.7], [2.9, 32.4]] },
+ { c: 'h', q: [[2.1, 36.05], [1.15, 36.05], [1.15, 35.4]] },
+ { c: 'd', q: [[1.45, 43.4], [1.45, 44.3], [4.6, 44.3], [4.6, 48.45]] }, { c: 'd', q: [[3.3, 43.9], [3.3, 44.3]] }, { c: 'd', q: [[3.9, 46.95], [4.6, 46.95]] }, { c: 'd', q: [[4.75, 43.1], [4.6, 43.1], [4.6, 44.3]] },
+ { c: 's', q: [[3.9, 48.45], [3.9, 47.2], [1.3, 47.2], [1.3, 45.6]] }, { c: 's', q: [[1.3, 45.6], [1.3, 44.55], [2.4, 44.55], [2.4, 42.2]] },
+ { c: 'h', q: [[2.2, 47.05], [1.3, 47.05], [1.3, 46.4]] }
+];
+const BACK_E = [
+ { t: 'l', x: 6.4, y: 33.9 }, { t: 'l', x: 14.2, y: 31.6 }, { t: 's6', x: 15.35, y: 34.1 },
+ { t: 'l', x: 3.4, y: 33.1 }, { t: 'ex', x: 3.4, y: 36.15 }, { t: 'sb', x: 5.05, y: 33.9 },
+ { t: 'l', x: 3.4, y: 43.1 }, { t: 'ex', x: 4.6, y: 47.1 },
+ { t: 'l', x: 3.75, y: 40.9 },
+ { t: 'f', x: 11.8, y: 41.8 }, { t: 'l', x: 7.4, y: 36.6 }, { t: 'ac', x: 11.8, y: 47.1 }, { t: 'tv', x: 6.4, y: 44.5 }, { t: 's6', x: 15.1, y: 38.7 }, { t: 's6', x: 15.1, y: 44.9 }, { t: 'sb', x: 10.15, y: 35.1 }
+];
+
+/* dimension chains: v = vertical at x, h = horizontal at y; o = text side */
+const chainV = (x, segs, o) => segs.map(([a, b, t]) => ({ a: [x, a], b: [x, b], t, o, ex: 1 }));
+const chainH = (y, segs, o, ex) => segs.map(([a, b, t]) => ({ a: [a, y], b: [b, y], t, o, ex }));
+const DIM_W_BACK = [[24.5, 30.5, `6'0"`], [30.875, 36.375, `5'6"`], [36.75, 41.475, `4'8"`], [41.85, 47.35, `5'6"`]];
+const DIM_E_BACK = [[30.875, 34.375, `3'6"`], [34.75, 47.35, `12'7"`]];
+const DIM_TOP = chainH(48.65, [[.75, 5.25, `4'6"`], [5.625, 15.65, `10'0"`]], .32, 1);
+
+/* ---------- Option 1 / upper floors: 2BHK ---------- */
+const FLOOR = {
+ def: 'hall',
+ dims: [
+  ...chainV(19, [[1.75, 17, `15'3"`], [17.375, 30.5, `13'1"`], ...DIM_E_BACK], .38),
+  ...chainV(-2.5, [[1.75, 11.75, `10'0"`], [12.125, 24.125, `12'0"`], ...DIM_W_BACK], -.38),
+  ...chainH(-2.4, [[.75, 10, `9'3"`], [10.375, 15.65, `5'3"`]], .3), ...DIM_TOP,
+  { a: [10.375, 11], b: [13.65, 11], t: `3'3" raasta`, o: .3 }, { a: [13.65, 11], b: [15.65, 11], t: `2' slab`, o: .3 },
+  { a: [13.4, 1.75], b: [13.4, 3.75], t: `2'`, o: .3 }, { a: [13.4, 3.75], b: [13.4, 14.6], t: `10'10"`, o: -.3 }, { a: [13.4, 14.6], b: [13.4, 17], t: `2'4"`, o: .3 },
+  { a: [8.1, 29.15], b: [12.65, 29.15], t: `4'7" TV se sofa`, o: .3 }
+ ],
+ rooms: [
+  BALC(`3 ft plot line se bahar (projection) + 1 ft andar = 4 ft gehri. Bedroom 1 se 3' ka glass sliding darwaza. East kone mein washing machine ki jagah (paani, nali, 16A socket).`),
+  { id: 'bed1', n: `Bedroom 1 (balcony wala)`, sn: `Bedroom 1`, k: 'room', eye: [9.3, 11, 3.8], p: R(.75, 1.75, 10, 11.75), sz: `9'3" × 10'0"`, z: `South-West`, v: 'good', lab: [5.6, 8.65],
+    note: `South-West (nairutya) ghar ke mukhiya ke kamre ke liye sabse achha maana jaata hai. Bed ka sirhana East deewar par, yaani sote waqt sir East ki taraf: vastu mein yeh bhi achha maana jaata hai. North ki taraf sir nahi.`,
+    use: `5' × 6'6" ka bed, sirhana East deewar se laga. TV (55") bed ke theek saamne West deewar par, lagbhag 8 ft door. North deewar par 5'4" lambi, 2' gehri sliding wardrobe. Balcony mein 3' ka glass sliding darwaza (do palle, ek khiskta hai). Kamre ka darwaza (2'4") living-dining ke raaste mein.` },
+  { id: 'kitchen', n: `Kitchen (L-shape, arch)`, sn: `Kitchen`, k: 'wet', eye: [11.6, 11.4, Math.PI], p: R(10.375, 1.75, 15.65, 17), sz: `5'3" × 15'3"`, z: `South-East`, v: 'good', lab: [11.95, 5.35],
+    note: `Kitchen South-East (Agni kona) mein: vastu mein kitchen ke liye sabse achhi jagah. Chulha East deewar par, khana banate waqt mooh East ki taraf. Bartan dhone ka sink aage wale slab par, chulhe se door: aag aur paani alag.`,
+    use: `Modular L-kitchen. Neeche: East deewar par 12'8" lamba slab: 3-burner chulha, uske neeche built-in oven, bagal mein bartan ke drawer. Aage (South) 3'3" ka slab: bada sink, bartan dhone ki jagah, neeche sink unit aur dustbin pull-out. South-East kone mein magic corner. Upar: East deewar par overhead cabinet (slab se 2' upar, 2'3" oonche, 1'1" gehre), beech mein chimney; chimney ki pipe false ceiling ke andar se aage balcony wali deewar se bahar. North-East hisse mein RO deewar par, slab se lagbhag 1'8" upar: peene ka paani fridge aur dining ke paas. Peeche (North) double-door fridge (3'1" × 2'4") aur 2' ki tall pantry unit (sukha saaman). Sink ke upar balcony ki taraf glass ki khidki. Darwaze ki jagah 2'3" chauda arch (beech mein lagbhag 7' ooncha), West deewar mein, living-dining ke raaste se: kitchen dikhta kam hai, par darwaza nahi. Beech mein 3'3" chalne ki jagah.` },
+  STAIR, LIFT,
+  { id: 'hall', n: `Living + dining`, sn: `Living + dining`, k: 'room', p: [[7.625, 12.125], [10, 12.125], [10, 17.375], [15.65, 17.375], [15.65, 30.5], [7.625, 30.5]], eye: [9.3, 29.9, Math.PI * .97], sz: `8'0" × 13'1" + 2'4" raasta`, psz: `8'0" × 13'1"`, z: `Beech (Centre) / East`, v: 'good', lab: [12.4, 22.35],
+    note: `Living aur dining ek hi kamra, ghar ke beech (Brahmasthan) mein. TV lift wali (West) deewar par, L-sofa East deewar ke saath: baithne par mooh West. Pooja room ka darwaza isi kamre se.`,
+    use: `Aage (South) 4-seater dining. Peeche (North) 5-seater L-sofa East deewar par aur TV lift ki deewar par, panel par (pillar dhak jaate hain). Sofa se TV lagbhag 5'6": 55" sahi, 65" tak chalega. West mein 2'2" ka raasta main door se lobby tak. Bedroom 1 ka darwaza aur kitchen ka arch South wale 2'4" raaste mein.` },
+  POOJA, LOBBY, CBATH, WARD, ABATH, BED2(`Master bedroom (closet + bath)`, `Master bedroom`)
+ ],
+ doors: [
+  { x0: 7.65, x1: 10, y0: 11.75, y1: 12.125, s: '-y', h: 'b' },
+  { x0: 10, x1: 10.375, y0: 12.15, y1: 14.4, arch: 1 },
+  { x0: 1, x1: 4, y0: 1, y1: 1.75, sl: 1 },
+  ...BACK_DOORS
+ ],
+ wins: [{ x0: 10.7, x1: 13.3, y0: 1, y1: 1.75 }, ...BACK_WINS],
+ dash: [],
+ furn: [
+  { t: 'bed', r: [3.5, 2.5, 10, 7.5], h: 'e', l: 'Bed' },
+  { t: 'tv', r: [.75, 3, 1.25, 7], l: 'TV 55"', lp: [2.3, 5] },
+  { t: 'ward', r: [1, 9.75, 6.3, 11.75], l: 'Wardrobe 5\'4"' },
+  { t: 'plat', r: [13.65, 1.75, 15.65, 14.4], fr: 'w' },
+  { t: 'plat', r: [10.375, 1.75, 13.65, 3.75], fr: 'n' },
+  { t: 'over', r: [14.55, 1.75, 15.65, 6.2], fr: 'w' }, { t: 'over', r: [14.55, 8.9, 15.65, 11.4], fr: 'w' },
+  { t: 'chim', r: [14, 6.3, 15.65, 8.8] }, { t: 'oven', r: [13.58, 6.65, 13.64, 8.45] },
+  { t: 'ro', r: [14.75, 12.85, 15.65, 14.2], l: 'RO', lp: [15.2, 13.5] },
+  { t: 'sink', r: [11, 2, 12.9, 3.5] },
+  { t: 'hob', r: [13.85, 6.5, 15.45, 8.6] },
+  { t: 'note', r: [12, 4, 12, 4], l: 'Sink', lp: [12.0, 4.1] }, { t: 'note', r: [8.8, 13.3, 8.8, 13.3], l: 'Arch', lp: [8.8, 13.3] }, { t: 'note', r: [14.65, 9.1, 14.65, 9.1], l: 'Chulha', lp: [14.65, 9.1] },
+  { t: 'ward', r: [10.45, 14.6, 13.55, 17], l: 'Fridge' },
+  { t: 'tall', r: [13.65, 14.6, 15.65, 17], l: 'Pantry', fr: 'w' },
+  { t: 'table', r: [11.2, 18, 13.7, 20.8], l: 'Dining' },
+  { t: 'chair', r: [9.85, 18.3, 11.05, 19.5] }, { t: 'chair', r: [9.85, 19.65, 11.05, 20.85] },
+  { t: 'chair', r: [13.85, 18.3, 15.05, 19.5] }, { t: 'chair', r: [13.85, 19.65, 15.05, 20.85] },
+  { t: 'sofa', r: [12.65, 23.6, 15.4, 28.4], b: 'e', l: 'L-sofa', lp: [14.3, 26.2], rot: 1 },
+  { t: 'sofa', r: [10.3, 23.6, 12.65, 26.35], b: 's' },
+  { t: 'table', r: [10.4, 26.8, 12.2, 28.2] },
+  { t: 'tv', r: [7.8, 25.1, 8.1, 29.85], l: 'TV 55-65"', lp: [9.2, 27.5], rot: 1 },
+  ...BACK_FURN
+ ],
+ mep: {
+  p: [
+   { t: 'cw', x: 11.3, y: 2.1 }, { t: 'cw', x: 12.9, y: 2.1 }, { t: 'cw', x: 14.9, y: 13.9 }, { t: 'dr', x: 11.2, y: 4.4 }, { t: 'stk', x: 10.2, y: .4 },
+   { t: 'cw', x: 15.9, y: -1.3 }, { t: 'dr', x: 14.9, y: -2.3 },
+   ...BACK_P
+  ],
+  pipes: [
+   { c: 'd', q: [[11.95, 2.75], [10.7, 2.75], [10.7, .4], [10.2, .4]] }, { c: 'd', q: [[11.2, 4.4], [10.7, 4.4], [10.7, 2.75]] },
+   { c: 'd', q: [[14.9, -2.3], [10.2, -2.3], [10.2, .4]] },
+   { c: 's', q: [[11.3, 2.1], [11.3, .55], [15.9, .55], [15.9, -1.3]] }, { c: 's', q: [[12.9, 2.1], [12.9, .55]] }, { c: 's', q: [[12.9, 2.1], [13.45, 2.1], [13.45, 13.9], [14.9, 13.9]] },
+   ...BACK_PIPES
+  ],
+  e: [
+   { t: 'db', x: 8, y: 18.6 }, { t: 'sb', x: 8, y: 20.4 }, { t: 'l', x: 12.45, y: 19.4 },
+   { t: 'f', x: 11.4, y: 25.4 }, { t: 'l', x: 9.4, y: 23.4 }, { t: 'l', x: 13.9, y: 29.7 }, { t: 'tv', x: 8.25, y: 26.2 }, { t: 's6', x: 8.25, y: 28.9 },
+   { t: 'ac', x: 14.6, y: 30.1 }, { t: 's6', x: 15.2, y: 23 },
+   { t: 'l', x: 11.8, y: 7.8 }, { t: 'ch', x: 14.9, y: 7.55 }, { t: 's16', x: 14.9, y: 6 }, { t: 's6', x: 14.9, y: 12.95 }, { t: 's6', x: 14.9, y: 4.6 }, { t: 's6', x: 13.3, y: 3.2 },
+   { t: 's16', x: 12, y: 14.2 }, { t: 'sb', x: 10.65, y: 11.7 },
+   { t: 'f', x: 6.7, y: 5 }, { t: 'l', x: 3, y: 8.6 }, { t: 'ac', x: 7, y: 2.1 }, { t: 'tv', x: 1.5, y: 8 }, { t: 's6', x: 9.7, y: 2.1 }, { t: 's6', x: 9.7, y: 7.9 }, { t: 'sb', x: 9.7, y: 10.9 },
+   { t: 'l', x: 5, y: -1 }, { t: 'l', x: 11.5, y: -1 }, { t: 's16', x: 15.9, y: -.3 },
+   ...BACK_E
+  ]
+ },
+ vastu: `<h3>Vastu ka saar</h3><ul>
+  <li>${pill('good')}<span>Kitchen South-East (Agni kona) mein, modular L-shape, living ki taraf arch. Chulha aur oven South-East wale hisse mein (aag), RO North-East wale hisse mein (paani): chulha East deewar par (mooh East), bartan dhone ka sink aage wale slab par, fridge kitchen ke andar.</span></li>
+  <li>${pill('good')}<span>Pooja room North-East (ishan kon) mein, ab living se darwaza: bathroom ke darwaze ke saamne nahi. Mandir East deewar par, pooja karte waqt mooh East.</span></li>
+  <li>${pill('good')}<span>Dono bedroom mein sir East ki taraf aur TV bed ke theek saamne. Kisi bhi kamre mein sir North ki taraf nahi.</span></li>
+  <li>${pill('good')}<span>Dono toilet North-West mein, WC aur shower alag, beech mein glass partition. Bhaari wardrobe aur closet West / South-West mein.</span></li>
+  <li>${pill('ok')}<span>Living mein TV West (lift wali) deewar par, sofa East par: baithne par mooh West. Vastu mein mooh North ya East zyada achha maana jaata hai, lekin 8' chaude kamre mein lift ki deewar hi TV ke liye sabse lambi khali deewar hai.</span></li>
+  <li>${pill('ok')}<span>Bedroom 1 South-West mein hai; mukhiya ke liye sir South zyada achha maana jaata hai. Bed ke saamne TV ke liye yahan sir East rakha.</span></li>
+  <li>${pill('comp')}<span>Kitchen se balcony ka darwaza ab nahi hai: L-shape slab aur sink ke liye aage glass ki khidki rakhi. South-facing plot ke main gate aur main door ka pada vastu consultant se check karein.</span></li>
+ </ul>`
+};
+
+/* ---------- Option 2: 1st floor, big living ---------- */
+const FIRST2 = {
+ def: 'living',
+ dims: [
+  ...chainV(19, [[1.75, 11.75, `10'0"`], [11.75, 19.5, `7'9"`], [19.5, 30.5, `11'0"`], ...DIM_E_BACK], .38),
+  ...chainV(-2.5, [[1.75, 11.75, `10'0"`], [12.125, 24.125, `12'0"`], ...DIM_W_BACK], -.38),
+  ...chainH(-2.4, [[.75, 15.65, `14'11"`]], .3), ...DIM_TOP,
+  { a: [10.9, 13.2], b: [13.65, 13.2], t: `2'9"`, o: .3 },
+  { a: [12.6, 11.75], b: [12.6, 17.5], t: `5'9"`, o: -.3 }, { a: [12.6, 17.5], b: [12.6, 19.5], t: `2'`, o: -.3 }
+ ],
+ mep: {
+  p: [{ t: 'cw', x: 14.2, y: 19.3 }, { t: 'dr', x: 11.5, y: 15.4 }, { t: 'stk', x: 10.9, y: 19.2 }, { t: 'cw', x: 15.9, y: -1.3 }, { t: 'dr', x: 14.9, y: -2.3 }, { t: 'stk', x: 10.2, y: .4 }, ...BACK_P],
+  pipes: [{ c: 'd', q: [[14.65, 18.5], [10.9, 18.5], [10.9, 19.2]] }, { c: 'd', q: [[11.5, 15.4], [10.9, 15.4], [10.9, 18.5]] }, { c: 'd', q: [[14.9, -2.3], [10.2, -2.3], [10.2, .4]] }, ...BACK_PIPES],
+  e: [{ t: 'f', x: 5.6, y: 6.1 }, { t: 'f', x: 11.2, y: 6.1 }, { t: 'l', x: 8.2, y: 9.9 }, { t: 'ac', x: 11.5, y: 2.1 }, { t: 'tv', x: 14.6, y: 6.3 }, { t: 's6', x: 14.6, y: 9.3 }, { t: 's6', x: 7.3, y: 10.9 }, { t: 'sb', x: 8.3, y: 11.3 },
+   { t: 'l', x: 11, y: 16.2 }, { t: 'ch', x: 14.9, y: 13.6 }, { t: 's16', x: 14.9, y: 16.4 }, { t: 's16', x: 8.1, y: 15 }, { t: 's6', x: 12.2, y: 19.1 },
+   { t: 'l', x: 14.4, y: 22.7 }, { t: 'f', x: 10.4, y: 24.5 }, { t: 'db', x: 8, y: 19.9 }, { t: 'sb', x: 8, y: 20.7 }, { t: 'ac', x: 14.3, y: 30.1 },
+   { t: 'l', x: 5, y: -1 }, { t: 'l', x: 11.5, y: -1 }, { t: 's16', x: 15.9, y: -.3 }, ...BACK_E]
+ },
+ rooms: [
+  BALC(`3 ft plot line se bahar (projection) + 1 ft andar = 4 ft gehri. Living se 6'6" ka bada sliding darwaza, isliye balcony aur living ek saath bade lagte hain.`),
+  { id: 'living', n: `Bada living room`, sn: `Living`, k: 'room', p: R(.75, 1.75, 15.65, 11.75), sz: `14'11" × 10'0"`, z: `South`, v: 'ok', lab: [11.6, 8.1],
+    note: `Living South mein vastu mein chalega maana jaata hai. Sofa West deewar par (baithne par mooh East) aur TV East deewar par, living ke South-East hisse mein, dono vastu ke hisaab se achhe.`,
+    use: `7-seater L-sofa: lamba hissa West deewar par (9'10", baithne par mooh East) aur chhota hissa North deewar par (3'3"). 2 pouf/ottoman jodkar 9 log. 85" TV (lagbhag 6'2" chauda) East deewar par, sofa se lagbhag 12 ft door, 85" ke liye sahi doori. Balcony mein 6'6" ka sliding darwaza. Peeche kitchen aur dining ke saath khula.` },
+  { id: 'okit', n: `Open kitchen`, sn: `Kitchen`, k: 'wet', p: R(7.625, 11.75, 15.65, 19.5), sz: `8'0" × 7'9" (khula)`, psz: `8'0" × 7'9"`, z: `South-East / East`, v: 'good', lab: [11.8, 16.6],
+    note: `Kitchen ghar ke South-East / East hisse mein hai. Chulha platform ke South wale sire par, khana banate waqt mooh East ki taraf.`,
+    use: `Modular L-shape slab: East deewar par 5'6" (chulha, neeche built-in oven, upar chimney) aur peeche 5' ka doosra slab (sink, upar RO aur overhead cabinet), dono 2' gehre. Fridge South-West kone mein (seedhi ki deewar ke saath). Living ki taraf poora khula.` },
+  STAIR, LIFT,
+  { id: 'dining', n: `Dining`, k: 'room', p: R(7.625, 19.5, 15.65, 30.5), sz: `8'0" × 11'0"`, z: `Beech (Centre) / East`, v: 'good', lab: [9.6, 27.6],
+    note: `Ghar ka beech (Brahmasthan) khula rehta hai. Dining kitchen ke theek peeche hai, aur khane ke waqt mooh East ki taraf ho to achha maana jaata hai.`,
+    use: `6-seater table (2'6" × 5') East deewar ke saath. West mein 4' ka raasta main door se lobby tak.` },
+  POOJA, LOBBY, CBATH, WARD, ABATH, BED2(`Master bedroom (closet + bath)`, `Bedroom`)
+ ],
+ doors: [...BACK_DOORS],
+ wins: [{ x0: 4.4, x1: 10.9, y0: 1, y1: 1.75 }, { x0: 11.8, x1: 15.1, y0: 1, y1: 1.75 }, ...BACK_WINS],
+ dash: [[[7.625, 11.75], [15.65, 11.75]], [[7.625, 19.5], [15.65, 19.5]]],
+ furn: [
+  { t: 'sofa', r: [.75, 1.9, 3.5, 11.75], b: 'w', l: 'L-sofa 7 seater', rot: 1, lp: [2.4, 6.4] },
+  { t: 'sofa', r: [3.5, 9, 6.75, 11.75], b: 'n' },
+  { t: 'chair', r: [8.3, 9.4, 9.7, 10.8] }, { t: 'chair', r: [10.1, 9.4, 11.5, 10.8] },
+  { t: 'table', r: [4.8, 4.6, 8.8, 7.6] },
+  { t: 'tv', r: [15.05, 3.2, 15.65, 9.4], l: 'TV 85"', lp: [13.9, 6.3] },
+  { t: 'plat', r: [13.65, 12.1, 15.65, 17.5], fr: 'w' },
+  { t: 'plat', r: [10.7, 17.5, 15.65, 19.5], fr: 's' },
+  { t: 'over', r: [14.55, 14.95, 15.65, 17.4], fr: 'w' }, { t: 'over', r: [10.7, 18.4, 11.9, 19.5], fr: 's' },
+  { t: 'chim', r: [14, 12.4, 15.65, 14.9] }, { t: 'oven', r: [13.58, 12.75, 13.64, 14.55] },
+  { t: 'ro', r: [12, 18.6, 13.3, 19.5], l: 'RO', lp: [12.65, 18.1] },
+  { t: 'hob', r: [13.85, 12.6, 15.45, 14.7] },
+  { t: 'sink', r: [13.95, 17.7, 15.35, 19.3] },
+  { t: 'ward', r: [7.8, 12.2, 10.9, 14.6], l: 'Fridge' },
+  { t: 'table', r: [13.15, 20.2, 15.65, 25.2], l: 'Dining' },
+  { t: 'chair', r: [11.75, 20.6, 12.95, 21.8] }, { t: 'chair', r: [11.75, 22.1, 12.95, 23.3] }, { t: 'chair', r: [11.75, 23.6, 12.95, 24.8] },
+  { t: 'chair', r: [13.8, 25.4, 15, 26.6] },
+  ...BACK_FURN
+ ],
+ vastu: `<h3>Option 2: 1st floor ka saar</h3><ul>
+  <li>${pill('good')}<span>Aage poora 14'11" × 10'0" living + 4 ft balcony, peeche khula kitchen aur 6-seater dining. Sab ek saath khula, get-together ke liye achha.</span></li>
+  <li>${pill('good')}<span>7-seater L-sofa West deewar par (mooh East), 85" TV living ke South-East hisse mein, lagbhag 12 ft door. Chulha East deewar par (mooh East).</span></li>
+  <li>${pill('good')}<span>Pooja room North-East mein, master bedroom mein sir East ki taraf, bathroom walk-in closet ke andar se, dono toilet North-West mein.</span></li>
+  <li>${pill('ok')}<span>Kitchen South-East / East hisse mein hai, theek kone mein nahi. Living South mein hai.</span></li>
+  <li>${pill('comp')}<span>Is floor par sirf 1 bedroom hai. Upar ke 2nd se 4th floor 2BHK hi rahenge.</span></li>
+ </ul>`
+};
+
+/* ---------- Stilt ---------- */
+const STILT = {
+ def: 'car1',
+ dims: chainV(19, [[.75, 15.25, `14'6"`], [15.5, 30, `14'6"`], [30.25, 44.35, `14'1"`]], .38),
+ rooms: [
+  Object.assign({}, STAIR, { note: `Seedhi aur lift dono yahin stilt se shuru hote hain. Gaadi wali lane se landing par aate hain.`, use: `Seedhi ki deewarein aur column structural engineer final karega.` }),
+  LIFT,
+  { id: 'car1', n: `Car 1`, k: 'bay', p: R(7.625, .75, 15.65, 15.25), sz: `8'0" × 14'6"`, z: `South-East`, v: 'ok', lab: [11.64, 14.45],
+    note: `Road se seedha andar, sabse aage.`, use: `Gate South side, poori chaudai mein sliding gate.` },
+  { id: 'car2', n: `Car 2`, k: 'bay', p: R(7.625, 15.5, 15.65, 30), sz: `8'0" × 14'6"`, z: `East`, v: 'ok', lab: [11.64, 29.2],
+    note: `Car 1 ke peeche (tandem). Nikalne ke liye Car 1 hatani padegi.`, use: `Lift aur seedhi ke bagal mein.` },
+  { id: 'car3', n: `Car 3`, k: 'bay', p: R(7.625, 30.25, 15.65, 44.35), sz: `8'0" × 14'1"`, z: `North-East`, v: 'ok', lab: [11.64, 43.55],
+    note: `Teesri car sabse peeche, teeno ek line mein (tandem). Car 3 nikalne ke liye aage ki dono car hatani padengi, isliye ise kam chalne wali car ke liye rakhein.`,
+    use: `14'1" ki jagah: chhoti ya medium hatchback (lagbhag 13 ft tak lambi) aaram se aati hai. Badi sedan / SUV yahan nahi aayegi.` },
+  { id: 'tw', n: `2-wheeler parking`, sn: `2-wheeler`, k: 'bay', p: R(.75, .75, 6.9, 11.5), sz: `6'2" × 10'9"`, z: `South-West`, v: 'ok',
+    note: `Seedhi ke aage, gate ke paas.`, use: `2 se 3 scooter ya bike.` },
+  { id: 'util', n: `Utility`, k: 'wet', p: R(.75, 36, 6, 44.35), sz: `5'3" × 8'4"`, z: `North-West`, v: 'ok',
+    note: `Meter, pump aur underground tank ka dhakkan. Vastu mein underground tank North-East mein achha maana jaata hai, to tank ki jagah consultant se check karein.`,
+    use: `Peeche service lane ki taraf.` }
+ ],
+ doors: [{ x0: 7.25, x1: 7.625, y0: 21, y1: 24, flr: 1 }, { x0: 2.25, x1: 5.25, y0: 24.125, y1: 24.5, flr: 1 }],
+ wins: [], dash: [], furn: [],
+ vastu: `<h3>Stilt ke baare mein</h3><ul>
+  <li>${pill('ok')}<span>3 car ek line mein (tandem), 8' chaudi lane. Car 3 ke liye chhoti car, aur sabse kam chalne wali car sabse peeche.</span></li>
+  <li>${pill('ok')}<span>Seedhi ke aage 2-wheeler, peeche utility. Stilt mein koi kamra nahi, sirf parking, seedhi aur lift.</span></li>
+  <li>${pill('ok')}<span>Car lane (8') ke beech mein koi pillar nahi. Lekin East wale pillar lane mein 3" aur seedhi-lift wale 1½" bahar aate hain, isliye pillar ke paas lane lagbhag 7'7½" bachti hai: car ke darwaze khulne ke liye 2-wheeler wali taraf se utrein. Gate ki chaudai 8' (car) + 6' (2-wheeler). Clear height aur parking norm architect se check karein.</span></li>
+ </ul>`
+};
+
+/* ---------- state ---------- */
+const FLOORS = ['stilt', 'f1', 'up'];
+let opt = 1;
+try { opt = localStorage.getItem('naksha-opt') === '2' ? 2 : 1; } catch (_) {}
+let tab = FLOORS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'f1';
+const plan = () => tab === 'stilt' ? STILT : (tab === 'f1' && opt === 2 ? FIRST2 : FLOOR);
+const titleOf = () => tab === 'stilt' ? `Stilt: parking` : tab === 'up' ? `2nd se 4th floor: 2BHK` : opt === 2 ? `1st floor: bada living + 1 bedroom (Option 2)` : `1st floor: 2BHK (Option 1, sab floor same)`;
+let sel = plan().def;
+
+/* ---------- drawing ---------- */
+const gapRect = (d, cls) => `<polygon class="gap${cls ? ' ' + cls : ''}" points="${pts(R(d.x0, d.y0, d.x1, d.y1))}"/>`;
+const door = d => {
+ let g = gapRect(d, d.flr ? 'flr' : '');
+ if (d.arch) {
+  const hz = d.x1 - d.x0 > d.y1 - d.y0;
+  return g + (hz ? line([d.x0, d.y0], [d.x1, d.y0], 'dash') + line([d.x0, d.y1], [d.x1, d.y1], 'dash') : line([d.x0, d.y0], [d.x0, d.y1], 'dash') + line([d.x1, d.y0], [d.x1, d.y1], 'dash'));
+ }
+ if (d.sl) {
+  const hz = d.x1 - d.x0 > d.y1 - d.y0;
+  if (hz) { const w = d.x1 - d.x0, ya = d.y0 + (d.y1 - d.y0) * .35, yb = d.y0 + (d.y1 - d.y0) * .65; return g + line([d.x0, ya], [d.x0 + w * .56, ya], 'gl sl') + line([d.x0 + w * .44, yb], [d.x1, yb], 'gl sl'); }
+  const w = d.y1 - d.y0, xa = d.x0 + (d.x1 - d.x0) * .35, xb = d.x0 + (d.x1 - d.x0) * .65; return g + line([xa, d.y0], [xa, d.y0 + w * .56], 'gl sl') + line([xb, d.y0 + w * .44], [xb, d.y1], 'gl sl');
+ }
+ if (!d.s) return g;
+ const hz = d.x1 - d.x0 > d.y1 - d.y0;
+ let C, E, Q, w;
+ if (hz) {
+  w = d.x1 - d.x0; const f = d.s === '+y' ? d.y1 : d.y0, dir = d.s === '+y' ? 1 : -1;
+  const hx = d.h === 'a' ? d.x0 : d.x1, ox = d.h === 'a' ? d.x1 : d.x0;
+  C = [hx, f]; E = [hx, f + dir * w]; Q = [ox, f];
+ } else {
+  w = d.y1 - d.y0; const f = d.s === '+x' ? d.x1 : d.x0, dir = d.s === '+x' ? 1 : -1;
+  const hy = d.h === 'a' ? d.y0 : d.y1, oy = d.h === 'a' ? d.y1 : d.y0;
+  C = [f, hy]; E = [f + dir * w, hy]; Q = [f, oy];
+ }
+ const sc = ([x, y]) => [n(x), n(H - y)];
+ const c = sc(C), e = sc(E), q = sc(Q);
+ const cr = (e[0] - c[0]) * (q[1] - c[1]) - (e[1] - c[1]) * (q[0] - c[0]);
+ return g + `<line class="leaf" x1="${c[0]}" y1="${c[1]}" x2="${e[0]}" y2="${e[1]}"/><path class="arc" d="M${e[0]} ${e[1]} A${n(w)} ${n(w)} 0 0 ${cr > 0 ? 1 : 0} ${q[0]} ${q[1]}"/>`;
+};
+const win = w => {
+ const hz = w.x1 - w.x0 > w.y1 - w.y0;
+ let s = gapRect(w) + `<polygon class="wf" points="${pts(R(w.x0, w.y0, w.x1, w.y1))}"/>`;
+ for (const t of [1 / 3, 2 / 3]) {
+  if (hz) { const y = n(H - (w.y0 + (w.y1 - w.y0) * t)); s += `<line class="gl" x1="${w.x0}" y1="${y}" x2="${w.x1}" y2="${y}"/>`; }
+  else { const x = n(w.x0 + (w.x1 - w.x0) * t); s += `<line class="gl" x1="${x}" y1="${n(H - w.y0)}" x2="${x}" y2="${n(H - w.y1)}"/>`; }
+ }
+ return s;
+};
+const line = (a, b, cls) => `<line class="${cls}" x1="${n(a[0])}" y1="${n(H - a[1])}" x2="${n(b[0])}" y2="${n(H - b[1])}"/>`;
+const rect = ([a, b, c, d], cls, extra = '') => `<rect class="${cls}" x="${n(a)}" y="${n(H - d)}" width="${n(c - a)}" height="${n(d - b)}"${extra}/>`;
+
+const stairDeco = () => {
+ let s = '';
+ for (let k = 0; k <= 7; k++) { const y = 15.125 + k * .82; s += line([.75, y], [3.85, y], 'tread') + line([4.15, y], [7.25, y], 'tread'); }
+ s += `<polygon class="dash" points="${pts(R(3.85, 15.125, 4.15, 20.875))}"/>`;
+ s += `<polyline class="path" points="${pts([[5.7, 20.6], [5.7, 13.6], [2.3, 13.6], [2.3, 20.2]])}"/>`;
+ s += `<polygon class="na" points="${pts([[2.3, 20.8], [1.9, 20], [2.7, 20]])}"/>`;
+ s += `<text x="5.7" y="${n(H - 21.3)}" style="font-size:.6px;font-weight:700;fill:var(--ink);text-anchor:middle">UP</text>`;
+ s += line([.75, 24.5], [6.75, 30.5], 'tread') + line([.75, 30.5], [6.75, 24.5], 'tread');
+ return s;
+};
+const carDeco = (cx, cy) => {
+ const w = 5.6, l = 11.5;
+ return `<rect class="car" x="${n(cx - w / 2)}" y="${n(H - cy - l / 2)}" width="${w}" height="${l}" rx="1.1"/>` +
+  `<rect class="car" x="${n(cx - w / 2 + .6)}" y="${n(H - cy - l / 2 + 2.2)}" width="${n(w - 1.2)}" height="1.9" rx=".4"/>` +
+  `<rect class="car" x="${n(cx - w / 2 + .6)}" y="${n(H - cy + l / 2 - 2.8)}" width="${n(w - 1.2)}" height="1.4" rx=".4"/>`;
+};
+const furnSvg = f => {
+ const [a, b, c, d] = f.r;
+ let s = '';
+ if (f.t === 'glass') return rect(f.r, 'gpart');
+ if (f.t === 'over' || f.t === 'chim') return `<polygon class="dash" points="${pts(R(a, b, c, d))}"/>`;
+ if (f.t === 'oven') return '';
+ if (f.t === 'ro') return rect(f.r, 'fu') + `<text class="ft" x="${n(f.lp[0])}" y="${n(H - f.lp[1] + .18)}">${f.l}</text>`;
+ if (f.t === 'note') return `<text class="ft" x="${n(f.lp[0])}" y="${n(H - f.lp[1] + .18)}">${f.l}</text>`;
+ if (f.t === 'wc') {
+  const t = .5, tk = f.o === 'w' ? [a, b, a + t, d] : f.o === 'e' ? [c - t, b, c, d] : f.o === 's' ? [a, b, c, b + t] : [a, d - t, c, d];
+  const bx = f.o === 'w' ? [a + t, b, c, d] : f.o === 'e' ? [a, b, c - t, d] : f.o === 's' ? [a, b + t, c, d] : [a, b, c, d - t];
+  return rect(tk, 'fu', ' rx=".1"') + `<ellipse class="fu" cx="${n((bx[0] + bx[2]) / 2)}" cy="${n(H - (bx[1] + bx[3]) / 2)}" rx="${n((bx[2] - bx[0]) / 2 - .08)}" ry="${n((bx[3] - bx[1]) / 2 - .08)}"/>`;
+ }
+ if (f.t === 'basin') return rect(f.r, 'fu') + `<ellipse class="fu" cx="${n((a + c) / 2)}" cy="${n(H - (b + d) / 2)}" rx="${n((c - a) / 2 - .2)}" ry="${n((d - b) / 2 - .2)}"/>`;
+ if (f.t === 'shower') { const [x, y] = f.lp; return rect(f.r, 'fu sh') + `<text class="ft" x="${n(x)}" y="${n(H - y + .18)}">${f.l}</text>`; }
+ if (f.t === 'tv' || f.t === 'mandir') s = rect(f.r, 'fu k');
+ else if (f.t === 'plat' || f.t === 'tall') s = rect(f.r, 'fu p');
+ else if (f.t === 'chair') s = rect(f.r, 'fu', ' rx=".25"');
+ else s = rect(f.r, 'fu');
+ if (f.t === 'bed') {
+  if (f.h === 's') { const pw = (c - a) / 2 - .35; s += rect([a + .25, b + .2, a + .25 + pw, b + 1.1], 'fu', ' rx=".2"') + rect([c - .25 - pw, b + .2, c - .25, b + 1.1], 'fu', ' rx=".2"'); }
+  else { const ph = (d - b) / 2 - .35; s += rect([c - 1.1, b + .25, c - .2, b + .25 + ph], 'fu', ' rx=".2"') + rect([c - 1.1, d - .25 - ph, c - .2, d - .25], 'fu', ' rx=".2"'); }
+ }
+ if (f.t === 'sofa') s += f.b === 'w' ? rect([a, b, a + .7, d], 'fu') : f.b === 'n' ? rect([a, d - .7, c, d], 'fu') : f.b === 'e' ? rect([c - .7, b, c, d], 'fu') : rect([a, b, c, b + .7], 'fu');
+ if (f.t === 'hob') { const cx = (a + c) / 2; s += `<circle class="fu" cx="${n(cx)}" cy="${n(H - (b + .55))}" r=".35"/><circle class="fu" cx="${n(cx)}" cy="${n(H - (d - .55))}" r=".35"/>`; }
+ if (f.t === 'sink') s += `<circle class="fu" cx="${n((a + c) / 2)}" cy="${n(H - (b + d) / 2)}" r=".38"/>`;
+ if (f.l) {
+  const [x, y] = f.lp || [(a + c) / 2, (b + d) / 2];
+  s += f.rot ? `<text class="ft" transform="translate(${n(x)} ${n(H - y)}) rotate(-90)" y=".18">${f.l}</text>` : `<text class="ft" x="${n(x)}" y="${n(H - y + .18)}">${f.l}</text>`;
+ }
+ return s;
+};
+
+const MS = {
+ cw: ['#1f6fd1', 'C', 'Thanda paani ka point'], hw: ['#d9611c', 'H', 'Garam paani (geyser se)'], gy: ['#d9611c', 'G', 'Geyser (16A socket)'],
+ dr: ['#7a5230', 'D', 'Nali / floor trap'], stk: ['#7a5230', 'P', 'Down-take pipe (neeche tak)'],
+ db: ['#111', 'DB', 'Main MCB / DB board'], sb: ['#444', 'S', 'Switch board'], l: ['#b8860b', 'L', 'Light'], f: ['#555', 'F', 'Pankha'],
+ s6: ['#2c7a3f', '6', '6A socket (TV, charger, lamp)'], s16: ['#a3201a', '16', '16A power socket'], ac: ['#1f6fd1', 'AC', 'AC point (16A)'],
+ tv: ['#6a3fb5', 'TV', 'TV + internet point'], ex: ['#555', 'E', 'Exhaust fan'], ch: ['#555', 'CH', 'Chimney point']
+};
+const SQ = new Set(['stk', 'gy', 'db', 'sb', 'ac', 'tv', 'ch']);
+const sym = (t, X, Y) => {
+ const [c, l] = MS[t];
+ const w = l.length > 1 ? .9 : .72;
+ const sh = SQ.has(t) ? `<rect x="${n(X - w / 2)}" y="${n(Y - .36)}" width="${w}" height=".72" fill="${c}" stroke="#fff" stroke-width=".06"/>` : `<circle cx="${n(X)}" cy="${n(Y)}" r=".38" fill="${c}" stroke="#fff" stroke-width=".06"/>`;
+ return sh + `<text class="sy" x="${n(X)}" y="${n(Y + .13)}">${l}</text>`;
+};
+let mode = 'plan';
+let showDims = true;
+const dimSvg = d => {
+ const [x1, y1] = d.a, [x2, y2] = d.b, v = Math.abs(x1 - x2) < .01;
+ const tk = ([x, y]) => line([x - .17, y - .17], [x + .17, y + .17], 'dl');
+ let s = line(d.a, d.b, 'dl') + tk(d.a) + tk(d.b);
+ const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, o = d.o || .3, cls = 'dt' + (d.ex ? ' ex' : '');
+ s += v ? `<text class="${cls}" transform="translate(${n(mx + o + (o > 0 ? .1 : -.05))} ${n(H - my)}) rotate(-90)">${d.t}</text>` : `<text class="${cls}" x="${n(mx)}" y="${n(H - my - o + (o > 0 ? 0 : .35))}">${d.t}</text>`;
+ return s;
+};
+const mepSvg = T => {
+ if (mode === 'plan' || !T.mep) return '';
+ let s = '';
+ if (mode === 'pl') for (const p of T.mep.pipes) s += `<polyline class="pp ${p.c}" points="${pts(p.q)}"/>`;
+ for (const i of (mode === 'pl' ? T.mep.p : T.mep.e)) s += sym(i.t, i.x, H - i.y);
+ return s;
+};
+const PL_NOTES = [
+ `Neeli line: thanda paani. Narangi: garam paani (geyser se). Bhoori dashed: nali, down-take pipe tak.`,
+ `Common bath ka soil pipe chhote duct (bath ke North-East kone) se seedha neeche stilt mein aur peeche lane ke sewer tak. Attached bath ka pipe peeche ki bahar wali deewar par, kitchen aur washing machine ka pipe aage balcony ke kone mein.`,
+ `Har bathroom mein 2 floor trap: shower ke andar aur sukhe hisse mein. Shower wala farsh 1" neecha, glass partition se paani bahar nahi aata.`,
+ `Washing machine balcony ke East kone mein: paani, nali aur 16A socket. Overhead tank chhat par, pump aur meter stilt ki utility mein.`,
+ `Pipe ka size, slope, sunken slab ki gehrai aur shaft ki jagah plumber / architect final karein.`
+];
+const EL_NOTES = [
+ `Main MCB / DB board main door ke paas. Har kamre ke darwaze ke paas switch board.`,
+ `AC point teeno kamron mein. Outdoor unit aage balcony mein ya peeche projection par; pipe ka raasta architect ke saath tay karein.`,
+ `Kitchen mein chimney, built-in oven (16A, chulhe ke neeche), fridge (16A), mixer aur RO ke liye alag socket. Geyser aur washing machine 16A par.`,
+ `TV point ke saath internet / set-top box ka point aur 2 socket.`,
+ `Load, wire ka size, earthing aur inverter wiring electrician final karein.`
+];
+const mepKey = T => {
+ if (mode === 'plan' || !T.mep) return '';
+ const items = mode === 'pl' ? T.mep.p : T.mep.e;
+ const used = [...new Set(items.map(i => i.t))];
+ const sw = t => `<svg width="22" height="22" viewBox="-.55 -.55 1.1 1.1" aria-hidden="true">${sym(t, 0, 0)}</svg>`;
+ let li = used.map(t => `<li>${sw(t)}<span>${MS[t][2]}</span></li>`).join('');
+ if (mode === 'pl') li += [['s', 'Paani ki line'], ['h', 'Garam paani line'], ['d', 'Nali (drain)']].map(([c, l]) => `<li><svg class="ln" width="28" height="10" viewBox="0 0 2.8 1" aria-hidden="true"><line class="pp ${c}" x1="0" y1=".5" x2="2.8" y2=".5"/></svg><span>${l}</span></li>`).join('');
+ return `<h3>${mode === 'pl' ? 'Plumbing map' : 'Bijli (electrical) map'}</h3><ul class="k">${li}</ul><ul class="nt">${(mode === 'pl' ? PL_NOTES : EL_NOTES).map(x => `<li>${x}</li>`).join('')}</ul>`;
+};
+
+const frame = () => {
+ let s = `<defs><pattern id="hatch" width=".6" height=".6" patternUnits="userSpaceOnUse" patternTransform="rotate(45)"><rect width=".6" height=".6" fill="var(--open)"/><line x1="0" y1="0" x2="0" y2=".6" stroke="var(--mut)" stroke-width=".08"/></pattern></defs>`;
+ s += `<g class="ann"><rect class="road" x="-3.4" y="45.1" width="24" height="9.3"/><text x="8.2" y="51.7">ROAD (aage, South)</text><text x="8.2" y="52.8" style="font-size:.6px;font-weight:400">uske paar park</text>`;
+ s += `<text x="8.2" y="-6.5" style="font-size:.6px;font-weight:400">Service lane (peeche, North)</text>`;
+ s += `<line x1="17.4" y1="45.1" x2="17.4" y2="48.1" stroke="var(--ink)" stroke-width=".06"/><text x="18.6" y="46.85" style="font-size:.6px">3'0"</text>`;
+ s += `<line x1="17.4" y1="-3" x2="17.4" y2="0" stroke="var(--ink)" stroke-width=".06"/><text x="18.6" y="-1.25" style="font-size:.6px">3'0"</text></g>`;
+ s += `<g class="dim"><line x1="0" y1="-4.9" x2="16.4" y2="-4.9"/><line x1="0" y1="-5.4" x2="0" y2="-4.2"/><line x1="16.4" y1="-5.4" x2="16.4" y2="-4.2"/><text x="8.2" y="-5.25">16'5" (5.00 m)</text>`;
+ s += `<line x1="-1.4" y1="0" x2="-1.4" y2="45.1"/><line x1="-1.9" y1="0" x2="-.6" y2="0"/><line x1="-1.9" y1="45.1" x2="-.6" y2="45.1"/><text transform="translate(-1.75 22.55) rotate(-90)">plot 45'1" (13.75 m)</text></g>`;
+ s += `<g transform="translate(18.9 -5.2)"><circle r="1.15" fill="none" stroke="var(--ink)" stroke-width=".07"/><polygon class="na" points="0,-1.6 .55,.7 0,.25 -.55,.7"/><text y="-1.95" style="font-size:.85px;font-weight:700;fill:var(--ink);text-anchor:middle">N</text></g>`;
+ return s;
+};
+
+const labels = r => {
+ const [x, y] = r.lab || box(r.p);
+ const on = r.id === sel ? ' on' : '';
+ const sy = n(H - y);
+ if (r.small) return `<g class="lb${on}"><text class="n" x="${n(x)}" y="${n(sy + .28)}">${r.sn || r.n}</text></g>`;
+ return `<g class="lb${on}"><text class="n" x="${n(x)}" y="${n(sy - .1)}">${r.sn || r.n}</text><text class="s" x="${n(x)}" y="${n(sy + .75)}">${r.psz || r.sz}</text></g>`;
+};
+
+const svg = document.getElementById('plan');
+const draw = () => {
+ const T = plan(), stilt = tab === 'stilt';
+ let s = frame();
+ s += `<polygon class="wl" points="${pts(stilt ? R(0, 0, 16.4, 45.1) : R(0, 1, 16.4, 48.1))}"/>`;
+ if (stilt) {
+  s += `<polygon class="gap flr" points="${pts(R(.75, 0, 15.65, 44.35))}"/><polygon class="wl" points="${pts(R(.75, 11.75, 7.625, 30.875))}"/>`;
+  s += line([.75, 0], [15.65, 0], 'dash') + `<polygon class="dash" points="${pts(R(0, -3, 16.4, 0))}"/><polygon class="dash" points="${pts(R(0, 45.1, 16.4, 48.1))}"/>`;
+  s += `<g class="ann"><text x="8.2" y="${n(H + 1)}" style="font-size:.6px">Gate (poori chaudai)</text><text x="8.2" y="${n(H + 2.3)}" style="font-size:.6px;font-weight:400">upar: balcony (3' bahar)</text><text x="8.2" y="-1.3" style="font-size:.6px;font-weight:400">upar: 3' projection</text><text x="3.4" y="${n(H - 33.4)}" style="font-size:.6px;fill:var(--mut)">Khuli jagah</text></g>`;
+ }
+ for (const r of T.rooms) s += `<polygon class="rm ${r.k}${r.id === sel ? ' sel' : ''}" data-id="${r.id}" tabindex="0" role="button" aria-label="${r.n}, ${r.sz.replace(/"/g, ' inch')}" points="${pts(r.p)}"/>`;
+ s += `<g class="lb">`;
+ for (const d of T.doors) s += door(d);
+ for (const w of T.wins) s += win(w);
+ s += stairDeco();
+ if (stilt) s += carDeco(11.64, 7.6) + carDeco(11.64, 22.1) + carDeco(11.64, 36.6);
+ else {
+  s += `<polyline class="rail" points="${pts([[0, 1], [0, -3], [16.4, -3], [16.4, 1]])}"/>`;
+  s += line([-.6, 0], [17, 0], 'dash') + line([-.6, 45.1], [17, 45.1], 'dash');
+  for (const [a, b] of T.dash) s += line(a, b, 'dash');
+  if (show) { s += mode === 'plan' ? '' : '<g opacity=".3">'; for (const f of T.furn) s += furnSvg(f); s += mode === 'plan' ? '' : '</g>'; }
+ }
+ for (const [x0, x1, y0, y1] of COLS) s += rect([x0, y0, x1, y1], 'col');
+ if (showDims && mode === 'plan' && T.dims) for (const d of T.dims) s += dimSvg(d);
+ s += mepSvg(T);
+ s += `</g>`;
+ for (const r of T.rooms) s += labels(r);
+ svg.innerHTML = s;
+};
+
+const fmtA = a => a < 10 ? a.toFixed(1) : Math.round(a);
+const carpet = T => Math.round(T.rooms.filter(q => !q.common).reduce((s, q) => s + area(q.p), 0));
+const panel = () => {
+ const T = plan(), r = T.rooms.find(q => q.id === sel) || T.rooms[0];
+ document.getElementById('pick').innerHTML =
+  `<h2>${r.n}</h2><div class="big">${r.sz}</div><p class="meta">Lagbhag ${fmtA(area(r.p))} sq ft · Disha: ${r.z} · ${pill(r.v)}</p><p>${r.note}</p><p>${r.use}</p>`;
+ document.querySelector('#sch tbody').innerHTML = T.rooms.map(q => `<tr class="${q.id === sel ? 'on' : ''}"><td><button data-id="${q.id}">${q.n}</button></td><td>${q.sz}</td><td class="num">${fmtA(area(q.p))}</td><td>${pill(q.v)}</td></tr>`).join('');
+ document.querySelector('#sch tfoot').innerHTML = tab !== 'stilt'
+  ? `<tr><td>Flat ka carpet area</td><td>seedhi, lift, balcony ke bina</td><td class="num">~${carpet(T)}</td><td></td></tr>`
+  : `<tr><td>Plot</td><td>16'5" × 45'1"</td><td class="num">~740</td><td></td></tr>`;
+ document.getElementById('sch-h').textContent = titleOf();
+ document.getElementById('vastu').innerHTML = T.vastu.replace('</ul>', PILLAR + '</ul>');
+ for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-pressed', b.dataset.tab === tab);
+ for (const b of document.querySelectorAll('#opts button')) b.setAttribute('aria-pressed', +b.dataset.opt === opt);
+ for (const b of document.querySelectorAll('#modes button')) b.setAttribute('aria-pressed', b.dataset.mode === mode);
+ document.getElementById('modes').hidden = document.getElementById('modes-l').hidden = tab === 'stilt';
+ document.getElementById('mepkey').innerHTML = tab === 'stilt' ? '' : mepKey(T);
+ document.getElementById('dims').setAttribute('aria-pressed', showDims);
+ const fb = document.getElementById('furn'); fb.setAttribute('aria-pressed', show); fb.hidden = tab === 'stilt';
+ document.getElementById('optnote').textContent = opt === 1
+  ? `Option 1: 1st se 4th, chaaron floor par same 2BHK.`
+  : `Option 2: 1st floor par bada living + dining + balcony aur 1 bedroom. 2nd se 4th floor 2BHK.`;
+};
+
+let show = true;
+document.getElementById('figs').innerHTML = [
+ ['740 sq ft', 'plot (68.75 m²)'], [`~${carpet(FLOOR)} sq ft`, '2BHK flat ka carpet'], ['2 bed · 2 bath', '+ living-dining, L-kitchen (arch), pooja room'], ['3 car', 'stilt + 4 floor, lift']
+].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+
+const render = () => { draw(); panel(); if (V3.on) sync3(); };
+const pickRoom = id => { sel = id; render(); };
+const setTab = t => { tab = t; sel = plan().def; try { history.replaceState(null, '', '#' + t); } catch (_) {} render(); };
+
+svg.addEventListener('click', e => { const id = e.target.dataset && e.target.dataset.id; if (id) pickRoom(id); });
+svg.addEventListener('keydown', e => {
+ const id = e.target.dataset && e.target.dataset.id;
+ if (id && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); pickRoom(id); const el = svg.querySelector(`[data-id="${id}"]`); if (el) el.focus(); }
+});
+document.getElementById('sch').addEventListener('click', e => { const b = e.target.closest('button[data-id]'); if (b) pickRoom(b.dataset.id); });
+for (const b of document.querySelectorAll('#tabs button')) b.addEventListener('click', () => setTab(b.dataset.tab));
+for (const b of document.querySelectorAll('#opts button')) b.addEventListener('click', () => {
+ opt = +b.dataset.opt; try { localStorage.setItem('naksha-opt', String(opt)); } catch (_) {}
+ if (tab === 'stilt' || tab === 'up') tab = 'f1';
+ setTab(tab);
+});
+document.getElementById('furn').addEventListener('click', () => { show = !show; render(); });
+document.getElementById('dims').addEventListener('click', () => { showDims = !showDims; render(); });
+for (const b of document.querySelectorAll('#modes button')) b.addEventListener('click', () => { mode = b.dataset.mode; render(); });
+addEventListener('hashchange', () => { const t = location.hash.slice(1); if (FLOORS.includes(t) && t !== tab) { tab = t; sel = plan().def; render(); } });
+addEventListener('claude:export', e => {
+ const rows = [];
+ for (const [t, T] of [['Stilt', STILT], ['2BHK floor (Option 1 ka 1st floor, aur 2nd se 4th)', FLOOR], ['Option 2: 1st floor', FIRST2]])
+  for (const q of T.rooms) rows.push({ Floor: t, Kamra: q.n, 'Naap (ft)': q.sz, 'Area (sq ft)': String(fmtA(area(q.p))), Disha: q.z, Vastu: ST[q.v][0], Note: q.note + ' ' + q.use });
+ e.detail.setRows('#sch', rows);
+});
+/* ---------- 3D model ---------- */
+const V3 = { on: false, key: '', cam: 'orbit', busy: false };
+const O3 = { tx: 8.2, ty: 0, tz: -22.5, dist: 72, th: -.55, ph: .95 };
+const I3 = { x: 8, y: 20, yaw: 0, pitch: -.08, fov: 70 };
+let R3, S3, C3, G3, CEIL, WALLS = [], FLR = {}, LAB = [], WMASK = null, raf3 = 0;
+const RES = .025, GX0 = 0, GY0 = -3.2, GW = 656, GH = 2064;
+const stage = document.getElementById('v3stage'), msg3 = document.getElementById('v3msg');
+
+const load3 = () => new Promise((ok, no) => {
+ if (window.THREE) return ok();
+ const s = document.createElement('script');
+ s.src = 'https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js';
+ s.onload = ok; s.onerror = no; document.head.appendChild(s);
+});
+
+/* raster helpers (plan feet -> grid cells) */
+const gi = x => Math.round((x - GX0) / RES), gj = y => Math.round((y - GY0) / RES);
+const inPoly = (x, y, p) => { let c = false; for (let i = 0, j = p.length - 1; i < p.length; j = i++) { const [xi, yi] = p[i], [xj, yj] = p[j]; if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) c = !c; } return c; };
+const fillPoly = (g, p, v) => {
+ const xs = p.map(q => q[0]), ys = p.map(q => q[1]);
+ const i0 = Math.max(0, gi(Math.min(...xs))), i1 = Math.min(GW, gi(Math.max(...xs))), j0 = Math.max(0, gj(Math.min(...ys))), j1 = Math.min(GH, gj(Math.max(...ys)));
+ const rectish = p.length === 4 && new Set(xs).size === 2 && new Set(ys).size === 2;
+ for (let j = j0; j < j1; j++) for (let i = i0; i < i1; i++) if (rectish || inPoly(GX0 + (i + .5) * RES, GY0 + (j + .5) * RES, p)) g[j * GW + i] = v;
+};
+const mergeRects = g => {
+ const out = [], act = new Map();
+ for (let j = 0; j <= GH; j++) {
+  const runs = new Map();
+  if (j < GH) { let i = 0; while (i < GW) { if (g[j * GW + i]) { const a = i; while (i < GW && g[j * GW + i]) i++; runs.set(a + ',' + i, [a, i]); } else i++; } }
+  for (const [k, r] of act) if (!runs.has(k)) { out.push([GX0 + r[0] * RES, GX0 + r[1] * RES, GY0 + r[2] * RES, GY0 + j * RES]); act.delete(k); }
+  for (const [k, [a, b]] of runs) if (!act.has(k)) act.set(k, [a, b, j]);
+ }
+ return out;
+};
+
+/* geometry: boxes in plan coords (x, y north) and height h -> three (x, h, -y) */
+const MAT = {};
+const mat = (k, c, o) => MAT[k] || (MAT[k] = new THREE.MeshLambertMaterial(Object.assign({ color: c }, o || {})));
+const FACES = [[[1, 0, 1], [1, 0, 0], [1, 1, 0], [1, 1, 1]], [[0, 0, 0], [0, 0, 1], [0, 1, 1], [0, 1, 0]], [[0, 1, 1], [1, 1, 1], [1, 1, 0], [0, 1, 0]], [[0, 0, 0], [1, 0, 0], [1, 0, 1], [0, 0, 1]], [[0, 0, 1], [1, 0, 1], [1, 1, 1], [0, 1, 1]], [[1, 0, 0], [0, 0, 0], [0, 1, 0], [1, 1, 0]]];
+const pushBox = (arr, x0, x1, y0, y1, h0, h1, top) => {
+ const X = [x0, x1], Y = [h0, h1], Z = [-y1, -y0];
+ FACES.forEach((f, fi) => {
+  const a = fi === 2 && top ? top : arr;
+  const v = f.map(([i, j, k]) => [X[i], Y[j], Z[k]]);
+  a.push(...v[0], ...v[1], ...v[2], ...v[0], ...v[2], ...v[3]);
+ });
+};
+const meshOf = (arr, m) => { const g = new THREE.BufferGeometry(); g.setAttribute('position', new THREE.Float32BufferAttribute(arr, 3)); g.computeVertexNormals(); return new THREE.Mesh(g, m); };
+const B = {};
+const bx = (k, x0, x1, y0, y1, h0, h1) => pushBox(B[k] || (B[k] = []), Math.min(x0, x1), Math.max(x0, x1), Math.min(y0, y1), Math.max(y0, y1), h0, h1);
+const COL3 = {
+ wood: 0x9a7650, ward: 0xc9ab80, fab: 0x5f7486, mat: 0xf6f2ea, cab: 0xece5d6, gran: 0x2e2e2e, steel: 0xb8bec5, fridge: 0xdadde1, tv: 0x121212,
+ gold: 0xc9a227, upper: 0xdccfb5, seam: 0x6b6257, rowin: 0x3a8fd6, white: 0xfbfbfb, car: 0x6c7a89, carTop: 0x9fb0c0, step: 0xd8d2c6, lift: 0x8e969e, rail: 0x3c3c3c, col: 0xd0664f, mandir: 0x7a3b1d, shower: 0xbfcbd2
+};
+
+const seams = (f, h0, h1) => {
+ const [a, b, c, d] = f.r, st = 1.6;
+ if (f.fr === 'w') for (let y = b + st; y < d - .3; y += st) bx('seam', a - .02, a + .01, y - .02, y + .02, h0, h1);
+ if (f.fr === 'n') for (let x = a + st; x < c - .3; x += st) bx('seam', x - .02, x + .02, d - .01, d + .02, h0, h1);
+ if (f.fr === 's') for (let x = a + st; x < c - .3; x += st) bx('seam', x - .02, x + .02, b - .02, b + .01, h0, h1);
+};
+const furn3 = (f, T) => {
+ const [a, b, c, d] = f.r, L = f.l || '';
+ const inRoom = id => { const r = T.rooms.find(q => q.id === id); return r && inPoly((a + c) / 2, (b + d) / 2, r.p); };
+ switch (f.t) {
+  case 'bed': {
+   bx('wood', a, c, b, d, 0, 1.15); bx('mat', a + .1, c - .1, b + .1, d - .1, 1.15, 1.85);
+   if (f.h === 'e') bx('wood', c - .25, c, b, d, 0, 3.6); else bx('wood', a, c, b, b + .25, 0, 3.6);
+   break;
+  }
+  case 'sofa': {
+   bx('fab', a, c, b, d, 0, 1.45);
+   if (f.b === 'w') bx('fab', a, a + .7, b, d, 1.45, 2.8); else if (f.b === 'e') bx('fab', c - .7, c, b, d, 1.45, 2.8);
+   else if (f.b === 'n') bx('fab', a, c, d - .7, d, 1.45, 2.8); else bx('fab', a, c, b, b + .7, 1.45, 2.8);
+   break;
+  }
+  case 'table': {
+   const h = L === 'Dining' || L === 'Table' || (c - a) * (d - b) > 6 ? 2.5 : 1.4;
+   bx('wood', a, c, b, d, h - .15, h); bx('wood', (a + c) / 2 - .35, (a + c) / 2 + .35, (b + d) / 2 - .35, (b + d) / 2 + .35, 0, h - .15);
+   break;
+  }
+  case 'chair': bx('wood', a + .1, c - .1, b + .1, d - .1, 0, 1.5); break;
+  case 'ward': if (L.startsWith('Fridge')) bx('fridge', a + .05, c - .05, b + .05, d - .05, 0, 6); else bx('ward', a, c, b, d, 0, 7.5); break;
+  case 'plat': if (inRoom('ward')) bx('ward', a, c, b, d, 0, 7); else { bx('cab', a, c, b, d, 0, 2.7); bx('gran', a, c, b, d, 2.7, 2.85); seams(f, .15, 2.6); } break;
+  case 'over': bx('upper', a, c, b, d, 4.75, 7); seams(f, 4.85, 6.9); break;
+  case 'chim': bx('steel', a, c, b, d, 5, 5.55); bx('steel', c - .9, c - .1, (b + d) / 2 - .4, (b + d) / 2 + .4, 5.55, 7.6); break;
+  case 'oven': bx('tv', a, c, b, d, .5, 2.3); bx('steel', a - .02, a, b + .2, d - .2, 2.05, 2.12); break;
+  case 'ro': bx('white', a, c, b, d, 4.4, 5.9); bx('rowin', a - .02, a, b + .25, d - .25, 4.9, 5.5); break;
+  case 'tall': bx('cab', a, c, b, d, 0, 7.5); seams(f, .15, 7.35); bx('seam', a - .02, a + .01, b, d, 3.6, 3.65); break;
+  case 'hob': bx('gran', a, c, b, d, 2.85, 2.92); bx('tv', a + .15, c - .15, b + .15, d - .15, 2.92, 2.95); break;
+  case 'sink': bx('steel', a, c, b, d, 2.85, 2.88); break;
+  case 'tv': { const big = L.includes('85'), mid = L.includes('65'); bx('tv', a, c, b, d, big ? 3.2 : 3.5, big ? 6.8 : mid ? 6.2 : 5.8); break; }
+  case 'mandir': bx('mandir', a, c, b, d, 0, 2.6); bx('gold', a, c, b, d, 2.6, 6); break;
+  case 'wc': {
+   const t = .5, o = f.o;
+   const tk = o === 'w' ? [a, a + t, b, d] : o === 'e' ? [c - t, c, b, d] : o === 's' ? [a, c, b, b + t] : [a, c, d - t, d];
+   const bw = o === 'w' ? [a + t, c, b + .2, d - .2] : o === 'e' ? [a, c - t, b + .2, d - .2] : o === 's' ? [a + .2, c - .2, b + t, d] : [a + .2, c - .2, b, d - t];
+   bx('white', tk[0], tk[1], tk[2], tk[3], 0, 2.6); bx('white', bw[0], bw[1], bw[2], bw[3], 0, 1.35);
+   break;
+  }
+  case 'basin': bx('white', a, c, b, d, 2.35, 2.8); break;
+  case 'shower': bx('shower', a, c, b, d, 0, .02); break;
+  case 'glass': bx('glass', a, c, b, d, 0, 6.5); break;
+ }
+};
+
+const build3 = () => {
+ const T = plan(), stilt = tab === 'stilt', WH = stilt ? 9 : 9.5;
+ for (const k in B) delete B[k];
+ while (G3.children.length) { const m = G3.children.pop(); m.geometry && m.geometry.dispose(); }
+ WALLS = []; FLR = {};
+ /* wall masks */
+ const M = new Uint8Array(GW * GH), D = new Uint8Array(GW * GH), WN = new Uint8Array(GW * GH);
+ if (stilt) { fillPoly(M, R(0, 0, 16.4, 45.1), 1); fillPoly(M, R(.75, 0, 15.65, 44.35), 0); fillPoly(M, R(.75, 11.75, 7.625, 30.875), 1); }
+ else fillPoly(M, R(0, 1, 16.4, 48.1), 1);
+ for (const r of T.rooms) fillPoly(M, r.p, 0);
+ for (const [x0, x1, y0, y1] of COLS) fillPoly(M, R(x0, y0, x1, y1), 0);
+ for (const d of T.doors) fillPoly(D, R(d.x0, d.y0, d.x1, d.y1), 1);
+ for (const w of T.wins) fillPoly(WN, R(w.x0, w.y0, w.x1, w.y1), 1);
+ const lo = new Uint8Array(GW * GH), mid = new Uint8Array(GW * GH);
+ for (let i = 0; i < M.length; i++) { lo[i] = M[i] && !D[i]; mid[i] = lo[i] && !WN[i]; }
+ WMASK = lo;
+ const ws = [], wt = [];
+ for (const [x0, x1, y0, y1] of mergeRects(lo)) pushBox(ws, x0, x1, y0, y1, 0, 3, wt);
+ for (const [x0, x1, y0, y1] of mergeRects(mid)) pushBox(ws, x0, x1, y0, y1, 3, 7, wt);
+ for (const [x0, x1, y0, y1] of mergeRects(M)) pushBox(ws, x0, x1, y0, y1, 7, WH, wt);
+ const wm = meshOf(ws, mat('wall', 0xf3f1eb)); G3.add(wm); WALLS.push(wm);
+ G3.add(meshOf(wt, mat('wtop', 0x2a2a2a)));
+ /* slab + room floors */
+ const sl = []; pushBox(sl, 0, 16.4, stilt ? 0 : -3, stilt ? 45.1 : 48.1, -.6, -.02); G3.add(meshOf(sl, mat('slab', 0xa8a399)));
+ for (const r of T.rooms) {
+  const g = new Uint8Array(GW * GH); fillPoly(g, r.p, 1);
+  const fa = []; for (const [x0, x1, y0, y1] of mergeRects(g)) pushBox(fa, x0, x1, y0, y1, -.02, 0);
+  const base = r.k === 'room' ? 0xd6bf98 : r.k === 'wet' ? 0xd3dbe0 : 0xcdc8be;
+  const m = meshOf(fa, new THREE.MeshLambertMaterial({ color: base })); m.userData = { base, id: r.id }; G3.add(m); FLR[r.id] = m;
+ }
+ /* pillars */
+ for (const [x0, x1, y0, y1] of COLS) bx('col', x0, x1, y0, y1, 0, WH + .02);
+ /* doors, sliding glass, windows */
+ for (const d of T.doors) {
+  const hz = d.x1 - d.x0 > d.y1 - d.y0;
+  if (d.sl) {
+   if (hz) { const w = d.x1 - d.x0, ya = d.y0 + (d.y1 - d.y0) * .35, yb = d.y0 + (d.y1 - d.y0) * .65; bx('glass', d.x0, d.x0 + w * .56, ya - .03, ya + .03, 0, 7); bx('glass', d.x0 + w * .44, d.x1, yb - .03, yb + .03, 0, 7); }
+   else { const w = d.y1 - d.y0, xa = d.x0 + (d.x1 - d.x0) * .35, xb = d.x0 + (d.x1 - d.x0) * .65; bx('glass', xa - .03, xa + .03, d.y0, d.y0 + w * .56, 0, 7); bx('glass', xb - .03, xb + .03, d.y0 + w * .44, d.y1, 0, 7); }
+  } else if (d.arch) {
+   const L0 = hz ? d.x0 : d.y0, L1 = hz ? d.x1 : d.y1, c = (L0 + L1) / 2, r = (L1 - L0) / 2, hs = 7 - r, N = 28;
+   for (let k = 0; k < N; k++) {
+    const h0 = hs + k * r / N, h1 = h0 + r / N, hm = (h0 + h1) / 2 - hs, half = Math.sqrt(Math.max(0, r * r - hm * hm));
+    if (hz) { bx('wallx', L0, c - half, d.y0, d.y1, h0, h1); bx('wallx', c + half, L1, d.y0, d.y1, h0, h1); }
+    else { bx('wallx', d.x0, d.x1, L0, c - half, h0, h1); bx('wallx', d.x0, d.x1, c + half, L1, h0, h1); }
+   }
+  } else if (d.cl) {
+   if (hz) bx('door', d.x0, d.x1, (d.y0 + d.y1) / 2 - .08, (d.y0 + d.y1) / 2 + .08, 0, 7); else bx('door', (d.x0 + d.x1) / 2 - .08, (d.x0 + d.x1) / 2 + .08, d.y0, d.y1, 0, 7);
+  } else if (d.s) {
+   if (hz) { const w = d.x1 - d.x0, f = d.s === '+y' ? d.y1 : d.y0, dir = d.s === '+y' ? 1 : -1, hx = d.h === 'a' ? d.x0 + .06 : d.x1 - .06; bx('door', hx - .06, hx + .06, f, f + dir * w, 0, 7); }
+   else { const w = d.y1 - d.y0, f = d.s === '+x' ? d.x1 : d.x0, dir = d.s === '+x' ? 1 : -1, hy = d.h === 'a' ? d.y0 + .06 : d.y1 - .06; bx('door', f, f + dir * w, hy - .06, hy + .06, 0, 7); }
+  }
+ }
+ for (const w of T.wins) {
+  const hz = w.x1 - w.x0 > w.y1 - w.y0;
+  if (hz) { const y = (w.y0 + w.y1) / 2; bx('glass', w.x0, w.x1, y - .03, y + .03, 3, 7); } else { const x = (w.x0 + w.x1) / 2; bx('glass', x - .03, x + .03, w.y0, w.y1, 3, 7); }
+ }
+ /* stair (dog-leg) + lift */
+ const rise = WH / 16;
+ for (let k = 0; k < 7; k++) {
+  bx('step', 4.15, 7.25, 20.875 - (k + 1) * .82, 20.875 - k * .82, 0, (k + 1) * rise);
+  bx('step', .75, 3.85, 15.125 + k * .82, 15.125 + (k + 1) * .82, 0, WH / 2 + (k + 1) * rise);
+ }
+ bx('step', .75, 7.25, 12.125, 15.125, 0, WH / 2);
+ bx('wallx', 3.85, 4.15, 15.125, 20.875, 0, WH);
+ bx('lift', 1, 6.5, 24.75, 30.25, 0, 7.5);
+ /* balcony railing */
+ if (!stilt) {
+  for (const [x0, x1, y0, y1] of [[0, .12, -3, 1], [0, 16.4, -3, -2.88], [16.28, 16.4, -3, 1]]) { bx('glass', x0, x1, y0, y1, .3, 3.4); bx('rail', x0, x1, y0, y1, 3.4, 3.55); }
+ }
+ /* furniture / cars */
+ if (stilt) for (const cy of [7.6, 22.1, 36.6]) { bx('car', 8.84, 14.44, cy - 5.75, cy + 5.75, .5, 2.6); bx('carTop', 9.2, 14.1, cy - 3, cy + 2.6, 2.6, 4.3); }
+ else if (show) for (const f of T.furn) furn3(f, T);
+ const CM = { door: 0x8b6a4a, wallx: 0xf3f1eb, glass: null };
+ for (const k in B) {
+  const m = k === 'glass' ? mat('glass', 0x8fc8f0, { transparent: true, opacity: .32, depthWrite: false, side: THREE.DoubleSide }) : mat(k, COL3[k] ?? CM[k] ?? 0xcccccc);
+  G3.add(meshOf(B[k], m));
+ }
+ /* ceiling (inside view only) */
+ const ce = []; pushBox(ce, 0, 16.4, stilt ? 0 : 1, stilt ? 45.1 : 48.1, WH, WH + .05);
+ CEIL = meshOf(ce, MAT.ceil || (MAT.ceil = new THREE.MeshBasicMaterial({ color: 0xe8e5de, side: THREE.DoubleSide }))); G3.add(CEIL);
+ /* labels */
+ const lw = document.getElementById('v3lab'); lw.innerHTML = '';
+ LAB = T.rooms.map(r => {
+  const [x, y] = r.lab || box(r.p);
+  const el = document.createElement('button'); el.className = 'l3'; el.type = 'button';
+  el.innerHTML = `<b></b><span></span>`; el.querySelector('b').textContent = r.sn || r.n; el.querySelector('span').textContent = r.psz || r.sz;
+  el.addEventListener('click', () => { tourStop(); if (V3.cam === 'in') goRoom(r.id, true); else zoomRoom(r.id); pickRoom(r.id); }); lw.appendChild(el);
+  return { el, id: r.id, x, y };
+ });
+ /* room list for inside view */
+ const rs = document.getElementById('v3room');
+ rs.innerHTML = T.rooms.filter(r => r.id !== 'lift').map(r => `<option value="${r.id}">${r.n}</option>`).join('');
+ V3.WH = WH;
+};
+
+const recolor3 = () => {
+ for (const id in FLR) FLR[id].material.color.setHex(id === sel && V3.cam !== 'in' ? 0xffe600 : FLR[id].userData.base);
+ for (const L of LAB) L.el.classList.toggle('on', L.id === sel);
+ const rs = document.getElementById('v3room'); if ([...rs.options].some(o => o.value === sel)) rs.value = sel;
+};
+
+const camSet = () => {
+ if (V3.cam === 'in') {
+  const cp = Math.cos(I3.pitch);
+  C3.fov = I3.fov; C3.position.set(I3.x, 5.2, -I3.y);
+  C3.lookAt(I3.x + Math.sin(I3.yaw) * cp, 5.2 + Math.sin(I3.pitch), -I3.y - Math.cos(I3.yaw) * cp);
+ } else {
+  C3.fov = 40;
+  const s = Math.sin(O3.ph);
+  C3.position.set(O3.tx + O3.dist * s * Math.sin(O3.th), O3.ty + O3.dist * Math.cos(O3.ph), O3.tz + O3.dist * s * Math.cos(O3.th));
+  C3.lookAt(O3.tx, O3.ty, O3.tz);
+ }
+ C3.updateProjectionMatrix();
+};
+const ray3 = new (function () { this.r = null; })();
+const frame3 = () => {
+ raf3 = 0; if (!V3.on) return;
+ camSet(); CEIL.visible = V3.cam === 'in';
+ R3.render(S3, C3);
+ const w = stage.clientWidth, h = stage.clientHeight, v = new THREE.Vector3();
+ if (!ray3.r) ray3.r = new THREE.Raycaster();
+ for (const L of LAB) {
+  v.set(L.x, V3.cam === 'in' ? 4.6 : .6, -L.y);
+  let hide = false;
+  if (V3.cam === 'in') {
+   const dir = v.clone().sub(C3.position), dist = dir.length();
+   ray3.r.set(C3.position, dir.normalize()); ray3.r.far = Math.max(0, dist - .4);
+   hide = dist > 40 || ray3.r.intersectObjects(WALLS).length > 0;
+  }
+  v.project(C3);
+  hide = hide || v.z > 1 || v.x < -1.05 || v.x > 1.05 || v.y < -1.05 || v.y > 1.05;
+  L.el.hidden = hide;
+  if (!hide) L.el.style.transform = `translate(${((v.x + 1) / 2 * w).toFixed(1)}px,${((1 - v.y) / 2 * h).toFixed(1)}px) translate(-50%,-50%)`;
+ }
+};
+const req3 = () => { if (!raf3) raf3 = requestAnimationFrame(frame3); };
+const size3 = () => { if (!R3) return; const w = stage.clientWidth, h = stage.clientHeight; R3.setSize(w, h, false); C3.aspect = w / h; req3(); };
+
+/* smooth camera moves */
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+let tw3 = null;
+const wrapA = a => Math.atan2(Math.sin(a), Math.cos(a));
+const tween = (obj, to, ms, done) => {
+ const from = {}; for (const k in to) from[k] = obj[k];
+ if (obj === I3 && 'yaw' in to) to.yaw = from.yaw + wrapA(to.yaw - from.yaw);
+ if (obj === O3 && 'th' in to) to.th = from.th + wrapA(to.th - from.th);
+ tw3 = { obj, from, to, ms: calm.matches ? 1 : ms, t0: performance.now(), done };
+ requestAnimationFrame(tick3);
+};
+const tick3 = () => {
+ if (!tw3) return;
+ const { obj, from, to, ms, t0, done } = tw3, t = Math.min(1, (performance.now() - t0) / ms), e = t < .5 ? 2 * t * t : 1 - ((-2 * t + 2) ** 2) / 2;
+ for (const k in to) obj[k] = from[k] + (to[k] - from[k]) * e;
+ req3();
+ if (t < 1) requestAnimationFrame(tick3); else { tw3 = null; done && done(); }
+};
+const orbitHome = () => ({ tx: 8.2, tz: -22.5, th: -.4, ph: .9, dist: 62 / Math.pow(Math.min(1, C3.aspect || 1), .75) });
+const orbitTop = () => ({ tx: 8.2, tz: -22.5, th: 0, ph: .02, dist: 70 / Math.pow(Math.min(1, C3.aspect * 1.6 || 1), .9) });
+
+const setCam = (c, keepTour) => {
+ if (!keepTour) tourStop();
+ const was = V3.cam;
+ V3.cam = c === 'top' ? 'orbit' : c;
+ if (c === 'top') { if (was === 'in') Object.assign(O3, orbitTop()); else tween(O3, orbitTop(), 700); }
+ if (c === 'orbit') { if (was === 'in') Object.assign(O3, orbitHome()); else tween(O3, orbitHome(), 700); }
+ if (c === 'in' && !keepTour) Object.assign(I3, roomEye(document.getElementById('v3room').value || plan().def));
+ for (const b of document.querySelectorAll('#v3bar [data-cam]')) b.setAttribute('aria-pressed', b.dataset.cam === c);
+ document.getElementById('v3pad-i').hidden = V3.cam !== 'in';
+ document.getElementById('v3pad-o').hidden = V3.cam === 'in';
+ document.getElementById('v3room').hidden = V3.cam !== 'in';
+ if (R3) recolor3();
+ document.getElementById('v3help').textContent = V3.cam === 'in'
+  ? `Andar se: farsh par jahan tap karenge, wahan chal kar pahunch jaayenge. ◀ ▶ se ghoomein, ▲ ▼ se aage-peeche. Kisi kamre ka naam dabayein to us kamre mein pahunch jaayenge. Ya bas "▶ Ghar ka tour" dabayein.`
+  : `Sabse aasaan: "▶ Ghar ka tour" dabayein, camera khud har kamre mein le jaayega. Ya ⟲ ⟳ se ghumaayein, ＋ − se zoom. Kisi kamre par tap karein to camera us kamre par zoom ho jaata hai; ⌂ se wapas poora ghar.`;
+ req3();
+};
+const roomEye = id => {
+ const r = plan().rooms.find(q => q.id === id); if (!r) return { ...I3 };
+ if (r.eye) return { x: r.eye[0], y: r.eye[1], yaw: r.eye[2], pitch: -.12, fov: fov0() };
+ const [x, y] = r.lab || box(r.p), xs = r.p.map(q => q[0]), ys = r.p.map(q => q[1]);
+ const dN = Math.max(...ys) - y, dS = y - Math.min(...ys), dE = Math.max(...xs) - x, dW = x - Math.min(...xs);
+ const opts = [[dN, 0, dS], [dS, Math.PI, dN], [dE, Math.PI / 2, dW], [dW, -Math.PI / 2, dE]].sort((p, q) => q[0] - p[0]);
+ const [, yaw, back] = opts[0], s = Math.max(0, back - 1) * .6;
+ return { x: x - Math.sin(yaw) * s, y: y - Math.cos(yaw) * s, yaw, pitch: -.12, fov: fov0() };
+};
+const goRoom = (id, anim) => { const e = roomEye(id); if (anim) tween(I3, e, 1100); else Object.assign(I3, e); };
+const zoomRoom = id => {
+ const r = plan().rooms.find(q => q.id === id); if (!r) return;
+ const [x, y] = box(r.p), xs = r.p.map(q => q[0]), ys = r.p.map(q => q[1]);
+ const span = Math.max(Math.max(...xs) - Math.min(...xs), Math.max(...ys) - Math.min(...ys));
+ tween(O3, { tx: x, tz: -y, dist: Math.max(18, span * 2.4) / Math.pow(Math.min(1, C3.aspect || 1), .5), ph: Math.min(O3.ph, .85) }, 800);
+};
+const fov0 = () => (C3 && C3.aspect < .8 ? 88 : 72);
+const free = (nx, ny) => {
+ const i = gi(nx), j = gj(ny);
+ if (i < 0 || i >= GW || j < 0 || j >= GH || (WMASK && WMASK[j * GW + i])) return false;
+ for (const [x0, x1, y0, y1] of COLS) if (nx > x0 - .2 && nx < x1 + .2 && ny > y0 - .2 && ny < y1 + .2) return false;
+ return true;
+};
+const walk = s => {
+ const nx = I3.x + Math.sin(I3.yaw) * s, ny = I3.y + Math.cos(I3.yaw) * s;
+ if (!free(nx, ny)) return;
+ I3.x = nx; I3.y = ny; req3();
+};
+/* walk to a tapped point, step by step so walls stop us */
+const walkTo = (tx, ty) => {
+ const dx = tx - I3.x, dy = ty - I3.y, d = Math.hypot(dx, dy); if (d < .3) return;
+ let ok = 0; const n = Math.ceil(d / .2);
+ for (let k = 1; k <= n; k++) { const f = Math.min(1, k * .2 / d); if (!free(I3.x + dx * f, I3.y + dy * f)) break; ok = f; }
+ const stop = Math.max(0, ok - 1 / d);
+ if (stop <= 0) return;
+ tween(I3, { x: I3.x + dx * stop, y: I3.y + dy * stop, yaw: Math.atan2(dx, dy) }, Math.min(1600, 300 + d * 120));
+};
+
+/* guided tour */
+const TOUR = { on: false, i: 0, list: [], t: 0 };
+const TOUR_ORDER = ['hall', 'living', 'okit', 'dining', 'kitchen', 'bed1', 'balcony', 'cbath', 'pooja', 'lobby', 'bed2', 'ward', 'abath', 'car1', 'car2', 'car3', 'tw', 'util', 'stair'];
+const tourUI = () => {
+ const T = plan(), id = TOUR.list[TOUR.i], r = T.rooms.find(q => q.id === id);
+ document.getElementById('v3tour').hidden = !TOUR.on;
+ document.getElementById('v3go').textContent = TOUR.on ? '■ Tour band karein' : '▶ Ghar ka tour';
+ document.getElementById('v3go').setAttribute('aria-pressed', TOUR.on);
+ if (TOUR.on && r) document.getElementById('v3tt').textContent = `${TOUR.i + 1}/${TOUR.list.length} · ${r.n} · ${r.sz}`;
+};
+const tourShow = () => {
+ if (!TOUR.on) return;
+ clearTimeout(TOUR.t);
+ const id = TOUR.list[TOUR.i];
+ sel = id; render();
+ tourUI();
+ tween(I3, roomEye(id), 1300, () => {
+  if (!TOUR.on) return;
+  const y0 = I3.yaw;
+  tween(I3, { yaw: y0 + .45 }, 1700, () => { if (!TOUR.on) return; tween(I3, { yaw: y0 - .25 }, 1500, () => { if (TOUR.on) TOUR.t = setTimeout(tourNext, 500); }); });
+ });
+};
+const tourNext = () => { if (!TOUR.on) return; TOUR.i = (TOUR.i + 1) % TOUR.list.length; tourShow(); };
+const tourPrev = () => { if (!TOUR.on) return; TOUR.i = (TOUR.i - 1 + TOUR.list.length) % TOUR.list.length; tourShow(); };
+const tourStart = () => {
+ const T = plan();
+ TOUR.list = TOUR_ORDER.filter(id => T.rooms.some(r => r.id === id));
+ if (!TOUR.list.length) return;
+ TOUR.on = true; TOUR.i = 0;
+ if (V3.cam !== 'in') { Object.assign(I3, roomEye(TOUR.list[0])); setCam('in', true); }
+ tourShow();
+};
+function tourStop() { if (!TOUR.on) return; TOUR.on = false; clearTimeout(TOUR.t); tw3 = null; tourUI(); }
+
+/* pointer + wheel + keys */
+const P3 = new Map(); let pinch0 = 0, mid0 = null, tap0 = null;
+const pan = (dx, dy) => {
+ const k = O3.dist * .0016, c = Math.cos(O3.th), s = Math.sin(O3.th);
+ O3.tx = Math.min(30, Math.max(-14, O3.tx + (-c * dx - s * dy) * k));
+ O3.tz = Math.min(10, Math.max(-60, O3.tz + (s * dx - c * dy) * k));
+};
+const onDown = e => {
+ stage.focus({ preventScroll: true }); tourStop(); tw3 = null;
+ try { e.target.setPointerCapture(e.pointerId); } catch (_) {}
+ P3.set(e.pointerId, [e.clientX, e.clientY, e.button === 2 || e.shiftKey]);
+ tap0 = P3.size === 1 ? { x: e.clientX, y: e.clientY, t: performance.now(), moved: 0 } : null;
+ if (P3.size === 2) { const [a, b] = [...P3.values()]; pinch0 = Math.hypot(a[0] - b[0], a[1] - b[1]); mid0 = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2]; }
+};
+const onMove = e => {
+ const p = P3.get(e.pointerId); if (!p) return;
+ const dx = e.clientX - p[0], dy = e.clientY - p[1];
+ if (tap0) tap0.moved = Math.max(tap0.moved, Math.hypot(e.clientX - tap0.x, e.clientY - tap0.y));
+ if (P3.size === 1) {
+  if (V3.cam === 'in') { I3.yaw += dx * .004; I3.pitch = Math.max(-1.1, Math.min(1.1, I3.pitch - dy * .004)); }
+  else if (p[2]) pan(dx, dy);
+  else { O3.th -= dx * .006; O3.ph = Math.max(.02, Math.min(1.45, O3.ph - dy * .006)); }
+ }
+ p[0] = e.clientX; p[1] = e.clientY;
+ if (P3.size === 2) {
+  const [a, b] = [...P3.values()], d = Math.hypot(a[0] - b[0], a[1] - b[1]), m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2];
+  if (pinch0) { if (V3.cam === 'in') I3.fov = Math.max(30, Math.min(95, I3.fov * pinch0 / d)); else O3.dist = Math.max(10, Math.min(170, O3.dist * pinch0 / d)); }
+  if (mid0 && V3.cam !== 'in') pan(m[0] - mid0[0], m[1] - mid0[1]);
+  pinch0 = d; mid0 = m;
+ }
+ req3();
+};
+const ray3t = { r: null };
+const tap = e => {
+ const rc = stage.getBoundingClientRect();
+ const v = new THREE.Vector2(((e.clientX - rc.left) / rc.width) * 2 - 1, -((e.clientY - rc.top) / rc.height) * 2 + 1);
+ if (!ray3t.r) ray3t.r = new THREE.Raycaster();
+ ray3t.r.setFromCamera(v, C3);
+ const hit = ray3t.r.intersectObjects([...WALLS, ...Object.values(FLR)])[0];
+ if (!hit || !hit.object.userData.id) return;
+ const id = hit.object.userData.id;
+ if (V3.cam === 'in') walkTo(hit.point.x, -hit.point.z);
+ else { zoomRoom(id); pickRoom(id); }
+};
+const onUp = e => {
+ const wasTap = tap0 && P3.size === 1 && tap0.moved < 6 && performance.now() - tap0.t < 450;
+ P3.delete(e.pointerId); if (P3.size < 2) { pinch0 = 0; mid0 = null; }
+ if (wasTap) tap(e);
+ tap0 = null;
+};
+const hold = (b, fn) => {
+ let t = 0;
+ b.addEventListener('pointerdown', e => { e.preventDefault(); tourStop(); fn(); clearInterval(t); t = setInterval(fn, 110); });
+ for (const ev of ['pointerup', 'pointerleave', 'pointercancel']) b.addEventListener(ev, () => clearInterval(t));
+ b.addEventListener('keydown', e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); tourStop(); fn(); } });
+};
+
+const init3 = () => {
+ const cv = document.getElementById('v3c');
+ R3 = new THREE.WebGLRenderer({ canvas: cv, antialias: true });
+ R3.setPixelRatio(Math.min(devicePixelRatio || 1, 2));
+ S3 = new THREE.Scene();
+ C3 = new THREE.PerspectiveCamera(40, 1, .2, 600);
+ S3.add(new THREE.HemisphereLight(0xffffff, 0x8f8a80, .62)); S3.add(new THREE.AmbientLight(0xffffff, .22));
+ const sun = new THREE.DirectionalLight(0xffffff, .62); sun.position.set(-30, 70, 25); S3.add(sun);
+ const fill = new THREE.DirectionalLight(0xffffff, .28); fill.position.set(35, 40, -50); S3.add(fill);
+ G3 = new THREE.Group(); S3.add(G3);
+ new ResizeObserver(size3).observe(stage);
+ cv.addEventListener('pointerdown', onDown); cv.addEventListener('pointermove', onMove);
+ cv.addEventListener('pointerup', onUp); cv.addEventListener('pointercancel', onUp);
+ cv.addEventListener('contextmenu', e => e.preventDefault());
+ cv.addEventListener('wheel', e => { e.preventDefault(); tourStop(); const f = Math.exp(e.deltaY * .0012); if (V3.cam === 'in') I3.fov = Math.max(30, Math.min(95, I3.fov * f)); else O3.dist = Math.max(10, Math.min(170, O3.dist * f)); req3(); }, { passive: false });
+ stage.addEventListener('keydown', e => {
+  const k = e.key;
+  if (V3.cam === 'in') { if (k === 'ArrowUp') walk(1); else if (k === 'ArrowDown') walk(-1); else if (k === 'ArrowLeft') I3.yaw -= .12; else if (k === 'ArrowRight') I3.yaw += .12; else return; }
+  else { if (k === 'ArrowLeft') O3.th += .1; else if (k === 'ArrowRight') O3.th -= .1; else if (k === 'ArrowUp') O3.ph = Math.max(.02, O3.ph - .08); else if (k === 'ArrowDown') O3.ph = Math.min(1.45, O3.ph + .08); else if (k === '+' || k === '=') O3.dist *= .9; else if (k === '-') O3.dist *= 1.1; else return; }
+  tourStop(); e.preventDefault(); req3();
+ });
+ for (const b of document.querySelectorAll('#v3bar [data-cam]')) b.addEventListener('click', () => setCam(b.dataset.cam));
+ document.getElementById('v3go').addEventListener('click', () => (TOUR.on ? tourStop() : tourStart()));
+ document.getElementById('v3tp').addEventListener('click', tourPrev);
+ document.getElementById('v3tn').addEventListener('click', tourNext);
+ document.getElementById('v3room').addEventListener('change', e => { tourStop(); goRoom(e.target.value, true); pickRoom(e.target.value); });
+ const O = { l: () => { O3.th += .06; req3(); }, r: () => { O3.th -= .06; req3(); }, in: () => { O3.dist = Math.max(10, O3.dist * .95); req3(); }, out: () => { O3.dist = Math.min(170, O3.dist * 1.05); req3(); } };
+ for (const b of document.querySelectorAll('#v3pad-o [data-o]')) {
+  if (b.dataset.o === 'home') b.addEventListener('click', () => { tourStop(); tween(O3, orbitHome(), 800); });
+  else hold(b, O[b.dataset.o]);
+ }
+ const I = { l: () => { I3.yaw -= .07; req3(); }, r: () => { I3.yaw += .07; req3(); }, f: () => walk(.6), b: () => walk(-.6) };
+ for (const b of document.querySelectorAll('#v3pad-i [data-i]')) hold(b, I[b.dataset.i]);
+};
+const bg3 = () => { if (S3) S3.background = new THREE.Color(getComputedStyle(document.querySelector('figure')).backgroundColor); };
+const sync3 = () => {
+ if (!R3) return;
+ const key = tab + opt + show;
+ if (key !== V3.key) { tourStop(); V3.key = key; build3(); if (V3.cam === 'in') goRoom(sel); }
+ bg3(); recolor3(); size3(); req3();
+};
+const setView = on => {
+ V3.on = on;
+ document.getElementById('plan').toggleAttribute('hidden', on);
+ document.querySelector('figcaption').hidden = on;
+ document.getElementById('mepkey').hidden = on;
+ document.getElementById('v3').hidden = !on;
+ document.getElementById('v2d').setAttribute('aria-pressed', !on);
+ document.getElementById('v3d').setAttribute('aria-pressed', on);
+ if (!on) return;
+ if (R3) { sync3(); return; }
+ if (V3.busy) return;
+ V3.busy = true; msg3.textContent = '3D model load ho raha hai…'; msg3.hidden = false;
+ load3().then(() => {
+  init3(); msg3.hidden = true; V3.busy = false; size3(); sync3(); Object.assign(O3, orbitHome()); setCam('orbit');
+ }, () => { V3.busy = false; msg3.textContent = '3D model load nahi hua. Internet check karke dobara "3D model" dabayein.'; });
+};
+document.getElementById('v2d').addEventListener('click', () => setView(false));
+document.getElementById('v3d').addEventListener('click', () => setView(true));
+matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { bg3(); req3(); });
+
+render();
+}
+</script>
+</body>
+</html>
