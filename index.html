@@ -226,6 +226,7 @@ figure .mepkey svg.ln{width:28px;height:10px}
    <div class="tabs" id="opts" role="group" aria-label="Option" style="margin:0">
     <button id="o1" data-opt="1" aria-pressed="true">Option 1: sab floor same</button>
     <button id="o2" data-opt="2" aria-pressed="false">Option 2: 1st floor bada living</button>
+    <button id="o3" data-opt="3" aria-pressed="false">Option 3: seedhi-lift agal-bagal</button>
    </div>
    <p id="optnote"></p>
    <span class="lbl">Floor</span>
@@ -589,13 +590,174 @@ const STILT = {
  </ul>`
 };
 
+
+/* ---------- Option 3: seedhi + lift agal-bagal, peeche (North) ---------- */
+const COLS3 = [[0, 1, 1, 2.25], [15.4, 16.4, 1, 2.25], [0, 1, 11.25, 12.5], [15.4, 16.4, 11.25, 12.5], [0, 1, 20.75, 22], [15.4, 16.4, 20.75, 22],
+ [0, 1, 31.6, 32.85], [8.4, 9.4, 31.6, 32.85], [15.4, 16.4, 31.6, 32.85], [0, 1, 43.85, 45.1], [8.4, 9.4, 43.85, 45.1], [15.4, 16.4, 43.85, 45.1]];
+const CORE3 = {
+ block: R(.75, 31.975, 15.65, 44.35),
+ deco: () => {
+  let s = '';
+  for (let k = 0; k <= 7; k++) { const y = 35.35 + k * .82; s += line([9.15, y], [12.25, y], 'tread') + line([12.55, y], [15.65, y], 'tread'); }
+  s += `<polygon class="dash" points="${pts(R(12.25, 35.35, 12.55, 41.09))}"/>`;
+  s += `<polyline class="path" points="${pts([[10.7, 35.6], [10.7, 42.7], [14.1, 42.7], [14.1, 36.1]])}"/>`;
+  s += `<polygon class="na" points="${pts([[14.1, 35.4], [13.7, 36.2], [14.5, 36.2]])}"/>`;
+  s += `<text x="10.7" y="${n(H - 34.7)}" style="font-size:.6px;font-weight:700;fill:var(--ink);text-anchor:middle">UP</text>`;
+  s += line([.75, 38.35], [6.75, 44.35], 'tread') + line([.75, 44.35], [6.75, 38.35], 'tread');
+  return s;
+ },
+ d3: (WH) => {
+  const rise = WH / 16;
+  for (let k = 0; k < 7; k++) {
+   bx('step', 9.15, 12.25, 35.35 + k * .82, 35.35 + (k + 1) * .82, 0, (k + 1) * rise);
+   bx('step', 12.55, 15.65, 41.09 - (k + 1) * .82, 41.09 - k * .82, 0, WH / 2 + (k + 1) * rise);
+  }
+  bx('step', 9.15, 15.65, 41.09, 44.35, 0, WH / 2);
+  bx('wallx', 12.25, 12.55, 35.35, 41.09, 0, WH);
+  bx('lift', 1, 6.5, 38.6, 44.1, 0, 7.5);
+ }
+};
+const STAIR3 = { id: 'stair', n: `Seedhi (stair)`, sn: `Seedhi`, k: 'stair', p: R(9.15, 32.35, 15.65, 44.35), sz: `6'6" × 12'0"`, z: `North-East`, v: 'comp', lab: [12.4, 33.6], common: 1,
+  note: `Seedhi aur lift agal-bagal, dono peeche (North). Vastu mein North-East mein bhaari cheez (seedhi / lift) theek nahi maani jaati: yeh is option ka samjhauta hai. Lift ko East aur seedhi ko West karne par flat ka raasta kitchen se takrata hai.`,
+  use: `Dog-leg seedhi, 3'0" ki do flights. Neeche (South) wali landing se lobby mein khulti hai.` };
+const LIFT3 = { id: 'lift', n: `Lift`, k: 'lift', p: R(.75, 38.35, 6.75, 44.35), sz: `6'0" × 6'0"`, z: `North-West`, v: 'ok', common: 1,
+  note: `Lift North-West mein, seedhi ke bagal mein.`, use: `6' × 6' lift shaft, darwaza lobby mein (South ki taraf). Pit aur overhead lift company se confirm karein.` };
+const LOBBY3 = { id: 'clobby', n: `Lift lobby (common)`, sn: `Lift lobby`, k: 'stair', p: R(.75, 32.35, 8.775, 37.975), sz: `8'0" × 5'7"`, z: `North-West`, v: 'ok', common: 1, lab: [4.6, 35.6],
+  note: `Lift aur seedhi dono is lobby mein khulte hain. Yahin se flat ka main door (North mein, vastu mein North ka darwaza achha maana jaata hai).`,
+  use: `Har floor par chhoti common lobby. Meter / shoe rack ki jagah.` };
+const DUCT3 = { id: 'duct', n: `Duct`, k: 'wet', p: R(7.125, 38.35, 8.775, 44.35), sz: `1'8" × 6'0"`, z: `North`, v: 'ok', common: 1, small: 1, lab: [7.95, 41.4],
+  note: `Bijli aur paani ki pipe / cable ke liye upar-neeche jaane wala duct.`, use: `Lobby se chhota darwaza (service ke liye).` };
+const FLOOR3 = {
+ def: 'living3', tour: ['living3', 'kitchen3', 'balcony', 'bed1', 'spine', 'cbath3', 'bed2', 'clobby'], cols: COLS3, core: CORE3, outer: R(0, 1, 16.4, 45.1), noBack: 1,
+ dims: [
+  ...chainV(19, [[1.75, 11.75, `10'0"`], [12.125, 21.125, `9'0"`], [21.5, 24.5, `3'0"`], [24.875, 31.975, `7'1"`], [32.35, 44.35, `12'0"`]], .38),
+  ...chainV(-2.5, [[1.75, 11.75, `10'0"`], [12.125, 31.975, `19'10"`], [32.35, 37.975, `5'7"`], [38.35, 44.35, `6'0"`]], -.38),
+  ...chainH(-2.4, [[.75, 9.875, `9'1"`], [10.25, 15.65, `5'5"`]], .3),
+  ...chainH(45.65, [[.75, 6.75, `6'0"`], [7.125, 8.775, `1'8"`], [9.15, 15.65, `6'6"`]], .32, 1),
+  { a: [9.15, 12.7], b: [15.65, 12.7], t: `bedroom 11'3" chauda`, o: .3 },
+  { a: [10.25, 8.4], b: [13.65, 8.4], t: `3'5" raasta`, o: .3 }
+ ],
+ rooms: [
+  BALC(`3 ft plot line se bahar (projection) + 1 ft andar = 4 ft gehri. Living se 6' ka glass sliding darwaza, kitchen ki khidki bhi isi par.`),
+  { id: 'living3', n: `Living + dining`, sn: `Living + dining`, k: 'room', p: R(.75, 1.75, 9.875, 11.75), sz: `9'1" × 10'0"`, z: `South-West / South`, v: 'ok', lab: [5.4, 6.4], eye: [8.6, 10.9, Math.PI * 1.15],
+    note: `Living aage (South), balcony ke saath. Option 1 ke 8' ke mukable 9'1" chauda. South / South-West mein living vastu mein chalega maana jaata hai.`,
+    use: `3-seater sofa East deewar par (kitchen ke arch se pehle), TV saamne West deewar par. Peeche 4-seater chhoti dining. Kitchen deewar ke North hisse mein mandir (pooja ki jagah): pooja karte waqt mooh East. Balcony mein 6' ka glass sliding darwaza.` },
+  { id: 'kitchen3', n: `Kitchen (L-shape, arch)`, sn: `Kitchen`, k: 'wet', p: R(10.25, 1.75, 15.65, 11.75), sz: `5'5" × 10'0"`, z: `South-East`, v: 'good', lab: [11.95, 6.4], eye: [11.6, 10.6, Math.PI],
+    note: `Kitchen South-East (Agni kona) mein: vastu mein kitchen ke liye sabse achhi jagah. Chulha East deewar par (mooh East), sink North-East hisse mein: aag aur paani alag.`,
+    use: `Modular L-kitchen: East deewar par 7'6" ka slab (chulha, neeche oven, upar chimney), North mein 3'5" ka slab (sink, upar RO). West deewar ke saath double-door fridge. Aage balcony ki taraf khidki. Living se 2'3" ka arch.` },
+  { id: 'spine', n: `Raasta (main door se living)`, sn: `Raasta`, k: 'room', p: [[.75, 12.125], [4.0, 12.125], [4.0, 21.5], [8.375, 21.5], [8.375, 24.5], [4.0, 24.5], [4.0, 31.975], [.75, 31.975]], sz: `3'3" × 19'10"`, z: `West`, v: 'ok', lab: [2.4, 18.4], eye: [2.4, 30.8, Math.PI],
+    note: `Main door peeche (North) se aata hai, isliye lift lobby se living tak West deewar ke saath ek raasta.`,
+    use: `Raaste se bedroom 1, bathroom aur bedroom 2 ke darwaze. Deewar par shoe rack aur coat hook. Main door North mein, lift lobby se.` },
+  { id: 'bed1', n: `Bedroom 1 (bada)`, sn: `Bedroom 1`, k: 'room', p: R(4.375, 12.125, 15.65, 21.125), sz: `11'3" × 9'0"`, z: `East / Centre`, v: 'ok', lab: [7.0, 16.9], eye: [5.4, 13.4, Math.PI * .62],
+    note: `Bed ka sirhana East deewar par (sote waqt sir East): vastu mein achha maana jaata hai. Mukhiya ke liye South-West kamra zyada achha maana jaata hai, lekin is option mein South-West living ko mila.`,
+    use: `5' × 6'6" bed East deewar se laga, TV saamne West deewar par. North deewar par 4'5" ki wardrobe. Khidki North-East kone mein light shaft par.` },
+  { id: 'cbath3', n: `Bathroom`, sn: `Bath`, k: 'wet', p: R(4.375, 24.875, 8.375, 31.975), sz: `4'0" × 7'1"`, z: `North-West`, v: 'good', small: 1, lab: [5.3, 27.6],
+    note: `North-West mein bathroom vastu mein theek maana jaata hai.`,
+    use: `Sukha hissa: basin aur WC (East deewar). Geela hissa: peeche 4' × 2'3" shower, beech mein glass partition. Bahar ki khidki nahi: exhaust fan, duct false ceiling se shaft tak.` },
+  { id: 'shaft3', n: `Light shaft`, sn: `Shaft`, k: 'open', p: R(12.65, 21.5, 15.65, 24.5), sz: `3'0" × 3'0"`, z: `East`, v: 'comp', small: 1, lab: [14.15, 23.1], common: 1,
+    note: `Dono bedroom ki khidki isi shaft par. Chhota hai (3' × 3'), isliye roshni aur hawa kam aayegi: bylaws ke hisaab se architect size badha sakta hai.`, use: `Upar se khula, neeche jaali.` },
+  { id: 'bed2', n: `Bedroom 2`, sn: `Bedroom 2`, k: 'room', p: [[8.75, 21.5], [12.275, 21.5], [12.275, 24.875], [15.65, 24.875], [15.65, 31.975], [8.75, 31.975]], sz: `6'11" × 10'6"`, z: `North-East`, v: 'ok', lab: [12.4, 28.6], eye: [9.4, 22.4, Math.PI * .8],
+    note: `North-East ka kamra bachchon ke liye theek maana jaata hai. Sirhana South (sote waqt sir South): vastu mein achha maana jaata hai.`,
+    use: `5' × 6'6" bed, sirhana South. TV saamne North deewar par upar. Darwaze ke paas chhoti wardrobe. Khidki light shaft par.` },
+  STAIR3, LIFT3, LOBBY3, DUCT3
+ ],
+ doors: [
+  { x0: 1.0, x1: 3.75, y0: 31.975, y1: 32.35, s: '-y', h: 'a', cl: 1 },
+  { x0: 8.775, x1: 9.15, y0: 32.6, y1: 35.1 },
+  { x0: 2.25, x1: 5.25, y0: 37.975, y1: 38.35 },
+  { x0: 7.3, x1: 8.6, y0: 37.975, y1: 38.35 },
+  { x0: .9, x1: 3.85, y0: 11.75, y1: 12.125 },
+  { x0: 2.25, x1: 8.25, y0: 1, y1: 1.75, sl: 1 },
+  { x0: 9.875, x1: 10.25, y0: 6.0, y1: 8.25, arch: 1 },
+  { x0: 4.0, x1: 4.375, y0: 12.4, y1: 14.65, s: '+x', h: 'a' },
+  { x0: 4.0, x1: 4.375, y0: 25.2, y1: 27.2, s: '+x', h: 'a' },
+  { x0: 8.375, x1: 8.75, y0: 21.75, y1: 24.15, s: '+x', h: 'b' }
+ ],
+ wins: [{ x0: 10.6, x1: 13.3, y0: 1, y1: 1.75 }, { x0: 12.9, x1: 15.4, y0: 21.125, y1: 21.5 }, { x0: 12.9, x1: 15.4, y0: 24.5, y1: 24.875 }],
+ dash: [],
+ furn: [
+  { t: 'sofa', r: [7.6, 2.3, 9.85, 5.75], b: 'e', l: 'Sofa', lp: [8.7, 4.1], rot: 1 },
+  { t: 'table', r: [5.4, 3.1, 6.9, 5.0] },
+  { t: 'tv', r: [.75, 2.9, 1.2, 6.9], l: 'TV 55"', lp: [2.2, 4.9] },
+  { t: 'table', r: [4.2, 8.3, 6.8, 10.5], l: 'Dining' },
+  { t: 'chair', r: [2.9, 8.5, 4.0, 9.5] }, { t: 'chair', r: [2.9, 9.6, 4.0, 10.6] }, { t: 'chair', r: [7.0, 8.5, 8.1, 9.5] }, { t: 'chair', r: [7.0, 9.6, 8.1, 10.6] },
+  { t: 'mandir', r: [9.3, 8.9, 9.875, 11.3] },
+  { t: 'plat', r: [13.65, 1.75, 15.65, 9.35], fr: 'w' },
+  { t: 'plat', r: [10.25, 9.75, 15.65, 11.75], fr: 's' },
+  { t: 'over', r: [14.55, 1.75, 15.65, 4.4], fr: 'w' }, { t: 'over', r: [14.55, 6.9, 15.65, 9.35], fr: 'w' },
+  { t: 'chim', r: [14, 4.5, 15.65, 6.8] }, { t: 'oven', r: [13.58, 4.75, 13.64, 6.55] },
+  { t: 'hob', r: [13.85, 4.6, 15.45, 6.7] }, { t: 'sink', r: [12.6, 10.0, 14.4, 11.5] },
+  { t: 'ro', r: [14.6, 10.85, 15.65, 11.75], l: 'RO', lp: [15.1, 10.5] },
+  { t: 'ward', r: [10.3, 2.0, 12.7, 5.1], l: 'Fridge' },
+  { t: 'note', r: [14.65, 7.2, 14.65, 7.2], l: 'Chulha', lp: [14.65, 7.3] }, { t: 'note', r: [13.5, 11.1, 13.5, 11.1], l: 'Sink', lp: [11.3, 10.9] },
+  { t: 'bed', r: [9.15, 13.2, 15.65, 18.2], h: 'e', l: 'Bed' },
+  { t: 'tv', r: [4.375, 15.0, 4.85, 18.5], l: 'TV 55"', lp: [5.9, 14.6] },
+  { t: 'ward', r: [4.6, 19.125, 9.0, 21.125], l: 'Wardrobe' },
+  { t: 'bed', r: [10.2, 25.2, 15.2, 31.7], h: 's', l: 'Bed' },
+  { t: 'tv', r: [10.9, 31.5, 14.4, 31.975], l: 'TV 43"', lp: [12.65, 30.9] },
+  { t: 'ward', r: [10.1, 21.6, 12.2, 24.75], l: 'Almirah' },
+  { t: 'basin', r: [7.4, 25.1, 8.375, 26.4], o: 'e' }, { t: 'wc', r: [6.3, 26.9, 8.375, 28.4], o: 'e' },
+  { t: 'shower', r: [4.375, 29.7, 8.375, 31.975], l: 'Shower', lp: [6.4, 31.0] }, { t: 'glass', r: [4.6, 29.6, 7.4, 29.7] }
+ ],
+ mep: {
+  p: [
+   { t: 'cw', x: 13.5, y: 11.4 }, { t: 'cw', x: 15.2, y: 11.3 }, { t: 'dr', x: 12.4, y: 9.9 }, { t: 'stk', x: 15.9, y: .4 },
+   { t: 'cw', x: 15.9, y: -1.3 }, { t: 'dr', x: 14.9, y: -2.3 },
+   { t: 'cw', x: 8.0, y: 25.7 }, { t: 'cw', x: 8.0, y: 27.6 }, { t: 'dr', x: 6.0, y: 28.8 }, { t: 'cw', x: 4.8, y: 30.4 }, { t: 'hw', x: 4.8, y: 31.2 }, { t: 'gy', x: 5.8, y: 31.6 }, { t: 'dr', x: 7.6, y: 31.0 }, { t: 'stk', x: 8.0, y: 31.6 }
+  ],
+  pipes: [
+   { c: 'd', q: [[12.4, 9.9], [12.4, 8.9], [13.4, 8.9], [13.4, .4], [15.9, .4]] }, { c: 'd', q: [[14.9, -2.3], [15.9, -2.3], [15.9, .4]] },
+   { c: 's', q: [[13.5, 11.4], [15.2, 11.4], [15.2, 11.3]] }, { c: 's', q: [[15.2, 11.3], [15.45, 11.3], [15.45, .55], [15.9, .55], [15.9, -1.3]] },
+   { c: 'd', q: [[6.0, 28.8], [8.0, 28.8], [8.0, 31.6]] }, { c: 'd', q: [[7.6, 31.0], [8.0, 31.0]] },
+   { c: 's', q: [[8.0, 25.7], [8.0, 27.6]] }, { c: 's', q: [[8.0, 25.7], [4.8, 25.7], [4.8, 30.4]] }, { c: 'h', q: [[5.8, 31.6], [4.8, 31.6], [4.8, 31.2]] }
+  ],
+  e: [
+   { t: 'db', x: 1.3, y: 30.6 }, { t: 'sb', x: 3.6, y: 30.8 }, { t: 'l', x: 2.4, y: 26.6 }, { t: 'l', x: 2.4, y: 17.0 },
+   { t: 'f', x: 5.3, y: 6.5 }, { t: 'l', x: 5.3, y: 9.6 }, { t: 'l', x: 3.0, y: 4.2 }, { t: 'tv', x: 1.3, y: 6.3 }, { t: 's6', x: 1.3, y: 7.6 }, { t: 'ac', x: 5.3, y: 11.2 }, { t: 's6', x: 9.4, y: 6.5 }, { t: 'sb', x: 3.6, y: 11.4 },
+   { t: 'l', x: 11.9, y: 6.5 }, { t: 'ch', x: 14.9, y: 5.65 }, { t: 's16', x: 14.9, y: 4.1 }, { t: 's16', x: 11.0, y: 5.6 }, { t: 's6', x: 14.9, y: 8.4 }, { t: 's6', x: 15.0, y: 10.4 }, { t: 'sb', x: 10.6, y: 8.9 },
+   { t: 'f', x: 9.6, y: 16.2 }, { t: 'l', x: 7.0, y: 13.2 }, { t: 'ac', x: 12.3, y: 20.6 }, { t: 'tv', x: 4.9, y: 18.9 }, { t: 's6', x: 15.1, y: 12.7 }, { t: 's6', x: 15.1, y: 18.7 }, { t: 'sb', x: 4.9, y: 14.9 },
+   { t: 'f', x: 12.4, y: 27.8 }, { t: 'l', x: 9.6, y: 30.9 }, { t: 'ac', x: 15.1, y: 29.4 }, { t: 'tv', x: 9.4, y: 31.4 }, { t: 's6', x: 9.3, y: 26.0 }, { t: 'sb', x: 9.3, y: 24.6 },
+   { t: 'l', x: 6.4, y: 27.6 }, { t: 'ex', x: 4.8, y: 28.6 },
+   { t: 'l', x: 5, y: -1 }, { t: 'l', x: 11.5, y: -1 }, { t: 's16', x: 15.9, y: -.3 }
+  ]
+ },
+ vastu: `<h3>Vastu ka saar (Option 3)</h3><ul>
+  <li>${pill('good')}<span>Kitchen South-East (Agni kona) mein: chulha East deewar par, sink North-East hisse mein.</span></li>
+  <li>${pill('good')}<span>Main door North mein (lift lobby se): vastu mein North ka darwaza achha maana jaata hai. Bathroom North-West mein.</span></li>
+  <li>${pill('good')}<span>Bedroom 1 mein sir East, bedroom 2 mein sir South. Kisi bhi kamre mein sir North ki taraf nahi. Mandir East deewar par (mooh East).</span></li>
+  <li>${pill('comp')}<span>Seedhi North-East kone mein aa gayi: vastu mein North-East halka aur khula hona chahiye, bhaari seedhi / lift theek nahi maani jaati. Agal-bagal core mein seedhi ya lift mein se ek ko North-East mein aana hi padta hai.</span></li>
+  <li>${pill('comp')}<span>Bedroom ki khidki sirf 3' × 3' ke light shaft par: dono taraf padosi ki deewar hai aur peeche seedhi-lift, isliye seedhi dhoop nahi. Bathroom bhi ek hi.</span></li>
+  <li>${pill('ok')}<span>Living South-West mein: mukhiya ka kamra South-West mein zyada achha maana jaata hai, lekin chauda living aage rakhne ke liye yahan living hai.</span></li>
+ </ul>`
+};
+const STILT3 = {
+ def: 'car1', noBack: 1, cols: COLS3, core: CORE3, cars: [[11.3, 7.9], [11.3, 23.0]],
+ dims: chainV(19, [[.75, 15.25, `14'6"`], [15.625, 31.6, `16'0"`], [32.35, 44.35, `12'0"`]], .38),
+ rooms: [
+  Object.assign({}, STAIR3, { note: `Seedhi aur lift agal-bagal, stilt ke peeche. Gaadi wali jagah poori aage khuli.`, use: `Seedhi ki deewarein aur column structural engineer final karega.` }),
+  LIFT3,
+  Object.assign({}, LOBBY3, { n: `Entry lobby`, sn: `Lobby`, note: `Road se 2-wheeler wale raaste se chal kar yahan aate hain. Meter board aur letter box.`, use: `Lift aur seedhi yahin se.` }),
+  DUCT3,
+  { id: 'car1', n: `Car 1`, k: 'bay', p: R(7.0, .75, 15.65, 15.25), sz: `8'8" × 14'6"`, z: `South-East`, v: 'ok', lab: [11.3, 14.45], note: `Road se seedha andar.`, use: `Gate South side, poori chaudai mein sliding gate.` },
+  { id: 'car2', n: `Car 2`, k: 'bay', p: R(7.0, 15.625, 15.65, 31.6), sz: `8'8" × 16'0"`, z: `East`, v: 'ok', lab: [11.3, 30.8], note: `Car 1 ke peeche (tandem). Nikalne ke liye Car 1 hatani padegi.`, use: `Badi car (SUV) bhi aa sakti hai: 16' lambi jagah.` },
+  { id: 'tw', n: `2-wheeler + raasta`, sn: `2-wheeler`, k: 'bay', p: R(.75, .75, 6.625, 31.6), sz: `5'11" × 30'10"`, z: `West`, v: 'ok', lab: [3.7, 16], note: `Gate se lobby tak chalne ka raasta, bagal mein 3-4 scooter / bike.`, use: `Raasta khula rakhein (kam se kam 3').` }
+ ],
+ doors: [{ x0: 1.0, x1: 6.4, y0: 31.975, y1: 32.35, flr: 1 }, { x0: 8.775, x1: 9.15, y0: 32.6, y1: 35.1, flr: 1 }, { x0: 2.25, x1: 5.25, y0: 37.975, y1: 38.35, flr: 1 }],
+ wins: [], dash: [], furn: [],
+ vastu: `<h3>Stilt (Option 3)</h3><ul>
+  <li>${pill('comp')}<span>Sirf 2 car (ek ke peeche ek): seedhi-lift peeche aane se teesri car ki jagah nahi bachti. Car 2 ki jagah 16' lambi, badi car bhi aa jaayegi.</span></li>
+  <li>${pill('ok')}<span>West mein 2-wheeler aur lobby tak chalne ka raasta. Car lane ke beech koi pillar nahi.</span></li>
+ </ul>`
+};
+
 /* ---------- state ---------- */
 const FLOORS = ['stilt', 'f1', 'up'];
 let opt = 1;
-try { opt = localStorage.getItem('naksha-opt') === '2' ? 2 : 1; } catch (_) {}
+try { const o = localStorage.getItem('naksha-opt'); opt = o === '2' ? 2 : o === '3' ? 3 : 1; } catch (_) {}
 let tab = FLOORS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'f1';
-const plan = () => tab === 'stilt' ? STILT : (tab === 'f1' && opt === 2 ? FIRST2 : FLOOR);
-const titleOf = () => tab === 'stilt' ? `Stilt: parking` : tab === 'up' ? `2nd se 4th floor: 2BHK` : opt === 2 ? `1st floor: bada living + 1 bedroom (Option 2)` : `1st floor: 2BHK (Option 1, sab floor same)`;
+const plan = () => opt === 3 ? (tab === 'stilt' ? STILT3 : FLOOR3) : tab === 'stilt' ? STILT : (tab === 'f1' && opt === 2 ? FIRST2 : FLOOR);
+const colsOf = T => (T || plan()).cols || COLS;
+const titleOf = () => opt === 3 ? (tab === 'stilt' ? `Stilt: parking (Option 3, 2 car)` : `1st se 4th floor: 2BHK (Option 3, seedhi-lift peeche)`) : tab === 'stilt' ? `Stilt: parking` : tab === 'up' ? `2nd se 4th floor: 2BHK` : opt === 2 ? `1st floor: bada living + 1 bedroom (Option 2)` : `1st floor: 2BHK (Option 1, sab floor same)`;
 let sel = plan().def;
 
 /* ---------- drawing ---------- */
@@ -749,7 +911,8 @@ const frame = () => {
  s += `<g class="ann"><rect class="road" x="-3.4" y="45.1" width="24" height="9.3"/><text x="8.2" y="51.7">ROAD (aage, South)</text><text x="8.2" y="52.8" style="font-size:.6px;font-weight:400">uske paar park</text>`;
  s += `<text x="8.2" y="-6.5" style="font-size:.6px;font-weight:400">Service lane (peeche, North)</text>`;
  s += `<line x1="17.4" y1="45.1" x2="17.4" y2="48.1" stroke="var(--ink)" stroke-width=".06"/><text x="18.6" y="46.85" style="font-size:.6px">3'0"</text>`;
- s += `<line x1="17.4" y1="-3" x2="17.4" y2="0" stroke="var(--ink)" stroke-width=".06"/><text x="18.6" y="-1.25" style="font-size:.6px">3'0"</text></g>`;
+ if (!plan().noBack) s += `<line x1="17.4" y1="-3" x2="17.4" y2="0" stroke="var(--ink)" stroke-width=".06"/><text x="18.6" y="-1.25" style="font-size:.6px">3'0"</text>`;
+ s += `</g>`;
  s += `<g class="dim"><line x1="0" y1="-4.9" x2="16.4" y2="-4.9"/><line x1="0" y1="-5.4" x2="0" y2="-4.2"/><line x1="16.4" y1="-5.4" x2="16.4" y2="-4.2"/><text x="8.2" y="-5.25">16'5" (5.00 m)</text>`;
  s += `<line x1="-1.4" y1="0" x2="-1.4" y2="45.1"/><line x1="-1.9" y1="0" x2="-.6" y2="0"/><line x1="-1.9" y1="45.1" x2="-.6" y2="45.1"/><text transform="translate(-1.75 22.55) rotate(-90)">plot 45'1" (13.75 m)</text></g>`;
  s += `<g transform="translate(18.9 -5.2)"><circle r="1.15" fill="none" stroke="var(--ink)" stroke-width=".07"/><polygon class="na" points="0,-1.6 .55,.7 0,.25 -.55,.7"/><text y="-1.95" style="font-size:.85px;font-weight:700;fill:var(--ink);text-anchor:middle">N</text></g>`;
@@ -768,25 +931,25 @@ const svg = document.getElementById('plan');
 const draw = () => {
  const T = plan(), stilt = tab === 'stilt';
  let s = frame();
- s += `<polygon class="wl" points="${pts(stilt ? R(0, 0, 16.4, 45.1) : R(0, 1, 16.4, 48.1))}"/>`;
+ s += `<polygon class="wl" points="${pts(stilt ? R(0, 0, 16.4, 45.1) : (T.outer || R(0, 1, 16.4, 48.1)))}"/>`;
  if (stilt) {
-  s += `<polygon class="gap flr" points="${pts(R(.75, 0, 15.65, 44.35))}"/><polygon class="wl" points="${pts(R(.75, 11.75, 7.625, 30.875))}"/>`;
-  s += line([.75, 0], [15.65, 0], 'dash') + `<polygon class="dash" points="${pts(R(0, -3, 16.4, 0))}"/><polygon class="dash" points="${pts(R(0, 45.1, 16.4, 48.1))}"/>`;
-  s += `<g class="ann"><text x="8.2" y="${n(H + 1)}" style="font-size:.6px">Gate (poori chaudai)</text><text x="8.2" y="${n(H + 2.3)}" style="font-size:.6px;font-weight:400">upar: balcony (3' bahar)</text><text x="8.2" y="-1.3" style="font-size:.6px;font-weight:400">upar: 3' projection</text><text x="3.4" y="${n(H - 33.4)}" style="font-size:.6px;fill:var(--mut)">Khuli jagah</text></g>`;
+  s += `<polygon class="gap flr" points="${pts(R(.75, 0, 15.65, 44.35))}"/><polygon class="wl" points="${pts(T.core ? T.core.block : R(.75, 11.75, 7.625, 30.875))}"/>`;
+  s += line([.75, 0], [15.65, 0], 'dash') + `<polygon class="dash" points="${pts(R(0, -3, 16.4, 0))}"/>${T.noBack ? '' : `<polygon class="dash" points="${pts(R(0, 45.1, 16.4, 48.1))}"/>`}`;
+  s += `<g class="ann"><text x="8.2" y="${n(H + 1)}" style="font-size:.6px">Gate (poori chaudai)</text><text x="8.2" y="${n(H + 2.3)}" style="font-size:.6px;font-weight:400">upar: balcony (3' bahar)</text>${T.noBack ? '' : `<text x="8.2" y="-1.3" style="font-size:.6px;font-weight:400">upar: 3' projection</text><text x="3.4" y="${n(H - 33.4)}" style="font-size:.6px;fill:var(--mut)">Khuli jagah</text>`}</g>`;
  }
  for (const r of T.rooms) s += `<polygon class="rm ${r.k}${r.id === sel ? ' sel' : ''}" data-id="${r.id}" tabindex="0" role="button" aria-label="${r.n}, ${r.sz.replace(/"/g, ' inch')}" points="${pts(r.p)}"/>`;
  s += `<g class="lb">`;
  for (const d of T.doors) s += door(d);
  for (const w of T.wins) s += win(w);
- s += stairDeco();
- if (stilt) s += carDeco(11.64, 7.6) + carDeco(11.64, 22.1) + carDeco(11.64, 36.6);
+ s += T.core ? T.core.deco() : stairDeco();
+ if (stilt) for (const [cx, cy] of (T.cars || [[11.64, 7.6], [11.64, 22.1], [11.64, 36.6]])) s += carDeco(cx, cy);
  else {
   s += `<polyline class="rail" points="${pts([[0, 1], [0, -3], [16.4, -3], [16.4, 1]])}"/>`;
-  s += line([-.6, 0], [17, 0], 'dash') + line([-.6, 45.1], [17, 45.1], 'dash');
+  s += line([-.6, 0], [17, 0], 'dash') + (T.noBack ? '' : line([-.6, 45.1], [17, 45.1], 'dash'));
   for (const [a, b] of T.dash) s += line(a, b, 'dash');
   if (show) { s += mode === 'plan' ? '' : '<g opacity=".3">'; for (const f of T.furn) s += furnSvg(f); s += mode === 'plan' ? '' : '</g>'; }
  }
- for (const [x0, x1, y0, y1] of COLS) s += rect([x0, y0, x1, y1], 'col');
+ for (const [x0, x1, y0, y1] of colsOf(T)) s += rect([x0, y0, x1, y1], 'col');
  if (showDims && mode === 'plan' && T.dims) for (const d of T.dims) s += dimSvg(d);
  s += mepSvg(T);
  s += `</g>`;
@@ -805,9 +968,10 @@ const panel = () => {
   ? `<tr><td>Flat ka carpet area</td><td>seedhi, lift, balcony ke bina</td><td class="num">~${carpet(T)}</td><td></td></tr>`
   : `<tr><td>Plot</td><td>16'5" × 45'1"</td><td class="num">~740</td><td></td></tr>`;
  document.getElementById('sch-h').textContent = titleOf();
- document.getElementById('vastu').innerHTML = T.vastu.replace('</ul>', PILLAR + '</ul>');
+ document.getElementById('vastu').innerHTML = T.vastu.replace('</ul>', (T.cols ? PILLAR.replace('16 pillar', `${T.cols.length} pillar`) : PILLAR) + '</ul>');
  for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-pressed', b.dataset.tab === tab);
  for (const b of document.querySelectorAll('#opts button')) b.setAttribute('aria-pressed', +b.dataset.opt === opt);
+ document.getElementById('t-up').hidden = opt === 3; document.getElementById('t-f1').textContent = opt === 3 ? '1st–4th floor' : '1st floor';
  for (const b of document.querySelectorAll('#modes button')) b.setAttribute('aria-pressed', b.dataset.mode === mode);
  document.getElementById('modes').hidden = document.getElementById('modes-l').hidden = tab === 'stilt';
  document.getElementById('mepkey').innerHTML = tab === 'stilt' ? '' : mepKey(T);
@@ -815,15 +979,19 @@ const panel = () => {
  const fb = document.getElementById('furn'); fb.setAttribute('aria-pressed', show); fb.hidden = tab === 'stilt';
  document.getElementById('optnote').textContent = opt === 1
   ? `Option 1: 1st se 4th, chaaron floor par same 2BHK.`
-  : `Option 2: 1st floor par bada living + dining + balcony aur 1 bedroom. 2nd se 4th floor 2BHK.`;
+  : opt === 2 ? `Option 2: 1st floor par bada living + dining + balcony aur 1 bedroom. 2nd se 4th floor 2BHK.`
+  : `Option 3: seedhi aur lift agal-bagal peeche (North). Living 9'1" chauda, bedroom 11'3" chauda, 1 bathroom, stilt mein 2 car. 1st se 4th same.`;
 };
 
 let show = true;
-document.getElementById('figs').innerHTML = [
+const figs = () => { document.getElementById('figs').innerHTML = (opt === 3 ? [
+ ['740 sq ft', 'plot (68.75 m²)'], [`~${carpet(FLOOR3)} sq ft`, '2BHK flat ka carpet (Option 3)'], ['2 bed · 1 bath', '+ living-dining 9\'1" chauda, L-kitchen (arch)'], ['2 car', 'stilt + 4 floor, lift (Option 3)']
+] : [
  ['740 sq ft', 'plot (68.75 m²)'], [`~${carpet(FLOOR)} sq ft`, '2BHK flat ka carpet'], ['2 bed · 2 bath', '+ living-dining, L-kitchen (arch), pooja room'], ['3 car', 'stilt + 4 floor, lift']
-].map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join('');
+]).map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join(''); };
+figs();
 
-const render = () => { draw(); panel(); if (V3.on) sync3(); };
+const render = () => { figs(); draw(); panel(); if (V3.on) sync3(); };
 const pickRoom = id => { sel = id; render(); };
 const setTab = t => { tab = t; sel = plan().def; try { history.replaceState(null, '', '#' + t); } catch (_) {} render(); };
 
@@ -837,6 +1005,7 @@ for (const b of document.querySelectorAll('#tabs button')) b.addEventListener('c
 for (const b of document.querySelectorAll('#opts button')) b.addEventListener('click', () => {
  opt = +b.dataset.opt; try { localStorage.setItem('naksha-opt', String(opt)); } catch (_) {}
  if (tab === 'stilt' || tab === 'up') tab = 'f1';
+ sel = plan().def;
  setTab(tab);
 });
 document.getElementById('furn').addEventListener('click', () => { show = !show; render(); });
@@ -845,7 +1014,7 @@ for (const b of document.querySelectorAll('#modes button')) b.addEventListener('
 addEventListener('hashchange', () => { const t = location.hash.slice(1); if (FLOORS.includes(t) && t !== tab) { tab = t; sel = plan().def; render(); } });
 addEventListener('claude:export', e => {
  const rows = [];
- for (const [t, T] of [['Stilt', STILT], ['2BHK floor (Option 1 ka 1st floor, aur 2nd se 4th)', FLOOR], ['Option 2: 1st floor', FIRST2]])
+ for (const [t, T] of [['Stilt', STILT], ['2BHK floor (Option 1 ka 1st floor, aur 2nd se 4th)', FLOOR], ['Option 2: 1st floor', FIRST2], ['Option 3: 1st se 4th floor', FLOOR3], ['Option 3: stilt', STILT3]])
   for (const q of T.rooms) rows.push({ Floor: t, Kamra: q.n, 'Naap (ft)': q.sz, 'Area (sq ft)': String(fmtA(area(q.p))), Disha: q.z, Vastu: ST[q.v][0], Note: q.note + ' ' + q.use });
  e.detail.setRows('#sch', rows);
 });
@@ -965,10 +1134,10 @@ const build3 = () => {
  WALLS = []; FLR = {};
  /* wall masks */
  const M = new Uint8Array(GW * GH), D = new Uint8Array(GW * GH), WN = new Uint8Array(GW * GH);
- if (stilt) { fillPoly(M, R(0, 0, 16.4, 45.1), 1); fillPoly(M, R(.75, 0, 15.65, 44.35), 0); fillPoly(M, R(.75, 11.75, 7.625, 30.875), 1); }
- else fillPoly(M, R(0, 1, 16.4, 48.1), 1);
+ if (stilt) { fillPoly(M, R(0, 0, 16.4, 45.1), 1); fillPoly(M, R(.75, 0, 15.65, 44.35), 0); fillPoly(M, T.core ? T.core.block : R(.75, 11.75, 7.625, 30.875), 1); }
+ else fillPoly(M, T.outer || R(0, 1, 16.4, 48.1), 1);
  for (const r of T.rooms) fillPoly(M, r.p, 0);
- for (const [x0, x1, y0, y1] of COLS) fillPoly(M, R(x0, y0, x1, y1), 0);
+ for (const [x0, x1, y0, y1] of colsOf(T)) fillPoly(M, R(x0, y0, x1, y1), 0);
  for (const d of T.doors) fillPoly(D, R(d.x0, d.y0, d.x1, d.y1), 1);
  for (const w of T.wins) fillPoly(WN, R(w.x0, w.y0, w.x1, w.y1), 1);
  const lo = new Uint8Array(GW * GH), mid = new Uint8Array(GW * GH);
@@ -981,7 +1150,8 @@ const build3 = () => {
  const wm = meshOf(ws, mat('wall', 0xf3f1eb)); G3.add(wm); WALLS.push(wm);
  G3.add(meshOf(wt, mat('wtop', 0x2a2a2a)));
  /* slab + room floors */
- const sl = []; pushBox(sl, 0, 16.4, stilt ? 0 : -3, stilt ? 45.1 : 48.1, -.6, -.02); G3.add(meshOf(sl, mat('slab', 0xa8a399)));
+ const YN = stilt ? 45.1 : (T.outer ? T.outer[2][1] : 48.1);
+ const sl = []; pushBox(sl, 0, 16.4, stilt ? 0 : -3, YN, -.6, -.02); G3.add(meshOf(sl, mat('slab', 0xa8a399)));
  for (const r of T.rooms) {
   const g = new Uint8Array(GW * GH); fillPoly(g, r.p, 1);
   const fa = []; for (const [x0, x1, y0, y1] of mergeRects(g)) pushBox(fa, x0, x1, y0, y1, -.02, 0);
@@ -989,7 +1159,7 @@ const build3 = () => {
   const m = meshOf(fa, new THREE.MeshLambertMaterial({ color: base })); m.userData = { base, id: r.id }; G3.add(m); FLR[r.id] = m;
  }
  /* pillars */
- for (const [x0, x1, y0, y1] of COLS) bx('col', x0, x1, y0, y1, 0, WH + .02);
+ for (const [x0, x1, y0, y1] of colsOf(T)) bx('col', x0, x1, y0, y1, 0, WH + .02);
  /* doors, sliding glass, windows */
  for (const d of T.doors) {
   const hz = d.x1 - d.x0 > d.y1 - d.y0;
@@ -1015,6 +1185,7 @@ const build3 = () => {
   if (hz) { const y = (w.y0 + w.y1) / 2; bx('glass', w.x0, w.x1, y - .03, y + .03, 3, 7); } else { const x = (w.x0 + w.x1) / 2; bx('glass', x - .03, x + .03, w.y0, w.y1, 3, 7); }
  }
  /* stair (dog-leg) + lift */
+ if (T.core) T.core.d3(WH); else {
  const rise = WH / 16;
  for (let k = 0; k < 7; k++) {
   bx('step', 4.15, 7.25, 20.875 - (k + 1) * .82, 20.875 - k * .82, 0, (k + 1) * rise);
@@ -1023,12 +1194,13 @@ const build3 = () => {
  bx('step', .75, 7.25, 12.125, 15.125, 0, WH / 2);
  bx('wallx', 3.85, 4.15, 15.125, 20.875, 0, WH);
  bx('lift', 1, 6.5, 24.75, 30.25, 0, 7.5);
+ }
  /* balcony railing */
  if (!stilt) {
   for (const [x0, x1, y0, y1] of [[0, .12, -3, 1], [0, 16.4, -3, -2.88], [16.28, 16.4, -3, 1]]) { bx('glass', x0, x1, y0, y1, .3, 3.4); bx('rail', x0, x1, y0, y1, 3.4, 3.55); }
  }
  /* furniture / cars */
- if (stilt) for (const cy of [7.6, 22.1, 36.6]) { bx('car', 8.84, 14.44, cy - 5.75, cy + 5.75, .5, 2.6); bx('carTop', 9.2, 14.1, cy - 3, cy + 2.6, 2.6, 4.3); }
+ if (stilt) for (const [cx, cy] of (T.cars || [[11.64, 7.6], [11.64, 22.1], [11.64, 36.6]])) { bx('car', cx - 2.8, cx + 2.8, cy - 5.75, cy + 5.75, .5, 2.6); bx('carTop', cx - 2.44, cx + 2.46, cy - 3, cy + 2.6, 2.6, 4.3); }
  else if (show) { for (const f of T.furn) furn3(f, T); decor3(T, M, WH); }
  if (stilt || !show) DL = null;
  const CM = { door: 0x8b6a4a, wallx: 0xf3f1eb, glass: null };
@@ -1037,7 +1209,7 @@ const build3 = () => {
   G3.add(meshOf(B[k], m));
  }
  /* ceiling (inside view only) */
- const ce = []; pushBox(ce, 0, 16.4, stilt ? 0 : 1, stilt ? 45.1 : 48.1, WH, WH + .05);
+ const ce = []; pushBox(ce, 0, 16.4, stilt ? 0 : 1, YN, WH, WH + .05);
  CEIL = meshOf(ce, MAT.ceil || (MAT.ceil = new THREE.MeshBasicMaterial({ color: 0xe8e5de, side: THREE.DoubleSide }))); G3.add(CEIL);
  /* labels */
  const lw = document.getElementById('v3lab'); lw.innerHTML = '';
@@ -1156,7 +1328,7 @@ const fov0 = () => (C3 && C3.aspect < .8 ? 88 : 72);
 const free = (nx, ny) => {
  const i = gi(nx), j = gj(ny);
  if (i < 0 || i >= GW || j < 0 || j >= GH || (WMASK && WMASK[j * GW + i])) return false;
- for (const [x0, x1, y0, y1] of COLS) if (nx > x0 - .2 && nx < x1 + .2 && ny > y0 - .2 && ny < y1 + .2) return false;
+ for (const [x0, x1, y0, y1] of colsOf()) if (nx > x0 - .2 && nx < x1 + .2 && ny > y0 - .2 && ny < y1 + .2) return false;
  return true;
 };
 const walk = s => {
@@ -1200,7 +1372,7 @@ const tourNext = () => { if (!TOUR.on) return; TOUR.i = (TOUR.i + 1) % TOUR.list
 const tourPrev = () => { if (!TOUR.on) return; TOUR.i = (TOUR.i - 1 + TOUR.list.length) % TOUR.list.length; tourShow(); };
 const tourStart = () => {
  const T = plan();
- TOUR.list = TOUR_ORDER.filter(id => T.rooms.some(r => r.id === id));
+ TOUR.list = (T.tour || TOUR_ORDER).filter(id => T.rooms.some(r => r.id === id));
  if (!TOUR.list.length) return;
  TOUR.on = true; TOUR.i = 0;
  if (V3.cam !== 'in') { Object.assign(I3, roomEye(TOUR.list[0])); setCam('in', true); }
@@ -1545,9 +1717,9 @@ const filmFrame = (t, q) => {
 const filmStart = rec => {
  if (FILM.on || !R3) return;
  tourStop(); tw3 = null;
- FILM.save = { tab, show, sel, cam: V3.cam };
+ FILM.save = { tab, show, sel, cam: V3.cam, opt };
  FILM.on = true; FILM.rec = rec; FILM.last = -1; FILM.lt = null;
- tab = 'up'; show = true; sel = null;
+ tab = 'up'; show = true; sel = null; opt = 1;
  build3(); V3.key = '';
  for (const id in FLR) FLR[id].material.color.setHex(FLR[id].userData.base);
  if (MAT.col) MAT.col.color.setHex(0xebe6dc);
@@ -1564,7 +1736,7 @@ const filmStart = rec => {
 function filmStop() {
  if (!FILM.on) return;
  FILM.on = false; cancelAnimationFrame(FILM.raf);
- const s = FILM.save; tab = s.tab; show = s.show; sel = s.sel;
+ const s = FILM.save; tab = s.tab; show = s.show; sel = s.sel; opt = s.opt;
  GX.visible = false; G3.visible = true; S3.fog = null; if (MAT.col) MAT.col.color.setHex(COL3.col);
  fEl('v3film').hidden = true; fEl('v3lab').hidden = false;
  fEl('v3film-go').textContent = '🎬 Video (ready-to-move)';
