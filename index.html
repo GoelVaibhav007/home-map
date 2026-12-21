@@ -172,7 +172,7 @@ figure .mepkey svg.ln{width:28px;height:10px}
 <header class="band">
  <div class="wrap">
   <h1>2BHK naksha: 16'5" × 45'1" plot, South facing</h1>
-  <p class="lede">Neeche stilt parking (3 car), upar 4 floor, 6'×6' lift, aage 4 ft ki balcony. Upar ke floor aage-peeche 3-3 ft bahar nikle hain. Teen option: sab floor same 2BHK, 1st floor par bada living, ya seedhi-lift agal-bagal (chauda living, 2 car). Furniture (L-sofa, TV, wardrobe, walk-in closet, pooja room) vastu ke hisaab se rakha hai. Drawing mein kisi bhi kamre ko dabayein to uska naap, area aur vastu note dikhega.</p>
+  <p class="lede">Neeche stilt parking (3 car), upar 4 floor, 6'×6' lift, aage 4 ft ki balcony. Upar ke floor aage-peeche 3-3 ft bahar nikle hain. Chaar option: sab floor same 2BHK; 1st floor par bada living; stilt + 4 chhoti lift ke saath (2 bathroom, 2 car); aur stilt + 2 capsule lift ke saath. Furniture (L-sofa, TV, wardrobe, walk-in closet, pooja room) vastu ke hisaab se rakha hai. Drawing mein kisi bhi kamre ko dabayein to uska naap, area aur vastu note dikhega.</p>
   <div class="figs" id="figs"></div>
   <div class="tabs pgtabs" id="pgtabs" role="group" aria-label="Page">
    <button data-pg="plan" aria-pressed="true">Naksha + 3D</button>
@@ -213,7 +213,8 @@ figure .mepkey svg.ln{width:28px;height:10px}
    <div class="tabs" id="opts" role="group" aria-label="Option" style="margin:0">
     <button id="o1" data-opt="1" aria-pressed="true">Option 1: sab floor same</button>
     <button id="o2" data-opt="2" aria-pressed="false">Option 2: 1st floor bada living</button>
-    <button id="o3" data-opt="3" aria-pressed="false">Option 3: seedhi-lift agal-bagal</button>
+    <button id="o3" data-opt="3" aria-pressed="false">Option 3: S+4, chhoti lift</button>
+    <button id="o4" data-opt="4" aria-pressed="false">Option 4: S+2, capsule lift</button>
    </div>
    <p id="optnote"></p>
    <span class="lbl">Floor</span>
@@ -546,11 +547,12 @@ const STILT = {
 };
 
 
-/* ---------- Option 3: seedhi + lift agal-bagal, peeche (North) ---------- */
+/* ---------- Option 3 / 4: seedhi North-East, chhoti lift landing ke bagal, bedroom 2 North-West ---------- */
 const COLS3 = [[0, 1, 1, 2.25], [15.4, 16.4, 1, 2.25], [0, 1, 11.25, 12.5], [15.4, 16.4, 11.25, 12.5], [0, 1, 20.75, 22], [15.4, 16.4, 20.75, 22],
  [0, 1, 31.6, 32.85], [8.4, 9.4, 31.6, 32.85], [15.4, 16.4, 31.6, 32.85], [0, 1, 43.85, 45.1], [8.4, 9.4, 43.85, 45.1], [15.4, 16.4, 43.85, 45.1]];
+const LIFTN = R(4.025, 32.35, 8.775, 37.1);
 const CORE3 = {
- block: R(.75, 31.975, 15.65, 44.35),
+ block: [[3.65, 31.975], [15.65, 31.975], [15.65, 44.35], [8.775, 44.35], [8.775, 37.475], [3.65, 37.475]],
  deco: () => {
   let s = '';
   for (let k = 0; k <= 7; k++) { const y = 35.35 + k * .82; s += line([9.15, y], [12.25, y], 'tread') + line([12.55, y], [15.65, y], 'tread'); }
@@ -558,7 +560,7 @@ const CORE3 = {
   s += `<polyline class="path" points="${pts([[10.7, 35.6], [10.7, 42.7], [14.1, 42.7], [14.1, 36.1]])}"/>`;
   s += `<polygon class="na" points="${pts([[14.1, 35.4], [13.7, 36.2], [14.5, 36.2]])}"/>`;
   s += `<text x="10.7" y="${n(H - 34.7)}" style="font-size:.6px;font-weight:700;fill:var(--ink);text-anchor:middle">UP</text>`;
-  s += line([.75, 38.35], [6.75, 44.35], 'tread') + line([.75, 44.35], [6.75, 38.35], 'tread');
+  s += line([4.025, 32.35], [8.775, 37.1], 'tread') + line([4.025, 37.1], [8.775, 32.35], 'tread');
   return s;
  },
  d3: (WH) => {
@@ -569,150 +571,164 @@ const CORE3 = {
   }
   bx('step', 9.15, 15.65, 41.09, 44.35, 0, WH / 2);
   bx('wallx', 12.25, 12.55, 35.35, 41.09, 0, WH);
-  bx('lift', 1, 6.5, 38.6, 44.1, 0, 7.5);
+  bx('lift', 4.275, 8.525, 32.6, 36.85, 0, 7.5);
  }
 };
-const STAIR3 = { id: 'stair', n: `Seedhi (stair)`, sn: `Seedhi`, k: 'stair', p: R(9.15, 32.35, 15.65, 44.35), sz: `6'6" × 12'0"`, z: `North-East`, v: 'comp', lab: [12.4, 33.6], common: 1,
-  note: `Seedhi aur lift agal-bagal, dono peeche (North). Vastu mein North-East mein bhaari cheez (seedhi / lift) theek nahi maani jaati: yeh is option ka samjhauta hai. Lift ko East aur seedhi ko West karne par flat ka raasta kitchen se takrata hai.`,
-  use: `Dog-leg seedhi, 3'0" ki do flights. Neeche (South) wali landing se lobby mein khulti hai.` };
-const LIFT3 = { id: 'lift', n: `Lift`, k: 'lift', p: R(.75, 38.35, 6.75, 44.35), sz: `6'0" × 6'0"`, z: `North-West`, v: 'ok', common: 1,
-  note: `Lift North-West mein, seedhi ke bagal mein.`, use: `6' × 6' lift shaft, darwaza lobby mein (South ki taraf). Pit aur overhead lift company se confirm karein.` };
-const LOBBY3 = { id: 'clobby', n: `Lift lobby (common)`, sn: `Lift lobby`, k: 'stair', p: R(.75, 32.35, 8.775, 37.975), sz: `8'0" × 5'7"`, z: `North-West`, v: 'ok', common: 1, lab: [4.6, 35.6],
-  note: `Lift aur seedhi dono is lobby mein khulte hain. Yahin se flat ka main door (North mein, vastu mein North ka darwaza achha maana jaata hai).`,
-  use: `Har floor par chhoti common lobby. Meter / shoe rack ki jagah.` };
-const DUCT3 = { id: 'duct', n: `Duct`, k: 'wet', p: R(7.125, 38.35, 8.775, 44.35), sz: `1'8" × 6'0"`, z: `North`, v: 'ok', common: 1, small: 1, lab: [7.95, 41.4],
-  note: `Bijli aur paani ki pipe / cable ke liye upar-neeche jaane wala duct.`, use: `Lobby se chhota darwaza (service ke liye).` };
-const FLOOR3 = {
- def: 'living3', tour: ['living3', 'kitchen3', 'balcony', 'bed1', 'spine', 'cbath3', 'bed2', 'clobby'], cols: COLS3, core: CORE3, outer: R(0, 1, 16.4, 45.1), noBack: 1,
- dims: [
-  ...chainV(19, [[1.75, 11.75, `10'0"`], [12.125, 21.125, `9'0"`], [21.5, 24.5, `3'0"`], [24.875, 31.975, `7'1"`], [32.35, 44.35, `12'0"`]], .38),
-  ...chainV(-2.5, [[1.75, 11.75, `10'0"`], [12.125, 31.975, `19'10"`], [32.35, 37.975, `5'7"`], [38.35, 44.35, `6'0"`]], -.38),
-  ...chainH(-2.4, [[.75, 9.875, `9'1"`], [10.25, 15.65, `5'5"`]], .3),
-  ...chainH(45.65, [[.75, 6.75, `6'0"`], [7.125, 8.775, `1'8"`], [9.15, 15.65, `6'6"`]], .32, 1),
-  { a: [9.15, 12.7], b: [15.65, 12.7], t: `bedroom 11'3" chauda`, o: .3 },
-  { a: [10.25, 8.4], b: [13.65, 8.4], t: `3'5" raasta`, o: .3 }
- ],
- rooms: [
-  BALC(`3 ft plot line se bahar (projection) + 1 ft andar = 4 ft gehri. Living se 6' ka glass sliding darwaza, kitchen ki khidki bhi isi par.`),
-  { id: 'living3', n: `Living + dining`, sn: `Living + dining`, k: 'room', p: R(.75, 1.75, 9.875, 11.75), sz: `9'1" × 10'0"`, z: `South-West / South`, v: 'ok', lab: [5.4, 6.4], eye: [8.6, 10.9, Math.PI * 1.15],
-    note: `Living aage (South), balcony ke saath. Option 1 ke 8' ke mukable 9'1" chauda. South / South-West mein living vastu mein chalega maana jaata hai.`,
-    use: `3-seater sofa East deewar par (kitchen ke arch se pehle), TV saamne West deewar par. Peeche 4-seater chhoti dining. Kitchen deewar ke North hisse mein mandir (pooja ki jagah): pooja karte waqt mooh East. Balcony mein 6' ka glass sliding darwaza.` },
-  { id: 'kitchen3', n: `Kitchen (L-shape, arch)`, sn: `Kitchen`, k: 'wet', p: R(10.25, 1.75, 15.65, 11.75), sz: `5'5" × 10'0"`, z: `South-East`, v: 'good', lab: [11.95, 6.4], eye: [11.6, 10.6, Math.PI],
-    note: `Kitchen South-East (Agni kona) mein: vastu mein kitchen ke liye sabse achhi jagah. Chulha East deewar par (mooh East), sink North-East hisse mein: aag aur paani alag.`,
-    use: `Modular L-kitchen: East deewar par 7'6" ka slab (chulha, neeche oven, upar chimney), North mein 3'5" ka slab (sink, upar RO). West deewar ke saath double-door fridge. Aage balcony ki taraf khidki. Living se 2'3" ka arch.` },
-  { id: 'spine', n: `Raasta (main door se living)`, sn: `Raasta`, k: 'room', p: [[.75, 12.125], [4.0, 12.125], [4.0, 21.5], [8.375, 21.5], [8.375, 24.5], [4.0, 24.5], [4.0, 31.975], [.75, 31.975]], sz: `3'3" × 19'10"`, z: `West`, v: 'ok', lab: [2.4, 18.4], eye: [2.4, 30.8, Math.PI],
-    note: `Main door peeche (North) se aata hai, isliye lift lobby se living tak West deewar ke saath ek raasta.`,
-    use: `Raaste se bedroom 1, bathroom aur bedroom 2 ke darwaze. Deewar par shoe rack aur coat hook. Main door North mein, lift lobby se.` },
-  { id: 'bed1', n: `Bedroom 1 (bada)`, sn: `Bedroom 1`, k: 'room', p: R(4.375, 12.125, 15.65, 21.125), sz: `11'3" × 9'0"`, z: `East / Centre`, v: 'ok', lab: [7.0, 16.9], eye: [5.4, 13.4, Math.PI * .62],
-    note: `Bed ka sirhana East deewar par (sote waqt sir East): vastu mein achha maana jaata hai. Mukhiya ke liye South-West kamra zyada achha maana jaata hai, lekin is option mein South-West living ko mila.`,
-    use: `5' × 6'6" bed East deewar se laga, TV saamne West deewar par. North deewar par 4'5" ki wardrobe. Khidki North-East kone mein light shaft par.` },
-  { id: 'cbath3', n: `Bathroom`, sn: `Bath`, k: 'wet', p: R(4.375, 24.875, 8.375, 31.975), sz: `4'0" × 7'1"`, z: `North-West`, v: 'good', small: 1, lab: [5.3, 27.6],
-    note: `North-West mein bathroom vastu mein theek maana jaata hai.`,
-    use: `Sukha hissa: basin aur WC (East deewar). Geela hissa: peeche 4' × 2'3" shower, beech mein glass partition. Bahar ki khidki nahi: exhaust fan, duct false ceiling se shaft tak.` },
-  { id: 'shaft3', n: `Light shaft`, sn: `Shaft`, k: 'open', p: R(12.65, 21.5, 15.65, 24.5), sz: `3'0" × 3'0"`, z: `East`, v: 'comp', small: 1, lab: [14.15, 23.1], common: 1,
-    note: `Dono bedroom ki khidki isi shaft par. Chhota hai (3' × 3'), isliye roshni aur hawa kam aayegi: bylaws ke hisaab se architect size badha sakta hai.`, use: `Upar se khula, neeche jaali.` },
-  { id: 'bed2', n: `Bedroom 2`, sn: `Bedroom 2`, k: 'room', p: [[8.75, 21.5], [12.275, 21.5], [12.275, 24.875], [15.65, 24.875], [15.65, 31.975], [8.75, 31.975]], sz: `6'11" × 10'6"`, z: `North-East`, v: 'ok', lab: [12.4, 28.6], eye: [9.4, 22.4, Math.PI * .8],
-    note: `North-East ka kamra bachchon ke liye theek maana jaata hai. Sirhana South (sote waqt sir South): vastu mein achha maana jaata hai.`,
-    use: `5' × 6'6" bed, sirhana South. TV saamne North deewar par upar. Darwaze ke paas chhoti wardrobe. Khidki light shaft par.` },
-  STAIR3, LIFT3, LOBBY3, DUCT3
- ],
- doors: [
-  { x0: 1.0, x1: 3.75, y0: 31.975, y1: 32.35, s: '-y', h: 'a', cl: 1 },
-  { x0: 8.775, x1: 9.15, y0: 32.6, y1: 35.1 },
-  { x0: 2.25, x1: 5.25, y0: 37.975, y1: 38.35 },
-  { x0: 7.3, x1: 8.6, y0: 37.975, y1: 38.35 },
-  { x0: .9, x1: 3.85, y0: 11.75, y1: 12.125 },
-  { x0: 2.25, x1: 8.25, y0: 1, y1: 1.75, sl: 1 },
-  { x0: 9.875, x1: 10.25, y0: 6.0, y1: 8.25, arch: 1 },
-  { x0: 4.0, x1: 4.375, y0: 12.4, y1: 14.65, s: '+x', h: 'a' },
-  { x0: 4.0, x1: 4.375, y0: 25.2, y1: 27.2, s: '+x', h: 'a' },
-  { x0: 8.375, x1: 8.75, y0: 21.75, y1: 24.15, s: '+x', h: 'b' }
- ],
- wins: [{ x0: 10.6, x1: 13.3, y0: 1, y1: 1.75 }, { x0: 12.9, x1: 15.4, y0: 21.125, y1: 21.5 }, { x0: 12.9, x1: 15.4, y0: 24.5, y1: 24.875 }],
- dash: [],
- furn: [
-  { t: 'sofa', r: [7.6, 2.3, 9.85, 5.75], b: 'e', l: 'Sofa', lp: [8.7, 4.1], rot: 1 },
-  { t: 'table', r: [5.4, 3.1, 6.9, 5.0] },
-  { t: 'tv', r: [.75, 2.9, 1.2, 6.9], l: 'TV 55"', lp: [2.2, 4.9] },
-  { t: 'table', r: [4.2, 8.3, 6.8, 10.5], l: 'Dining' },
-  { t: 'chair', r: [2.9, 8.5, 4.0, 9.5] }, { t: 'chair', r: [2.9, 9.6, 4.0, 10.6] }, { t: 'chair', r: [7.0, 8.5, 8.1, 9.5] }, { t: 'chair', r: [7.0, 9.6, 8.1, 10.6] },
-  { t: 'mandir', r: [9.3, 8.9, 9.875, 11.3] },
-  { t: 'plat', r: [13.65, 1.75, 15.65, 9.35], fr: 'w' },
-  { t: 'plat', r: [10.25, 9.75, 15.65, 11.75], fr: 's' },
-  { t: 'over', r: [14.55, 1.75, 15.65, 4.4], fr: 'w' }, { t: 'over', r: [14.55, 6.9, 15.65, 9.35], fr: 'w' },
-  { t: 'chim', r: [14, 4.5, 15.65, 6.8] }, { t: 'oven', r: [13.58, 4.75, 13.64, 6.55] },
-  { t: 'hob', r: [13.85, 4.6, 15.45, 6.7] }, { t: 'sink', r: [12.6, 10.0, 14.4, 11.5] },
-  { t: 'ro', r: [14.6, 10.85, 15.65, 11.75], l: 'RO', lp: [15.1, 10.5] },
-  { t: 'ward', r: [10.3, 2.0, 12.7, 5.1], l: 'Fridge' },
-  { t: 'note', r: [14.65, 7.2, 14.65, 7.2], l: 'Chulha', lp: [14.65, 7.3] }, { t: 'note', r: [13.5, 11.1, 13.5, 11.1], l: 'Sink', lp: [11.3, 10.9] },
-  { t: 'bed', r: [9.15, 13.2, 15.65, 18.2], h: 'e', l: 'Bed' },
-  { t: 'tv', r: [4.375, 15.0, 4.85, 18.5], l: 'TV 55"', lp: [5.9, 14.6] },
-  { t: 'ward', r: [4.6, 19.125, 9.0, 21.125], l: 'Wardrobe' },
-  { t: 'bed', r: [10.2, 25.2, 15.2, 31.7], h: 's', l: 'Bed' },
-  { t: 'tv', r: [10.9, 31.5, 14.4, 31.975], l: 'TV 43"', lp: [12.65, 30.9] },
-  { t: 'ward', r: [10.1, 21.6, 12.2, 24.75], l: 'Almirah' },
-  { t: 'basin', r: [7.4, 25.1, 8.375, 26.4], o: 'e' }, { t: 'wc', r: [6.3, 26.9, 8.375, 28.4], o: 'e' },
-  { t: 'shower', r: [4.375, 29.7, 8.375, 31.975], l: 'Shower', lp: [6.4, 31.0] }, { t: 'glass', r: [4.6, 29.6, 7.4, 29.7] }
- ],
- mep: {
-  p: [
-   { t: 'cw', x: 13.5, y: 11.4 }, { t: 'cw', x: 15.2, y: 11.3 }, { t: 'dr', x: 12.4, y: 9.9 }, { t: 'stk', x: 15.9, y: .4 },
-   { t: 'cw', x: 15.9, y: -1.3 }, { t: 'dr', x: 14.9, y: -2.3 },
-   { t: 'cw', x: 8.0, y: 25.7 }, { t: 'cw', x: 8.0, y: 27.6 }, { t: 'dr', x: 6.0, y: 28.8 }, { t: 'cw', x: 4.8, y: 30.4 }, { t: 'hw', x: 4.8, y: 31.2 }, { t: 'gy', x: 5.8, y: 31.6 }, { t: 'dr', x: 7.6, y: 31.0 }, { t: 'stk', x: 8.0, y: 31.6 }
+const makeN = (o) => {
+ const L4 = o === 4;
+ const liftN = L4 ? `Capsule lift` : `Lift (4 log wali, chhoti)`;
+ const floors = L4 ? `1st aur 2nd` : `1st se 4th`;
+ const STAIRN = { id: 'stair', n: `Seedhi (stair)`, sn: `Seedhi`, k: 'stair', p: R(9.15, 32.35, 15.65, 44.35), sz: `6'6" × 12'0"`, z: `North-East`, v: 'comp', lab: [12.4, 33.6], common: 1,
+  note: `Dog-leg seedhi peeche North-East mein. Vastu mein North-East halka rakhna achha maana jaata hai, isliye yeh samjhauta hai. Neeche wali landing (South) par ${liftN} aur flat ka main door khulte hain: alag lobby ki zaroorat nahi.`,
+  use: `3'0" ki do flights. Landing se lift (West) aur flat (South) ke darwaze.` };
+ const LIFTR = { id: 'lift', n: liftN, sn: L4 ? `Capsule lift` : `Lift`, k: 'lift', p: LIFTN, sz: `4'9" × 4'9"`, z: `North`, v: 'ok', common: 1, small: 1,
+  note: L4 ? `Glass wali capsule (home) lift: 2–4 log, stilt + 2 ke liye kaafi. 6' × 6' ki jagah sirf 4'9" × 4'9" ka shaft, isliye peeche bedroom 2 ki jagah bachi.` : `4 log wali chhoti lift (MRL), shaft lagbhag 4'9" × 4'9". 6' × 6' wali lift ki jagah yeh lagane se peeche bedroom 2 aur doosre toilet ki jagah bachi.`,
+  use: `Darwaza seedhi ki landing par (East). Asli shaft size aur pit lift company ke model se confirm karein.` };
+ const FL = {
+  def: 'living3', tour: ['living3', 'kitchen3', 'balcony', 'spine', 'bed1', 't1', 't2', 'lobby3', 'bed2'], cols: COLS3, core: CORE3, noBack: 1,
+  outer: [[0, 1], [16.4, 1], [16.4, 45.1], [9.15, 45.1], [9.15, 48.1], [0, 48.1]],
+  dims: [
+   ...chainV(19, [[1.75, 11.75, `10'0"`], [12.125, 21.125, `9'0"`], [21.5, 28, `6'6"`], [28.375, 31.975, `3'7"`], [32.35, 44.35, `12'0"`]], .38),
+   ...chainV(-2.5, [[1.75, 11.75, `10'0"`], [12.125, 31.975, `19'10"`], [32.35, 37.475, `5'2"`], [37.85, 47.35, `9'6"`]], -.38),
+   ...chainH(-2.4, [[.75, 9.875, `9'1"`], [10.25, 15.65, `5'5"`]], .3),
+   ...chainH(48.65, [[.75, 8.775, `8'0"`]], .32, 1),
+   { a: [4.375, 27.3], b: [9, 27.3], t: `4'7"`, o: .3 }, { a: [9.375, 27.3], b: [15.65, 27.3], t: `6'3"`, o: .3 },
+   { a: [4.375, 18.3], b: [12.275, 18.3], t: `bedroom 11'3" chauda`, o: .3 },
+   { a: [10.25, 8.4], b: [13.65, 8.4], t: `3'5" raasta`, o: .3 }
   ],
-  pipes: [
-   { c: 'd', q: [[12.4, 9.9], [12.4, 8.9], [13.4, 8.9], [13.4, .4], [15.9, .4]] }, { c: 'd', q: [[14.9, -2.3], [15.9, -2.3], [15.9, .4]] },
-   { c: 's', q: [[13.5, 11.4], [15.2, 11.4], [15.2, 11.3]] }, { c: 's', q: [[15.2, 11.3], [15.45, 11.3], [15.45, .55], [15.9, .55], [15.9, -1.3]] },
-   { c: 'd', q: [[6.0, 28.8], [8.0, 28.8], [8.0, 31.6]] }, { c: 'd', q: [[7.6, 31.0], [8.0, 31.0]] },
-   { c: 's', q: [[8.0, 25.7], [8.0, 27.6]] }, { c: 's', q: [[8.0, 25.7], [4.8, 25.7], [4.8, 30.4]] }, { c: 'h', q: [[5.8, 31.6], [4.8, 31.6], [4.8, 31.2]] }
+  rooms: [
+   BALC(`3 ft plot line se bahar (projection) + 1 ft andar = 4 ft gehri. Living se 6' ka glass sliding darwaza, kitchen ki khidki bhi isi par.`),
+   { id: 'living3', n: `Living + dining`, sn: `Living + dining`, k: 'room', p: R(.75, 1.75, 9.875, 11.75), sz: `9'1" × 10'0"`, z: `South-West / South`, v: 'ok', lab: [5.4, 6.4], eye: [8.6, 10.9, Math.PI * 1.15],
+     note: `Living aage (South), balcony aur dhoop ke saath. South / South-West mein living vastu mein chalega maana jaata hai.`,
+     use: `3-seater sofa East deewar par, TV saamne West deewar par. Peeche 4-seater dining. Kitchen deewar ke North hisse mein mandir: pooja karte waqt mooh East. Balcony mein 6' ka glass sliding darwaza.` },
+   { id: 'kitchen3', n: `Kitchen (L-shape, arch)`, sn: `Kitchen`, k: 'wet', p: R(10.25, 1.75, 15.65, 11.75), sz: `5'5" × 10'0"`, z: `South-East`, v: 'good', lab: [11.95, 6.4], eye: [11.6, 10.6, Math.PI],
+     note: `Kitchen South-East (Agni kona) mein: vastu mein sabse achhi jagah. Chulha East deewar par (mooh East), sink North-East hisse mein.`,
+     use: `Modular L-kitchen: East deewar par 7'6" slab (chulha, neeche oven, upar chimney), North mein 3'5" slab (sink, upar RO). West deewar ke saath double-door fridge. Aage balcony ki taraf khidki. Living se 2'3" ka arch.` },
+   { id: 'spine', n: `Raasta`, sn: `Raasta`, k: 'room', p: [[.75, 12.125], [4.0, 12.125], [4.0, 31.975], [3.65, 31.975], [3.65, 37.475], [.75, 37.475]], sz: `3'3" chauda`, z: `West`, v: 'ok', lab: [2.4, 18.4], eye: [2.4, 30.8, Math.PI],
+     note: `Living se peeche tak West deewar ke saath raasta: bedroom 1, foyer (main door) aur bedroom 2 isi se.`, use: `Deewar par coat hook / chhoti shelf.` },
+   { id: 'bed1', n: `Bedroom 1 (bada)`, sn: `Bedroom 1`, k: 'room', p: [[4.375, 12.125], [15.65, 12.125], [15.65, 17.75], [12.275, 17.75], [12.275, 21.125], [4.375, 21.125]], sz: `11'3" × 9'0"`, z: `Centre / East`, v: 'ok', lab: [7.0, 16.9], eye: [5.4, 13.4, Math.PI * .62],
+     note: `Bed ka sirhana East deewar par (sote waqt sir East): vastu mein achha maana jaata hai. Attached bathroom ke saath. Kone ke light shaft par do khidkiyan.`,
+     use: `5' × 6'6" bed East deewar se laga, TV saamne West deewar par. North deewar par 4'5" ki wardrobe. Bathroom ka darwaza North deewar mein.` },
+   { id: 'shaft3', n: `Light shaft`, sn: `Shaft`, k: 'open', p: R(12.65, 18.125, 15.65, 21.125), sz: `3'0" × 3'0"`, z: `East`, v: 'comp', small: 1, lab: [14.15, 19.7], common: 1,
+     note: `Bedroom 1 ki khidki aur common bathroom ka exhaust isi shaft par. Chhota hai: bylaws ke hisaab se architect bada kar sakta hai.`, use: `Upar se khula, neeche jaali.` },
+   { id: 't1', n: `Bathroom 1 (attached)`, sn: `Bath 1`, k: 'wet', p: R(4.375, 21.5, 9.0, 28.0), sz: `4'7" × 6'6"`, z: `Centre`, v: 'ok', small: 1, lab: [5.4, 24.6],
+     note: `Bedroom 1 ka attached bathroom.`, use: `Basin aur WC East deewar par, peeche (North) shower, beech mein glass partition. Exhaust false ceiling se duct tak.` },
+   { id: 't2', n: `Bathroom 2 (common)`, sn: `Bath 2`, k: 'wet', p: R(9.375, 21.5, 15.65, 28.0), sz: `6'3" × 6'6"`, z: `East`, v: 'ok', small: 1, lab: [11.2, 25.9],
+     note: `Common bathroom, foyer se darwaza. Shaft par exhaust khidki.`, use: `WC South deewar par, basin West deewar par, North-East kone mein 3' × 3'6" shower, glass partition ke saath.` },
+   { id: 'lobby3', n: `Foyer (main door)`, sn: `Foyer`, k: 'room', p: R(4.375, 28.375, 15.65, 31.975), sz: `11'3" × 3'7"`, z: `North`, v: 'good', lab: [7.6, 30.2],
+     note: `Main door North mein (seedhi ki landing se): vastu mein North ka darwaza achha maana jaata hai.`, use: `Shoe rack, chabi ki jagah. Yahin se common bathroom aur raasta.` },
+   { id: 'bed2', n: `Bedroom 2`, sn: `Bedroom 2`, k: 'room', p: R(.75, 37.85, 8.775, 47.35), sz: `8'0" × 9'6"`, z: `North-West`, v: 'good', lab: [5.3, 46.3], eye: [1.6, 38.4, Math.PI * .8],
+     note: `North-West mein bedroom bachchon / mehmaan ke liye achha maana jaata hai. Peeche (North) asli khidki: service lane ki taraf, shaft nahi. Sirhana East (sir East).`,
+     use: `5' × 6'6" bed East deewar se laga, TV West deewar par. South deewar par 4'6" wardrobe. Peeche 3 ft projection is kamre mein shamil.` },
+   STAIRN, LIFTR
   ],
-  e: [
-   { t: 'db', x: 1.3, y: 30.6 }, { t: 'sb', x: 3.6, y: 30.8 }, { t: 'l', x: 2.4, y: 26.6 }, { t: 'l', x: 2.4, y: 17.0 },
-   { t: 'f', x: 5.3, y: 6.5 }, { t: 'l', x: 5.3, y: 9.6 }, { t: 'l', x: 3.0, y: 4.2 }, { t: 'tv', x: 1.3, y: 6.3 }, { t: 's6', x: 1.3, y: 7.6 }, { t: 'ac', x: 5.3, y: 11.2 }, { t: 's6', x: 9.4, y: 6.5 }, { t: 'sb', x: 3.6, y: 11.4 },
-   { t: 'l', x: 11.9, y: 6.5 }, { t: 'ch', x: 14.9, y: 5.65 }, { t: 's16', x: 14.9, y: 4.1 }, { t: 's16', x: 11.0, y: 5.6 }, { t: 's6', x: 14.9, y: 8.4 }, { t: 's6', x: 15.0, y: 10.4 }, { t: 'sb', x: 10.6, y: 8.9 },
-   { t: 'f', x: 9.6, y: 16.2 }, { t: 'l', x: 7.0, y: 13.2 }, { t: 'ac', x: 12.3, y: 20.6 }, { t: 'tv', x: 4.9, y: 18.9 }, { t: 's6', x: 15.1, y: 12.7 }, { t: 's6', x: 15.1, y: 18.7 }, { t: 'sb', x: 4.9, y: 14.9 },
-   { t: 'f', x: 12.4, y: 27.8 }, { t: 'l', x: 9.6, y: 30.9 }, { t: 'ac', x: 15.1, y: 29.4 }, { t: 'tv', x: 9.4, y: 31.4 }, { t: 's6', x: 9.3, y: 26.0 }, { t: 'sb', x: 9.3, y: 24.6 },
-   { t: 'l', x: 6.4, y: 27.6 }, { t: 'ex', x: 4.8, y: 28.6 },
-   { t: 'l', x: 5, y: -1 }, { t: 'l', x: 11.5, y: -1 }, { t: 's16', x: 15.9, y: -.3 }
-  ]
- },
- vastu: `<h3>Vastu ka saar (Option 3)</h3><ul>
-  <li>${pill('good')}<span>Kitchen South-East (Agni kona) mein: chulha East deewar par, sink North-East hisse mein.</span></li>
-  <li>${pill('good')}<span>Main door North mein (lift lobby se): vastu mein North ka darwaza achha maana jaata hai. Bathroom North-West mein.</span></li>
-  <li>${pill('good')}<span>Bedroom 1 mein sir East, bedroom 2 mein sir South. Kisi bhi kamre mein sir North ki taraf nahi. Mandir East deewar par (mooh East).</span></li>
-  <li>${pill('comp')}<span>Seedhi North-East kone mein aa gayi: vastu mein North-East halka aur khula hona chahiye, bhaari seedhi / lift theek nahi maani jaati. Agal-bagal core mein seedhi ya lift mein se ek ko North-East mein aana hi padta hai.</span></li>
-  <li>${pill('comp')}<span>Bedroom ki khidki sirf 3' × 3' ke light shaft par: dono taraf padosi ki deewar hai aur peeche seedhi-lift, isliye seedhi dhoop nahi. Bathroom bhi ek hi.</span></li>
-  <li>${pill('ok')}<span>Living South-West mein: mukhiya ka kamra South-West mein zyada achha maana jaata hai, lekin chauda living aage rakhne ke liye yahan living hai.</span></li>
- </ul>`
+  doors: [
+   { x0: 9.4, x1: 12.4, y0: 31.975, y1: 32.35, s: '-y', h: 'a', cl: 1 },
+   { x0: 8.775, x1: 9.15, y0: 32.6, y1: 35.0 },
+   { x0: .9, x1: 3.85, y0: 11.75, y1: 12.125 },
+   { x0: 2.25, x1: 8.25, y0: 1, y1: 1.75, sl: 1 },
+   { x0: 9.875, x1: 10.25, y0: 6.0, y1: 8.25, arch: 1 },
+   { x0: 4.0, x1: 4.375, y0: 12.4, y1: 14.65, s: '+x', h: 'a' },
+   { x0: 4.6, x1: 6.4, y0: 21.125, y1: 21.5, s: '+y', h: 'a' },
+   { x0: 9.6, x1: 11.6, y0: 28.0, y1: 28.375, s: '-y', h: 'a' },
+   { x0: 4.0, x1: 4.375, y0: 28.6, y1: 31.75 },
+   { x0: 1.0, x1: 3.4, y0: 37.475, y1: 37.85, s: '+y', h: 'a' }
+  ],
+  wins: [{ x0: 10.6, x1: 13.3, y0: 1, y1: 1.75 }, { x0: 12.275, x1: 12.65, y0: 18.4, y1: 20.8 }, { x0: 12.9, x1: 15.4, y0: 17.75, y1: 18.125 }, { x0: 13.0, x1: 15.3, y0: 21.125, y1: 21.5 }, { x0: 2.0, x1: 7.5, y0: 47.35, y1: 48.1 }],
+  dash: [],
+  furn: [
+   { t: 'sofa', r: [7.6, 2.3, 9.85, 5.75], b: 'e', l: 'Sofa', lp: [8.7, 4.1], rot: 1 },
+   { t: 'table', r: [5.4, 3.1, 6.9, 5.0] },
+   { t: 'tv', r: [.75, 2.9, 1.2, 6.9], l: 'TV 55"', lp: [2.2, 4.9] },
+   { t: 'table', r: [4.2, 8.3, 6.8, 10.5], l: 'Dining' },
+   { t: 'chair', r: [2.9, 8.5, 4.0, 9.5] }, { t: 'chair', r: [2.9, 9.6, 4.0, 10.6] }, { t: 'chair', r: [7.0, 8.5, 8.1, 9.5] }, { t: 'chair', r: [7.0, 9.6, 8.1, 10.6] },
+   { t: 'mandir', r: [9.3, 8.9, 9.875, 11.3] },
+   { t: 'plat', r: [13.65, 1.75, 15.65, 9.35], fr: 'w' },
+   { t: 'plat', r: [10.25, 9.75, 15.65, 11.75], fr: 's' },
+   { t: 'over', r: [14.55, 1.75, 15.65, 4.4], fr: 'w' }, { t: 'over', r: [14.55, 6.9, 15.65, 9.35], fr: 'w' },
+   { t: 'chim', r: [14, 4.5, 15.65, 6.8] }, { t: 'oven', r: [13.58, 4.75, 13.64, 6.55] },
+   { t: 'hob', r: [13.85, 4.6, 15.45, 6.7] }, { t: 'sink', r: [12.6, 10.0, 14.4, 11.5] },
+   { t: 'ro', r: [14.6, 10.85, 15.65, 11.75], l: 'RO', lp: [15.1, 10.5] },
+   { t: 'ward', r: [10.3, 2.0, 12.7, 5.1], l: 'Fridge' },
+   { t: 'note', r: [14.65, 7.2, 14.65, 7.2], l: 'Chulha', lp: [14.65, 7.3] }, { t: 'note', r: [13.5, 11.1, 13.5, 11.1], l: 'Sink', lp: [11.3, 10.9] },
+   { t: 'bed', r: [9.15, 12.4, 15.65, 17.4], h: 'e', l: 'Bed' },
+   { t: 'tv', r: [4.375, 13.6, 4.85, 17.1], l: 'TV 55"', lp: [5.9, 13.0] },
+   { t: 'ward', r: [6.8, 19.125, 11.9, 21.125], l: 'Wardrobe' },
+   { t: 'basin', r: [8.0, 21.6, 9.0, 22.9], o: 'e' }, { t: 'wc', r: [6.9, 23.5, 9.0, 25.0], o: 'e' },
+   { t: 'shower', r: [4.375, 26.0, 9.0, 28.0], l: 'Shower', lp: [6.7, 27.2] }, { t: 'glass', r: [4.6, 25.9, 8.0, 26.0] },
+   { t: 'wc', r: [13.0, 21.5, 14.5, 23.6], o: 's' }, { t: 'basin', r: [9.375, 22.4, 10.4, 23.8], o: 'w' },
+   { t: 'shower', r: [12.65, 24.5, 15.65, 28.0], l: 'Shower', lp: [14.1, 26.3] }, { t: 'glass', r: [12.55, 24.7, 12.65, 27.8] },
+   { t: 'ward', r: [13.4, 30.2, 15.65, 31.975], l: 'Shoe rack' },
+   { t: 'bed', r: [2.275, 40.2, 8.775, 45.2], h: 'e', l: 'Bed' },
+   { t: 'tv', r: [.75, 41.0, 1.2, 44.4], l: 'TV 43"', lp: [2.0, 39.4] },
+   { t: 'ward', r: [4.0, 37.85, 8.5, 39.85], l: 'Wardrobe' }
+  ],
+  mep: {
+   p: [
+    { t: 'cw', x: 13.5, y: 11.4 }, { t: 'cw', x: 15.2, y: 11.3 }, { t: 'dr', x: 12.4, y: 9.9 }, { t: 'stk', x: 15.9, y: .4 },
+    { t: 'cw', x: 15.9, y: -1.3 }, { t: 'dr', x: 14.9, y: -2.3 },
+    { t: 'cw', x: 8.6, y: 22.2 }, { t: 'cw', x: 8.6, y: 24.2 }, { t: 'dr', x: 6.7, y: 25.5 }, { t: 'cw', x: 5.0, y: 27.4 }, { t: 'hw', x: 5.0, y: 26.6 }, { t: 'gy', x: 5.6, y: 27.7 },
+    { t: 'cw', x: 9.8, y: 23.1 }, { t: 'cw', x: 13.8, y: 21.9 }, { t: 'dr', x: 11.5, y: 24.5 }, { t: 'cw', x: 15.2, y: 27.4 }, { t: 'hw', x: 15.2, y: 26.6 }, { t: 'gy', x: 15.1, y: 27.7 }, { t: 'dr', x: 14.0, y: 25.2 },
+    { t: 'stk', x: 14.1, y: 19.6 }
+   ],
+   pipes: [
+    { c: 'd', q: [[12.4, 9.9], [12.4, 8.9], [13.4, 8.9], [13.4, .4], [15.9, .4]] }, { c: 'd', q: [[14.9, -2.3], [15.9, -2.3], [15.9, .4]] },
+    { c: 's', q: [[13.5, 11.4], [15.2, 11.4], [15.2, 11.3]] }, { c: 's', q: [[15.2, 11.3], [15.45, 11.3], [15.45, .55], [15.9, .55], [15.9, -1.3]] },
+    { c: 'd', q: [[6.7, 25.5], [8.7, 25.5], [8.7, 21.3], [13.4, 21.3], [13.4, 20.2], [14.1, 20.2], [14.1, 19.6]] },
+    { c: 'd', q: [[11.5, 24.5], [12.4, 24.5], [12.4, 21.3]] }, { c: 'd', q: [[14.0, 25.2], [14.0, 21.3]] },
+    { c: 's', q: [[8.6, 22.2], [8.6, 24.2]] }, { c: 's', q: [[8.6, 24.2], [8.6, 27.4], [5.0, 27.4]] }, { c: 'h', q: [[5.6, 27.7], [5.0, 27.7], [5.0, 26.6]] },
+    { c: 's', q: [[9.8, 23.1], [9.8, 21.8], [13.8, 21.8], [13.8, 21.9]] }, { c: 's', q: [[13.8, 21.8], [15.3, 21.8], [15.3, 27.4]] }, { c: 'h', q: [[15.1, 27.7], [15.35, 27.7], [15.35, 26.6]] }
+   ],
+   e: [
+    { t: 'db', x: 13.2, y: 31.5 }, { t: 'sb', x: 10.0, y: 31.5 }, { t: 'l', x: 7.6, y: 30.2 }, { t: 'l', x: 2.4, y: 27.0 }, { t: 'l', x: 2.4, y: 17.0 },
+    { t: 'f', x: 5.3, y: 6.5 }, { t: 'l', x: 5.3, y: 9.6 }, { t: 'l', x: 3.0, y: 4.2 }, { t: 'tv', x: 1.3, y: 6.3 }, { t: 's6', x: 1.3, y: 7.6 }, { t: 'ac', x: 5.3, y: 11.2 }, { t: 's6', x: 9.4, y: 6.5 }, { t: 'sb', x: 3.6, y: 11.4 },
+    { t: 'l', x: 11.9, y: 6.5 }, { t: 'ch', x: 14.9, y: 5.65 }, { t: 's16', x: 14.9, y: 4.1 }, { t: 's16', x: 11.0, y: 5.6 }, { t: 's6', x: 14.9, y: 8.4 }, { t: 's6', x: 15.0, y: 10.4 }, { t: 'sb', x: 10.6, y: 8.9 },
+    { t: 'f', x: 9.0, y: 16.4 }, { t: 'l', x: 6.6, y: 18.4 }, { t: 'ac', x: 9.6, y: 20.7 }, { t: 'tv', x: 4.9, y: 17.6 }, { t: 's6', x: 15.1, y: 12.6 }, { t: 'sb', x: 4.9, y: 15.2 },
+    { t: 'l', x: 6.7, y: 23.4 }, { t: 'ex', x: 4.8, y: 24.2 }, { t: 'l', x: 11.2, y: 24.6 }, { t: 'ex', x: 15.2, y: 21.8 },
+    { t: 'f', x: 4.6, y: 42.6 }, { t: 'l', x: 4.6, y: 46.6 }, { t: 'ac', x: 4.6, y: 47.0 }, { t: 'tv', x: 1.3, y: 45.0 }, { t: 's6', x: 8.3, y: 46.6 }, { t: 'sb', x: 3.8, y: 38.3 },
+    { t: 'l', x: 5, y: -1 }, { t: 'l', x: 11.5, y: -1 }, { t: 's16', x: 15.9, y: -.3 }
+   ]
+  },
+  vastu: `<h3>Vastu ka saar (Option ${o})</h3><ul>
+   <li>${pill('good')}<span>Kitchen South-East (Agni kona) mein: chulha East deewar par, sink North-East hisse mein.</span></li>
+   <li>${pill('good')}<span>Main door North mein (seedhi ki landing se): vastu mein North ka darwaza achha maana jaata hai.</span></li>
+   <li>${pill('good')}<span>Bedroom 2 North-West mein, asli khidki ke saath. Dono bedroom mein sir East. Mandir East deewar par (mooh East).</span></li>
+   <li>${pill('comp')}<span>Seedhi North-East kone mein: vastu mein North-East halka rakhna achha maana jaata hai. Lift ki jagah bachane ke liye yeh samjhauta hai.</span></li>
+   <li>${pill('comp')}<span>Bedroom 1 aur dono bathroom beech mein hain: roshni 3' × 3' ke light shaft se, bathroom mein exhaust.</span></li>
+   <li>${pill('ok')}<span>Living South-West mein: mukhiya ka kamra South-West mein zyada achha maana jaata hai, lekin dhoop wala living aage rakha hai.</span></li>
+  </ul>`
+ };
+ const ST = {
+  def: 'car1', noBack: 1, cols: COLS3, core: CORE3, cars: [[11.3, 7.9], [11.3, 23.0]],
+  dims: chainV(19, [[.75, 15.25, `14'6"`], [15.625, 31.6, `16'0"`], [32.35, 44.35, `12'0"`]], .38),
+  rooms: [
+   Object.assign({}, STAIRN, { note: `Seedhi peeche North-East mein. Gaadi wali jagah aage poori khuli.`, use: `Landing par ${liftN} ka darwaza.` }),
+   LIFTR,
+   { id: 'store', n: `Store / cycle (peeche)`, sn: `Store`, k: 'bay', p: [[.75, 32.35], [3.65, 32.35], [3.65, 37.85], [8.775, 37.85], [8.775, 44.35], [.75, 44.35]], sz: `8'0" × 6'6" + raasta`, z: `North-West`, v: 'ok', lab: [4.8, 41.2], note: `Upar bedroom 2 ke neeche ki jagah.`, use: `Meter, pump, cycle, saaman.` },
+   { id: 'car1', n: `Car 1`, k: 'bay', p: R(7.0, .75, 15.65, 15.25), sz: `8'8" × 14'6"`, z: `South-East`, v: 'ok', lab: [11.3, 14.45], note: `Road se seedha andar.`, use: `Gate South side, poori chaudai mein sliding gate.` },
+   { id: 'car2', n: `Car 2`, k: 'bay', p: R(7.0, 15.625, 15.65, 31.6), sz: `8'8" × 16'0"`, z: `East`, v: 'ok', lab: [11.3, 30.8], note: `Car 1 ke peeche (tandem).`, use: `Badi car bhi aa sakti hai: 16' lambi jagah.` },
+   { id: 'tw', n: `2-wheeler + raasta`, sn: `2-wheeler`, k: 'bay', p: R(.75, .75, 6.625, 31.6), sz: `5'11" × 30'10"`, z: `West`, v: 'ok', lab: [3.7, 16], note: `Gate se seedhi / lift tak chalne ka raasta, bagal mein 3-4 scooter.`, use: `Raasta khula rakhein (kam se kam 3').` }
+  ],
+  doors: [{ x0: 9.4, x1: 15.4, y0: 31.975, y1: 32.35, flr: 1 }, { x0: 8.775, x1: 9.15, y0: 32.6, y1: 35.0, flr: 1 }, { x0: 1.0, x1: 3.4, y0: 31.975, y1: 32.35, flr: 1 }],
+  wins: [], dash: [], furn: [],
+  vastu: `<h3>Stilt (Option ${o})</h3><ul>
+   <li>${pill('comp')}<span>2 car (ek ke peeche ek): seedhi aur lift peeche hain, isliye teesri car ki jagah nahi. Car 2 ki jagah 16' lambi.</span></li>
+   <li>${pill('ok')}<span>West mein 2-wheeler aur seedhi tak chalne ka raasta. Peeche store / cycle.</span></li>
+  </ul>`
+ };
+ return [FL, ST];
 };
-const STILT3 = {
- def: 'car1', noBack: 1, cols: COLS3, core: CORE3, cars: [[11.3, 7.9], [11.3, 23.0]],
- dims: chainV(19, [[.75, 15.25, `14'6"`], [15.625, 31.6, `16'0"`], [32.35, 44.35, `12'0"`]], .38),
- rooms: [
-  Object.assign({}, STAIR3, { note: `Seedhi aur lift agal-bagal, stilt ke peeche. Gaadi wali jagah poori aage khuli.`, use: `Seedhi ki deewarein aur column structural engineer final karega.` }),
-  LIFT3,
-  Object.assign({}, LOBBY3, { n: `Entry lobby`, sn: `Lobby`, note: `Road se 2-wheeler wale raaste se chal kar yahan aate hain. Meter board aur letter box.`, use: `Lift aur seedhi yahin se.` }),
-  DUCT3,
-  { id: 'car1', n: `Car 1`, k: 'bay', p: R(7.0, .75, 15.65, 15.25), sz: `8'8" × 14'6"`, z: `South-East`, v: 'ok', lab: [11.3, 14.45], note: `Road se seedha andar.`, use: `Gate South side, poori chaudai mein sliding gate.` },
-  { id: 'car2', n: `Car 2`, k: 'bay', p: R(7.0, 15.625, 15.65, 31.6), sz: `8'8" × 16'0"`, z: `East`, v: 'ok', lab: [11.3, 30.8], note: `Car 1 ke peeche (tandem). Nikalne ke liye Car 1 hatani padegi.`, use: `Badi car (SUV) bhi aa sakti hai: 16' lambi jagah.` },
-  { id: 'tw', n: `2-wheeler + raasta`, sn: `2-wheeler`, k: 'bay', p: R(.75, .75, 6.625, 31.6), sz: `5'11" × 30'10"`, z: `West`, v: 'ok', lab: [3.7, 16], note: `Gate se lobby tak chalne ka raasta, bagal mein 3-4 scooter / bike.`, use: `Raasta khula rakhein (kam se kam 3').` }
- ],
- doors: [{ x0: 1.0, x1: 6.4, y0: 31.975, y1: 32.35, flr: 1 }, { x0: 8.775, x1: 9.15, y0: 32.6, y1: 35.1, flr: 1 }, { x0: 2.25, x1: 5.25, y0: 37.975, y1: 38.35, flr: 1 }],
- wins: [], dash: [], furn: [],
- vastu: `<h3>Stilt (Option 3)</h3><ul>
-  <li>${pill('comp')}<span>Sirf 2 car (ek ke peeche ek): seedhi-lift peeche aane se teesri car ki jagah nahi bachti. Car 2 ki jagah 16' lambi, badi car bhi aa jaayegi.</span></li>
-  <li>${pill('ok')}<span>West mein 2-wheeler aur lobby tak chalne ka raasta. Car lane ke beech koi pillar nahi.</span></li>
- </ul>`
-};
+const [FLOOR3, STILT3] = makeN(3);
+const [FLOOR4, STILT4] = makeN(4);
 
 /* ---------- state ---------- */
 const FLOORS = ['stilt', 'f1', 'up'];
 let opt = 1;
-try { const o = localStorage.getItem('naksha-opt'); opt = o === '2' ? 2 : o === '3' ? 3 : 1; } catch (_) {}
+try { const o = localStorage.getItem('naksha-opt'); opt = o === '2' ? 2 : o === '3' ? 3 : o === '4' ? 4 : 1; } catch (_) {}
 let tab = FLOORS.includes(location.hash.slice(1)) ? location.hash.slice(1) : 'f1';
-const plan = () => opt === 3 ? (tab === 'stilt' ? STILT3 : FLOOR3) : tab === 'stilt' ? STILT : (tab === 'f1' && opt === 2 ? FIRST2 : FLOOR);
+const plan = () => opt === 4 ? (tab === 'stilt' ? STILT4 : FLOOR4) : opt === 3 ? (tab === 'stilt' ? STILT3 : FLOOR3) : tab === 'stilt' ? STILT : (tab === 'f1' && opt === 2 ? FIRST2 : FLOOR);
 const colsOf = T => (T || plan()).cols || COLS;
-const titleOf = () => opt === 3 ? (tab === 'stilt' ? `Stilt: parking (Option 3, 2 car)` : `1st se 4th floor: 2BHK (Option 3, seedhi-lift peeche)`) : tab === 'stilt' ? `Stilt: parking` : tab === 'up' ? `2nd se 4th floor: 2BHK` : opt === 2 ? `1st floor: bada living + 1 bedroom (Option 2)` : `1st floor: 2BHK (Option 1, sab floor same)`;
+const titleOf = () => opt === 4 ? (tab === 'stilt' ? `Stilt: parking (Option 4, 2 car)` : `1st aur 2nd floor: 2BHK (Option 4, stilt + 2, capsule lift)`) : opt === 3 ? (tab === 'stilt' ? `Stilt: parking (Option 3, 2 car)` : `1st se 4th floor: 2BHK (Option 3, stilt + 4, chhoti lift)`) : tab === 'stilt' ? `Stilt: parking` : tab === 'up' ? `2nd se 4th floor: 2BHK` : opt === 2 ? `1st floor: bada living + 1 bedroom (Option 2)` : `1st floor: 2BHK (Option 1, sab floor same)`;
 let sel = plan().def;
 
 /* ---------- drawing ---------- */
@@ -926,7 +942,7 @@ const panel = () => {
  document.getElementById('vastu').innerHTML = T.vastu.replace('</ul>', (T.cols ? PILLAR.replace('16 pillar', `${T.cols.length} pillar`) : PILLAR) + '</ul>');
  for (const b of document.querySelectorAll('#tabs button')) b.setAttribute('aria-pressed', b.dataset.tab === tab);
  for (const b of document.querySelectorAll('#opts button')) b.setAttribute('aria-pressed', +b.dataset.opt === opt);
- document.getElementById('t-up').hidden = opt === 3; document.getElementById('t-f1').textContent = opt === 3 ? '1st–4th floor' : '1st floor';
+ document.getElementById('t-up').hidden = opt >= 3; document.getElementById('t-f1').textContent = opt === 3 ? '1st–4th floor' : opt === 4 ? '1st–2nd floor' : '1st floor';
  for (const b of document.querySelectorAll('#modes button')) b.setAttribute('aria-pressed', b.dataset.mode === mode);
  document.getElementById('modes').hidden = document.getElementById('modes-l').hidden = tab === 'stilt';
  document.getElementById('mepkey').innerHTML = tab === 'stilt' ? '' : mepKey(T);
@@ -935,12 +951,13 @@ const panel = () => {
  document.getElementById('optnote').textContent = opt === 1
   ? `Option 1: 1st se 4th, chaaron floor par same 2BHK.`
   : opt === 2 ? `Option 2: 1st floor par bada living + dining + balcony aur 1 bedroom. 2nd se 4th floor 2BHK.`
-  : `Option 3: seedhi aur lift agal-bagal peeche (North). Living 9'1" chauda, bedroom 11'3" chauda, 1 bathroom, stilt mein 2 car. 1st se 4th same.`;
+  : opt === 3 ? `Option 3 (stilt + 4): 6' × 6' ki jagah 4 log wali chhoti lift, seedhi ki landing par. 2 bedroom (ek ki asli khidki peeche), 2 bathroom, stilt mein 2 car. 1st se 4th same.`
+  : `Option 4 (stilt + 2): capsule lift, seedhi ki landing par. Naksha Option 3 jaisa: 2 bedroom, 2 bathroom, stilt mein 2 car. 1st aur 2nd floor same.`;
 };
 
 let show = true;
-const figs = () => { document.getElementById('figs').innerHTML = (opt === 3 ? [
- ['740 sq ft', 'plot (68.75 m²)'], [`~${carpet(FLOOR3)} sq ft`, '2BHK flat ka carpet (Option 3)'], ['2 bed · 1 bath', '+ living-dining 9\'1" chauda, L-kitchen (arch)'], ['2 car', 'stilt + 4 floor, lift (Option 3)']
+const figs = () => { document.getElementById('figs').innerHTML = (opt >= 3 ? [
+ ['740 sq ft', 'plot (68.75 m²)'], [`~${carpet(FLOOR3)} sq ft`, `2BHK flat ka carpet (Option ${opt})`], ['2 bed · 2 bath', '+ living-dining, L-kitchen (arch), foyer'], ['2 car', opt === 4 ? 'stilt + 2 floor, capsule lift' : 'stilt + 4 floor, chhoti lift']
 ] : [
  ['740 sq ft', 'plot (68.75 m²)'], [`~${carpet(FLOOR)} sq ft`, '2BHK flat ka carpet'], ['2 bed · 2 bath', '+ living-dining, L-kitchen (arch), pooja room'], ['3 car', 'stilt + 4 floor, lift']
 ]).map(([b, s]) => `<div><b>${b}</b><span>${s}</span></div>`).join(''); };
@@ -969,7 +986,7 @@ for (const b of document.querySelectorAll('#modes button')) b.addEventListener('
 addEventListener('hashchange', () => { const t = location.hash.slice(1); if (FLOORS.includes(t) && t !== tab) { tab = t; sel = plan().def; render(); } });
 addEventListener('claude:export', e => {
  const rows = [];
- for (const [t, T] of [['Stilt', STILT], ['2BHK floor (Option 1 ka 1st floor, aur 2nd se 4th)', FLOOR], ['Option 2: 1st floor', FIRST2], ['Option 3: 1st se 4th floor', FLOOR3], ['Option 3: stilt', STILT3]])
+ for (const [t, T] of [['Stilt', STILT], ['2BHK floor (Option 1 ka 1st floor, aur 2nd se 4th)', FLOOR], ['Option 2: 1st floor', FIRST2], ['Option 3: 1st se 4th floor', FLOOR3], ['Option 3: stilt', STILT3], ['Option 4: 1st aur 2nd floor', FLOOR4], ['Option 4: stilt', STILT4]])
   for (const q of T.rooms) rows.push({ Floor: t, Kamra: q.n, 'Naap (ft)': q.sz, 'Area (sq ft)': String(fmtA(area(q.p))), Disha: q.z, Vastu: ST[q.v][0], Note: q.note + ' ' + q.use });
  e.detail.setRows('#sch', rows);
 });
@@ -1105,7 +1122,7 @@ const build3 = () => {
  const wm = meshOf(ws, mat('wall', 0xf3f1eb)); G3.add(wm); WALLS.push(wm);
  G3.add(meshOf(wt, mat('wtop', 0x2a2a2a)));
  /* slab + room floors */
- const YN = stilt ? 45.1 : (T.outer ? T.outer[2][1] : 48.1);
+ const YN = stilt ? 45.1 : (T.outer ? Math.max(...T.outer.map(q => q[1])) : 48.1);
  const sl = []; pushBox(sl, 0, 16.4, stilt ? 0 : -3, YN, -.6, -.02); G3.add(meshOf(sl, mat('slab', 0xa8a399)));
  for (const r of T.rooms) {
   const g = new Uint8Array(GW * GH); fillPoly(g, r.p, 1);
