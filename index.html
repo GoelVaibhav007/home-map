@@ -158,24 +158,12 @@ figure .mepkey svg.ln{width:28px;height:10px}
 .pgtabs{margin:28px 0 0}
 .pgtabs button{font-size:17px;font-weight:700}
 .pg[hidden]{display:none!important}
-#pg-video .wrap,#pg-cost .wrap{max-width:1240px;margin:0 auto}
+#pg-video .wrap{max-width:1240px;margin:0 auto}
 .vidbox{max-width:1000px}
 .vidbox video{display:block;width:100%;aspect-ratio:16/9;background:#000}
 .vidbox p{color:var(--mut);font-size:15px}
 .warn{border:2px solid var(--ink);background:var(--y);color:#111;padding:14px 18px;margin:0 0 24px;max-width:860px}
 .warn b{display:block;font-size:18px;margin-bottom:4px}
-.cgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));gap:12px;margin:0 0 28px}
-.ccard{border:1.5px solid var(--ink);padding:14px 16px;display:grid;gap:6px;text-align:left;font:inherit;color:var(--ink);background:transparent;cursor:pointer}
-.ccard[aria-pressed=true]{outline:3px solid var(--y);outline-offset:-1px;background:light-dark(#fffbd6,#2b2a1c)}
-.ccard h3{margin:0;font-size:16px}
-.ccard .q{display:grid;grid-template-columns:auto 1fr;gap:2px 10px;font-size:14px}
-.ccard .q b{font-size:18px}
-.ccard small{color:var(--mut)}
-#costtbl td:not(:first-child),#costtbl th:not(:first-child){text-align:right;white-space:nowrap}
-#costtbl tr.tot td{font-weight:700;border-top:2px solid var(--ink);font-size:17px}
-#costtbl tr.sub td{color:var(--mut);font-size:13px;padding-top:0}
-.cnote{max-width:860px}
-.cnote li{margin:6px 0}
 .rates td,.rates th{font-size:14px}
 @media(max-width:600px){table{font-size:13px}.vastu li{grid-template-columns:minmax(0,1fr);gap:4px}}
 </style>
@@ -184,12 +172,11 @@ figure .mepkey svg.ln{width:28px;height:10px}
 <header class="band">
  <div class="wrap">
   <h1>2BHK naksha: 16'5" × 45'1" plot, South facing</h1>
-  <p class="lede">Neeche stilt parking (3 car), upar 4 floor, 6'×6' lift, aage 4 ft ki balcony. Upar ke floor aage-peeche 3-3 ft bahar nikle hain. Do option: sab floor same 2BHK, ya 1st floor par bada living. Furniture (L-sofa, TV, wardrobe, walk-in closet, pooja room) vastu ke hisaab se rakha hai. Drawing mein kisi bhi kamre ko dabayein to uska naap, area aur vastu note dikhega.</p>
+  <p class="lede">Neeche stilt parking (3 car), upar 4 floor, 6'×6' lift, aage 4 ft ki balcony. Upar ke floor aage-peeche 3-3 ft bahar nikle hain. Teen option: sab floor same 2BHK, 1st floor par bada living, ya seedhi-lift agal-bagal (chauda living, 2 car). Furniture (L-sofa, TV, wardrobe, walk-in closet, pooja room) vastu ke hisaab se rakha hai. Drawing mein kisi bhi kamre ko dabayein to uska naap, area aur vastu note dikhega.</p>
   <div class="figs" id="figs"></div>
   <div class="tabs pgtabs" id="pgtabs" role="group" aria-label="Page">
    <button data-pg="plan" aria-pressed="true">Naksha + 3D</button>
    <button data-pg="video" aria-pressed="false">🎬 Video</button>
-   <button data-pg="cost" aria-pressed="false">₹ Kharcha (andaza)</button>
   </div>
  </div>
 </header>
@@ -263,38 +250,6 @@ figure .mepkey svg.ln{width:28px;height:10px}
  </div>
 </section>
 
-<section class="band pg" id="pg-cost" hidden>
- <div class="wrap">
-  <h2>Kharcha ka andaza: Delhi (Yamuna Vihar), 16'5" × 45'1" plot</h2>
-  <div class="warn"><b>Yeh sirf andaza hai, quotation nahi.</b>Rate Dec 2026 ke aas-paas ke market rate se liye hain (cement lagbhag ₹410–450/bag, TMT sariya lagbhag ₹70–84/kg). Asli kharcha contractor, brand, design, mitti (soil), MCD fees aur us waqt ke rate par badlega. Kam se kam 3 contractor se itemised quotation lein.</div>
-  <span class="lbl">Kaunsa plan?</span>
-  <div class="cgrid" id="cgrid"></div>
-  <span class="lbl">Quality</span>
-  <div class="tabs" id="cq" role="group" aria-label="Quality"><button data-q="n" aria-pressed="true">Normal quality</button><button data-q="g" aria-pressed="false">Achhi quality</button></div>
-  <h3 id="ctitle"></h3>
-  <div style="overflow-x:auto"><table id="costtbl"></table></div>
-  <div class="cnote">
-   <h3>Kya maana hai (assumptions)</h3>
-   <ul id="cass"></ul>
-   <h3>Rate (₹ per sq ft, built-up area par)</h3>
-   <div style="overflow-x:auto"><table class="rates" id="crates"></table></div>
-   <h3>Normal aur achhi quality mein kya fark</h3>
-   <ul>
-    <li><b>Normal:</b> M20 concrete, Fe500D sariya, lal eent ya fly-ash brick, 2×2 ft vitrified tiles, putty + emulsion paint, flush door + UPVC/aluminium khidki, ISI brand ki basic fitting (switch, wire, nal), simple granite slab wala kitchen.</li>
-    <li><b>Achhi:</b> M25 concrete, Fe550D sariya (bada brand), AAC block, 4×2 ft / bade vitrified ya Italian-look tiles, POP false ceiling + cove light, premium paint, veneer/laminate door, UPVC double-glass khidki, achhe brand ke sanitary aur CP fitting, modular kitchen + wardrobes, glass partition wale bathroom.</li>
-    <li><b>Rental floor ("dacha", basic):</b> wahi structure (structure par samjhauta nahi), andar sasta kaam: chhoti tiles, distemper paint, basic door, basic sanitary, kitchen mein sirf slab + sink, koi false ceiling ya wardrobe nahi. Baad mein kabhi bhi upgrade kar sakte hain.</li>
-   </ul>
-   <h3>Isme shaamil NAHI hai</h3>
-   <ul>
-    <li>Furniture, AC, TV, geyser, chimney/oven jaise appliances, parde, sajawat (video wala furniture is kharche mein nahi hai).</li>
-    <li>Turnkey builder (material + labour dono builder ka) ho to works contract par 18% GST aur builder ka profit alag se: aise mein kharcha 15–25% tak zyada ho sakta hai. Upar ke material rate mein GST pehle se shaamil hai (khud material khareedne par).</li>
-    <li>MCD ke extra charges (jaise additional FAR / conversion charges, agar lagein), bank loan ka byaaj, kiraye ka ghar jab tak construction chale.</li>
-    <li>Delhi mein sardiyon mein pollution (GRAP) ki wajah se construction par rok lag sakti hai: news reports ke mutabik 1 Nov 2026 se 31 Jan 2027 tak dhool wale bahar ke construction kaam par rok ki baat thi. Isse time aur kharcha dono badh sakte hain; current order khud check karein.</li>
-   </ul>
-   <p class="v3help">Yeh sirf andaza hai. Structure (neev, column, slab ki motai, sariya) structural engineer ki drawing se hi final hoga. Vastu ke niyam parampara ke hisaab se badalte hain, guarantee nahi.</p>
-  </div>
- </div>
-</section>
 
 <footer class="band">
  <div class="wrap">
@@ -1808,84 +1763,18 @@ document.getElementById('v3d').addEventListener('click', () => setView(true));
 if (REC) setView(true);
 
 /* ---------- page tabs ---------- */
-const PG = ['plan', 'video', 'cost'];
+const PG = ['plan', 'video'];
 const setPg = (pg, push) => {
  if (!PG.includes(pg)) pg = 'plan';
  for (const id of PG) document.getElementById('pg-' + id).hidden = id !== pg;
  for (const b of document.querySelectorAll('#pgtabs [data-pg]')) b.setAttribute('aria-pressed', b.dataset.pg === pg);
  if (pg !== 'video') { const v = document.getElementById('tourvid'); if (v) v.pause(); }
  if (pg !== 'plan' && typeof FILM !== 'undefined' && FILM.on) filmStop();
- if (push) history.replaceState(null, '', pg === 'plan' ? location.pathname + location.search : '#' + (pg === 'cost' ? 'kharcha' : 'video'));
+ if (push) history.replaceState(null, '', pg === 'plan' ? location.pathname + location.search : '#video');
 };
 for (const b of document.querySelectorAll('#pgtabs [data-pg]')) b.addEventListener('click', () => setPg(b.dataset.pg, true));
-if (location.hash === '#kharcha') setPg('cost'); else if (location.hash === '#video') setPg('video');
+if (location.hash === '#video') setPg('video');
 
-/* ---------- cost estimate (andaza) ---------- */
-const AREA = { flat: 838, stilt: 740, mumty: 130 };
-const RATE = {
- n: { grey: [1250, 420], fin: [650, 230], stilt: [180, 80], mumty: [200, 90] },
- g: { grey: [1400, 460], fin: [1350, 400], stilt: [300, 110], mumty: [280, 110] },
- rent: [400, 170]
-};
-const SCEN = [
- { id: 's4', n: 'Stilt + 4 floor', d: '4 floor, sab apne liye (poora finish)', fl: 4, own: 4 },
- { id: 's2', n: 'Stilt + 2 floor', d: '2 floor, dono poore finish', fl: 2, own: 2 },
- { id: 's4r', n: 'Stilt + 4 (2 kiraye ke)', d: '2 floor apne (poora finish), 2 floor kiraye ke liye basic', fl: 4, own: 2 }
-];
-const est = (sc, q) => {
- const R = RATE[q], rows = [];
- const add = (n, area, [m, l], note) => rows.push({ n, note, m: area * m, l: area * l, f: 0 });
- const fx = (n, m, l, f, note) => rows.push({ n, note, m: m * 1e5, l: l * 1e5, f: f * 1e5 });
- const tot = AREA.stilt + sc.fl * AREA.flat + AREA.mumty;
- add('Structure (grey): neev, column, slab, deewar, plaster, pipe-wire ke conduit', tot, R.grey, `${tot.toLocaleString('en-IN')} sq ft (stilt ${AREA.stilt} + ${sc.fl} × ${AREA.flat} + mumty ${AREA.mumty})`);
- add(`Finishing: apne ${sc.own} floor (${q === 'g' ? 'achhi' : 'normal'} quality)`, sc.own * AREA.flat, R.fin, `${sc.own} × ${AREA.flat} sq ft`);
- if (sc.fl > sc.own) add(`Finishing: kiraye ke ${sc.fl - sc.own} floor (basic, "dacha")`, (sc.fl - sc.own) * AREA.flat, RATE.rent, `${sc.fl - sc.own} × ${AREA.flat} sq ft`);
- add('Stilt aur chhat ka mumty: farsh, paint, gate, light', AREA.stilt, R.stilt);
- rows[rows.length - 1].m += AREA.mumty * R.mumty[0]; rows[rows.length - 1].l += AREA.mumty * R.mumty[1];
- const lift = sc.fl === 4 ? (q === 'g' ? [15.5, 2.5] : [11, 2]) : (q === 'g' ? [12.5, 2] : [9, 1.5]);
- fx(`Lift (6×6, ${sc.fl + 1} stop) machine + lagana`, lift[0], lift[1], 0, sc.fl === 2 ? 'Stilt + 2 mein lift zaroori nahi bhi ho sakti; shaft chhod kar baad mein laga sakte hain' : '');
- const kw = q === 'g' ? [5.6, 1.4] : [2.4, .6];
- fx(`Modular kitchen + wardrobe (apne ${sc.own} floor)`, kw[0] * sc.own, kw[1] * sc.own, 0);
- if (sc.fl > sc.own) fx(`Kiraye wale floor: kitchen slab + sink`, .45 * (sc.fl - sc.own), .15 * (sc.fl - sc.own), 0);
- fx('Purana ghar todna + malba hatana', 0, 3, 0, 'Purane sariya / eent bechne se kuch paisa wapas aa sakta hai');
- fx('Naksha pass (MCD), architect, structural engineer, soil test', 0, 0, sc.fl === 4 ? (q === 'g' ? 8 : 6) : (q === 'g' ? 6 : 4.5));
- fx('Bijli meter, paani, sewer connection', 0, 0, 1 + .25 * sc.fl);
- const sum = k => rows.reduce((a, r) => a + r[k], 0);
- const M = sum('m'), L = sum('l'), F = sum('f'), base = M + L + F, cont = base * .08;
- return { rows, M, L, F, cont, total: base + cont, area: tot };
-};
-const lakh = v => (v / 1e5).toLocaleString('en-IN', { maximumFractionDigits: 1, minimumFractionDigits: 1 });
-const rs = v => v >= 1e7 ? `₹${(v / 1e7).toLocaleString('en-IN', { maximumFractionDigits: 2 })} crore` : `₹${lakh(v)} lakh`;
-const CS = { sc: 's4', q: 'n' };
-const costRender = () => {
- const g = document.getElementById('cgrid');
- g.innerHTML = SCEN.map(sc => { const a = est(sc, 'n'), b = est(sc, 'g'); return `<button class="ccard" data-sc="${sc.id}" aria-pressed="${sc.id === CS.sc}"><h3>${sc.n}</h3><small>${sc.d}</small><span class="q"><span>Normal</span><b>${rs(a.total)}</b><span>Achhi</span><b>${rs(b.total)}</b></span><small>±10% tak upar-neeche ho sakta hai</small></button>`; }).join('');
- for (const b of g.querySelectorAll('[data-sc]')) b.addEventListener('click', () => { CS.sc = b.dataset.sc; costRender(); });
- for (const b of document.querySelectorAll('#cq [data-q]')) b.setAttribute('aria-pressed', b.dataset.q === CS.q);
- const sc = SCEN.find(x => x.id === CS.sc), e = est(sc, CS.q);
- document.getElementById('ctitle').textContent = `${sc.n} · ${CS.q === 'g' ? 'Achhi' : 'Normal'} quality: lagbhag ${rs(e.total)} (${rs(e.total * .9)} se ${rs(e.total * 1.1)})`;
- const c = v => v ? lakh(v) : '–';
- document.getElementById('costtbl').innerHTML = `<thead><tr><th>Kaam</th><th>Material (₹ lakh)</th><th>Mazdoori (₹ lakh)</th><th>Fees / anya (₹ lakh)</th><th>Kul (₹ lakh)</th></tr></thead><tbody>` +
-  e.rows.map(r => `<tr><td>${r.n}</td><td>${c(r.m)}</td><td>${c(r.l)}</td><td>${c(r.f)}</td><td>${lakh(r.m + r.l + r.f)}</td></tr>` + (r.note ? `<tr class="sub"><td colspan="5">${r.note}</td></tr>` : '')).join('') +
-  `<tr><td>Upar-neeche ke liye 8% (contingency)</td><td></td><td></td><td></td><td>${lakh(e.cont)}</td></tr>` +
-  `<tr class="tot"><td>Kul andaza</td><td>${lakh(e.M)}</td><td>${lakh(e.L)}</td><td>${lakh(e.F)}</td><td>${lakh(e.total)}</td></tr>` +
-  `<tr class="sub"><td colspan="5">Material ${Math.round(e.M / (e.M + e.L) * 100)}% : mazdoori ${Math.round(e.L / (e.M + e.L) * 100)}% · built-up area ${e.area.toLocaleString('en-IN')} sq ft · lagbhag ₹${Math.round(e.total / e.area).toLocaleString('en-IN')} per sq ft (sab milakar)</td></tr></tbody>`;
- document.getElementById('cass').innerHTML = [
-  `Har upar ka floor ${AREA.flat} sq ft built-up (16'5" × 45'1" plot + aage-peeche 3-3 ft projection), stilt ${AREA.stilt} sq ft, chhat par seedhi-lift ka mumty ${AREA.mumty} sq ft.`,
-  'Material aap khud khareedein aur mazdoori ka theka (labour contract) alag dein: Delhi mein aam tareeka. Material ke rate mein GST shaamil.',
-  'Plot par abhi purana ghar hai, isliye todne aur malba hatane ka kharcha joda hai.',
-  'Kiraye wale 2 floor (jaise 3rd aur 4th) par structure poora, lekin andar basic kaam: baad mein kabhi bhi upgrade.',
-  'Rate Dec 2026 ke aas-paas ke: 2026 mein construction kharcha 8–12% badhne ki baat kahi gayi hai, isliye der se shuru karne par aur badh sakta hai.'
- ].map(t => `<li>${t}</li>`).join('');
- const r = (a) => `₹${a[0].toLocaleString('en-IN')} + ₹${a[1].toLocaleString('en-IN')} = ₹${(a[0] + a[1]).toLocaleString('en-IN')}`;
- document.getElementById('crates').innerHTML = `<thead><tr><th>Kaam</th><th>Normal (material + mazdoori)</th><th>Achhi (material + mazdoori)</th></tr></thead><tbody>
-  <tr><td>Structure (grey)</td><td>${r(RATE.n.grey)}</td><td>${r(RATE.g.grey)}</td></tr>
-  <tr><td>Finishing (apna floor)</td><td>${r(RATE.n.fin)}</td><td>${r(RATE.g.fin)}</td></tr>
-  <tr><td>Finishing (kiraye ka, basic)</td><td>${r(RATE.rent)}</td><td>${r(RATE.rent)}</td></tr>
-  <tr><td>Stilt finishing</td><td>${r(RATE.n.stilt)}</td><td>${r(RATE.g.stilt)}</td></tr></tbody>`;
-};
-for (const b of document.querySelectorAll('#cq [data-q]')) b.addEventListener('click', () => { CS.q = b.dataset.q; costRender(); });
-costRender();
 
 matchMedia('(prefers-color-scheme: dark)').addEventListener('change', () => { bg3(); req3(); });
 
